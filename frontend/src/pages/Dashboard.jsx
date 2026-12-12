@@ -1,0 +1,629 @@
+import { useEffect, useMemo, useState } from "react";
+import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import {
+  Wallet,
+  TrendingUp,
+  TrendingDown,
+  Plus,
+  Github,
+  MessageCircle,
+  Linkedin,
+  Mail,
+  ArrowUpRight,
+  ArrowDownRight,
+  Trash2,
+  ClipboardList,
+  CalendarDays,
+  ChartNoAxesCombined,
+  SquarePen,
+  ListX,
+  ArrowUp,
+} from "lucide-react";
+import toast from "react-hot-toast";
+import {
+  useMeQuery,
+  useLogoutMutation,
+  useTransactionsQuery,
+  useNotesQuery,
+  useSummaryQuery,
+  useToggleNoteMutation,
+  useDeleteNoteMutation,
+  useDeleteTransactionMutation,
+  useClearNotesMutation,
+} from "../services/api.js";
+import { clearUser } from "../features/auth/authSlice.js";
+import StatCard from "../components/StatCard.jsx";
+import MoneyAmount from "../components/MoneyAmount.jsx";
+import TransactionForm from "../components/TransactionForm.jsx";
+import ConfirmDialog from "../components/ConfirmDialog.jsx";
+import ChecklistQuickAdd from "../components/ChecklistQuickAdd.jsx";
+import UserMenu from "../components/UserMenu.jsx";
+import SummaryCenter from "../components/SummaryCenter.jsx";
+
+export default function Dashboard() {
+  const { data: meData } = useMeQuery();
+  const user = meData?.user;
+  const isAuthenticated = Boolean(user);
+  const { data: txData, isLoading: txLoading } = useTransactionsQuery(
+    undefined,
+    { skip: !isAuthenticated },
+  );
+  const { data: noteData } = useNotesQuery(undefined, {
+    skip: !isAuthenticated,
+  });
+  const { data: report } = useSummaryQuery(undefined, {
+    skip: !isAuthenticated,
+  });
+
+  const [toggleNote] = useToggleNoteMutation();
+  const [deleteNote] = useDeleteNoteMutation();
+  const [deleteTransaction] = useDeleteTransactionMutation();
+  const [clearNotes] = useClearNotesMutation();
+  const [logout] = useLogoutMutation();
+
+  const [showTransactionForm, setShowTransactionForm] = useState(false);
+  const [editingTransaction, setEditingTransaction] = useState(null);
+  const [confirmLogout, setConfirmLogout] = useState(false);
+  const [confirmAction, setConfirmAction] = useState(null);
+  const [transactionFilter, setTransactionFilter] = useState("all");
+  const [scrollPercent, setScrollPercent] = useState(0);
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const updateScrollProgress = () => {
+      const root = document.documentElement;
+      const maxScroll = root.scrollHeight - window.innerHeight;
+      const next = maxScroll > 0 ? Math.round((window.scrollY / maxScroll) * 100) : 0;
+      setScrollPercent(Math.max(0, Math.min(100, next)));
+    };
+    updateScrollProgress();
+    window.addEventListener("scroll", updateScrollProgress, { passive: true });
+    window.addEventListener("resize", updateScrollProgress);
+    return () => {
+      window.removeEventListener("scroll", updateScrollProgress);
+      window.removeEventListener("resize", updateScrollProgress);
+    };
+  }, []);
+
+  function requireLogin() {
+    if (!isAuthenticated) {
+      navigate("/login", { state: { from: "/" } });
+      return false;
+    }
+    return true;
+  }
+
+  const transactions = txData?.transactions || [];
+  const notes = noteData?.notes || [];
+  const month = report?.month || { income: 0, expense: 0, balance: 0 };
+  const balance = report?.balance || 0;
+  const visibleTransactions = useMemo(
+    () =>
+      transactionFilter === "all"
+        ? transactions
+        : transactions.filter((item) => item.type === transactionFilter),
+    [transactions, transactionFilter],
+  );
+
+  async function signOut() {
+    try {
+      await logout().unwrap();
+    } catch (error) {
+      toast.error(error.data?.message || "Could not complete sign out");
+    } finally {
+      dispatch(clearUser());
+      navigate("/login", { replace: true });
+    }
+  }
+
+  async function handleNoteCompletion(note) {
+    try {
+      await toggleNote({
+        id: note._id,
+        isCompleted: !note.isCompleted,
+      }).unwrap();
+      toast.success(
+        note.isCompleted ? "Checklist item reopened" : "Expense recorded",
+      );
+    } catch (error) {
+      toast.error(error.data?.message || "Could not update checklist item");
+    }
+  }
+
+  function requestDelete(kind, id) {
+    setConfirmAction({ kind, id });
+  }
+
+  async function confirmDelete() {
+    try {
+      if (confirmAction.kind === "note") {
+        await deleteNote(confirmAction.id).unwrap();
+        toast.success("Checklist item deleted");
+      } else if (confirmAction.kind === "clear-notes") {
+        await clearNotes().unwrap();
+        toast.success("Checklist cleared");
+      } else {
+        await deleteTransaction(confirmAction.id).unwrap();
+        toast.success("Transaction deleted");
+      }
+    } catch (error) {
+      toast.error(error.data?.message || "Could not delete item");
+    } finally {
+      setConfirmAction(null);
+    }
+  }
+
+  const completedCount = notes.filter((note) => note.isCompleted).length;
+  const pendingCost = notes
+    .filter((note) => !note.isCompleted)
+    .reduce((sum, note) => sum + note.cost, 0);
+  const spentPercent = month.income
+    ? Math.min(100, (month.expense / month.income) * 100)
+    : 0;
+
+  return (
+    <div className="app-shell">
+      <main className="main-content" id="overview">
+        <header className="topbar app-header">
+          <a className="dashboard-brand" href="/" aria-label="MoneyFlow home">
+            <span className="dashboard-logo-wrap">
+              <img src="/logo.svg" alt="" />
+            </span>
+            <strong>MoneyFlow</strong>
+          </a>
+          <nav className="header-links" aria-label="Main navigation">
+            {user?.role === "admin" && <a href="/admin">Admin</a>}
+          </nav>
+          <div className="top-actions">
+            {!user && (
+              <button
+                className="primary-button compact"
+                onClick={() => navigate("/login")}
+              >
+                Login
+              </button>
+            )}
+            {user && (
+              <UserMenu user={user} onLogout={() => setConfirmLogout(true)} />
+            )}
+          </div>
+        </header>
+
+        <section className="welcome-row">
+          <div>
+            <h2>
+              {user
+                ? `Good to see you, ${user.name?.split(" ")[0] || "there"}.`
+                : "A clearer view of your money."}
+            </h2>
+            <p className="muted">
+              {user
+                ? "Here's what's happening with your money."
+                : "Track income, expenses and upcoming costs in one simple place."}
+            </p>
+          </div>
+          <div className="welcome-actions">
+            {/* <div className="date-pill">
+              <CalendarDays size={16} />{" "}
+              {new Date().toLocaleDateString("en-BD", {
+                day: "numeric",
+                month: "short",
+                year: "numeric",
+              })}
+            </div> */}
+            {user && (
+              <button
+                className="primary-button compact add-transaction-date"
+                onClick={() => {
+                  if (requireLogin()) setShowTransactionForm(true);
+                }}
+              >
+                <Plus size={16} /> Add new
+              </button>
+            )}
+          </div>
+        </section>
+
+        <section className="stats-grid">
+          <StatCard
+            label="Available balance"
+            value={<MoneyAmount value={balance} iconSize={17} />}
+            icon={Wallet}
+            hint="All-time income minus expenses"
+          />
+          <StatCard
+            label="Income this month"
+            value={<MoneyAmount value={month.income} iconSize={17} />}
+            icon={TrendingUp}
+            tone="green"
+            hint="Money received this month"
+          />
+          <StatCard
+            label="Expenses this month"
+            value={<MoneyAmount value={month.expense} iconSize={17} />}
+            icon={TrendingDown}
+            tone="rose"
+            hint="Money spent this month"
+          />
+          <StatCard
+            label="Net this month"
+            value={<MoneyAmount value={month.balance} iconSize={17} />}
+            icon={ChartNoAxesCombined}
+            tone="blue"
+            hint="Income less expenses"
+          />
+        </section>
+
+        <section className="content-grid">
+          <div className="panel section-panel" id="transactions">
+            <div className="section-heading">
+              <div>
+                <h3>Recent transactions</h3>
+                <p className="muted">Your latest money movements</p>
+              </div>
+              <button
+                className="primary-button compact recent-add-button"
+                onClick={() => {
+                  if (requireLogin()) setShowTransactionForm(true);
+                }}
+              >
+                <Plus size={15} /> {user ? "Add new" : "Login to add"}
+              </button>
+            </div>
+            <div className="filter-row">
+              {["all", "income", "expense"].map((filter) => (
+                <button
+                  key={filter}
+                  className={
+                    transactionFilter === filter ? "filter active" : "filter"
+                  }
+                  onClick={() => setTransactionFilter(filter)}
+                >
+                  {filter === "all"
+                    ? "All"
+                    : filter[0].toUpperCase() + filter.slice(1)}
+                </button>
+              ))}
+            </div>
+            {txLoading ? (
+              <p className="empty-state">Loading transactions…</p>
+            ) : visibleTransactions.length === 0 ? (
+              <div className="empty-state">
+                <div className="empty-icon">
+                  <Wallet />
+                </div>
+                <strong>
+                  {user
+                    ? "No transactions yet"
+                    : "Your transactions will appear here"}
+                </strong>
+                <span>
+                  {user
+                    ? "Add your first income or expense to get started."
+                    : "Sign in to keep your personal income and expenses private."}
+                </span>
+                <button
+                  className="text-button"
+                  onClick={() => {
+                    if (requireLogin()) setShowTransactionForm(true);
+                  }}
+                >
+                  {user ? "Add transaction" : "Login to add"}
+                </button>
+              </div>
+            ) : (
+              <div className="transaction-list">
+                {visibleTransactions.slice(0, 8).map((transaction) => (
+                  <div className="transaction-row" key={transaction._id}>
+                    <div className={`transaction-icon ${transaction.type}`}>
+                      {transaction.type === "income" ? (
+                        <ArrowDownRight size={18} />
+                      ) : (
+                        <ArrowUpRight size={18} />
+                      )}
+                    </div>
+                    <div className="transaction-info">
+                      <strong>
+                        {transaction.sourceNote
+                          ? notes.find(
+                              (item) => item._id === transaction.sourceNote,
+                            )?.title ||
+                            transaction.description?.replace(
+                              /^Checklist:\s*/,
+                              "",
+                            ) ||
+                            "Checklist expense"
+                          : transaction.category === "Checklist"
+                            ? transaction.description?.replace(
+                                /^Checklist:\s*/,
+                                "",
+                              ) || "Checklist expense"
+                            : transaction.category}
+                      </strong>
+                      <span>
+                        {transaction.sourceNote ||
+                        transaction.category === "Checklist"
+                          ? "Cost checklist"
+                          : transaction.description ||
+                            transaction.paymentMethod}
+                      </span>
+                    </div>
+                    <strong
+                      className={
+                        transaction.type === "income" ? "positive" : "negative"
+                      }
+                    >
+                      {transaction.type === "income" ? "+" : "−"}
+                      <MoneyAmount value={transaction.amount} />
+                    </strong>
+                    {transaction.sourceNote ? (
+                      <>
+                        <button
+                          className="icon-button subtle"
+                          onClick={() => {
+                            document
+                              .getElementById("checklist")
+                              ?.scrollIntoView({
+                                behavior: "smooth",
+                                block: "center",
+                              });
+                          }}
+                          title="Edit linked checklist item"
+                          aria-label="Edit linked checklist item"
+                        >
+                          <SquarePen size={15} />
+                        </button>
+                        <button
+                          className="icon-button subtle"
+                          onClick={() => {
+                            const linked = notes.find(
+                              (item) => item._id === transaction.sourceNote,
+                            );
+                            if (linked) requestDelete("note", linked._id);
+                          }}
+                          title="Delete checklist item (keep expense)"
+                          aria-label="Delete checklist item and linked expense"
+                        >
+                          <Trash2 size={15} />
+                        </button>
+                      </>
+                    ) : (
+                      <>
+                        <button
+                          className="icon-button subtle"
+                          onClick={() => setEditingTransaction(transaction)}
+                          title="Edit transaction"
+                          aria-label="Edit transaction"
+                        >
+                          <SquarePen size={15} />
+                        </button>
+                        <button
+                          className="icon-button subtle"
+                          onClick={() =>
+                            requestDelete("transaction", transaction._id)
+                          }
+                          title="Delete transaction"
+                          aria-label="Delete transaction"
+                        >
+                          <Trash2 size={15} />
+                        </button>
+                      </>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div className="panel section-panel" id="checklist">
+            <div className="section-heading">
+              <div>
+                <h3>Cost checklist</h3>
+                <p className="muted">Tick an item to record its expense</p>
+              </div>
+              {user && notes.length > 0 && (
+                <button
+                  className="text-button danger-text"
+                  onClick={() => setConfirmAction({ kind: "clear-notes" })}
+                >
+                  <ListX size={15} /> Clear list
+                </button>
+              )}
+            </div>
+            {user ? (
+              <>
+                <div className="check-summary">
+                  <span>{completedCount} completed</span>
+                  <strong>
+                    <MoneyAmount value={pendingCost} /> pending
+                  </strong>
+                </div>
+                <ChecklistQuickAdd
+                  notes={notes}
+                  onToggle={handleNoteCompletion}
+                  onDelete={(note) => requestDelete("note", note._id)}
+                />
+              </>
+            ) : (
+              <div className="guest-checklist">
+                <ClipboardList size={23} />
+                <span>Sign in to create and manage your cost checklist.</span>
+                <button
+                  className="text-button"
+                  onClick={() => navigate("/login")}
+                >
+                  Login to continue
+                </button>
+              </div>
+            )}
+          </div>
+        </section>
+
+        <section className="panel insight-panel">
+          <div className="section-heading">
+            <div>
+              <h3>Monthly snapshot</h3>
+              <p className="muted">A quick look at this month's activity</p>
+            </div>
+            <span className="date-pill">
+              {new Date().toLocaleDateString("en", {
+                month: "long",
+                year: "numeric",
+              })}
+            </span>
+          </div>
+          <div className="snapshot-grid">
+            <div>
+              <span className="muted">Income</span>
+              <strong className="positive">
+                <MoneyAmount value={month.income} />
+              </strong>
+            </div>
+            <div>
+              <span className="muted">Expenses</span>
+              <strong className="negative">
+                <MoneyAmount value={month.expense} />
+              </strong>
+            </div>
+            <div>
+              <span className="muted">Net balance</span>
+              <strong>
+                <MoneyAmount value={month.balance} />
+              </strong>
+            </div>
+          </div>
+          <div className="progress-track">
+            <div style={{ width: `${spentPercent}%` }} />
+          </div>
+          <p className="spending-insight">
+            {Math.round(spentPercent)}% of this month's income has been spent.
+          </p>
+        </section>
+        {user && <SummaryCenter transactions={transactions} />}
+        <footer className="footer app-footer">
+          <div className="footer-copy">
+            <div className="footer-brand">
+              <span className="footer-logo-wrap">
+                <img src="/logo.svg" alt="" />
+              </span>
+              <strong>MoneyFlow</strong>
+            </div>
+            <span>
+              © 2026–{new Date().getFullYear()} MoneyFlow. All rights reserved.
+            </span>
+          </div>
+          <div className="social-links" aria-label="Social links">
+            <a
+              href="https://github.com/abdurrab70"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub"
+              title="GitHub"
+            >
+              <Github size={18} />
+            </a>
+            <a
+              href="https://wa.me/abdur_rab2001"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="WhatsApp"
+              title="WhatsApp"
+            >
+              <MessageCircle size={18} />
+            </a>
+            <a
+              href="https://www.discord.com/users/1513803127663366287"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Discord"
+              title="Discord"
+            >
+              <img
+                className="discord-brand-icon"
+                src="/discord-logo.svg"
+                alt=""
+              />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/md-abdur-rab-90b110185"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn"
+              title="LinkedIn"
+            >
+              <Linkedin size={18} />
+            </a>
+            <a
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=cse.abdur.rab%40gmail.com"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Gmail"
+              title="Gmail"
+            >
+              <Mail size={18} />
+            </a>
+          </div>
+        </footer>
+      </main>
+
+      {showTransactionForm && user && (
+        <TransactionForm onClose={() => setShowTransactionForm(false)} />
+      )}
+      {editingTransaction && user && (
+        <TransactionForm
+          transaction={editingTransaction}
+          onClose={() => setEditingTransaction(null)}
+        />
+      )}
+      {confirmAction && user && (
+        <ConfirmDialog
+          title={
+            confirmAction.kind === "note"
+              ? "Delete checklist item?"
+              : confirmAction.kind === "clear-notes"
+                ? "Clear the entire checklist?"
+                : "Delete transaction?"
+          }
+          message={
+            confirmAction.kind === "note"
+              ? "Only this checklist item will be removed. Any expense already recorded will stay in your transactions."
+              : confirmAction.kind === "clear-notes"
+                ? "All checklist items will be removed. Existing expense records and reports will remain unchanged."
+                : "This transaction will be permanently removed from your records."
+          }
+          confirmLabel={
+            confirmAction.kind === "clear-notes" ? "Clear checklist" : "Delete"
+          }
+          danger
+          onClose={() => setConfirmAction(null)}
+          onConfirm={confirmDelete}
+        />
+      )}
+      {scrollPercent > 0 && (
+        <button
+          type="button"
+          className="scroll-progress-button"
+          style={{ "--scroll-progress": `${scrollPercent}%` }}
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          aria-label={`Scroll progress ${scrollPercent} percent. Return to top`}
+          title="Back to top"
+        >
+          <span>{scrollPercent}%</span>
+          <ArrowUp size={15} />
+        </button>
+      )}
+      {confirmLogout && user && (
+        <ConfirmDialog
+          title="Sign out of MoneyFlow?"
+          message="You will need to sign in again to access your financial dashboard."
+          confirmLabel="Sign out"
+          danger
+          onClose={() => setConfirmLogout(false)}
+          onConfirm={signOut}
+        />
+      )}
+    </div>
+  );
+}
