@@ -16,7 +16,7 @@ export const api = createApi({
     resetPassword: builder.mutation({ query: (body) => ({ url: '/auth/reset-password', method: 'POST', body }), invalidatesTags: ['Auth'] }),
     logout: builder.mutation({ query: () => ({ url: '/auth/logout', method: 'POST' }), invalidatesTags: ['Auth'] }),
 
-    transactions: builder.query({ query: () => '/transactions', providesTags: ['Transactions'] }),
+    transactions: builder.query({ query: (params = {}) => ({ url: '/transactions', params }), providesTags: ['Transactions'] }),
     addTransaction: builder.mutation({ query: (body) => ({ url: '/transactions', method: 'POST', body }), invalidatesTags: ['Transactions', 'Reports'] }),
     updateTransaction: builder.mutation({ query: ({ id, ...body }) => ({ url: `/transactions/${id}`, method: 'PATCH', body }), invalidatesTags: ['Transactions', 'Reports'] }),
     deleteTransaction: builder.mutation({ query: (id) => ({ url: `/transactions/${id}`, method: 'DELETE' }), invalidatesTags: ['Transactions', 'Reports'] }),
@@ -31,8 +31,8 @@ export const api = createApi({
 
     summary: builder.query({ query: () => '/reports/summary?timeZone=Asia%2FDhaka', providesTags: ['Reports'] }),
     dailyReport: builder.query({ query: (date) => `/reports/daily?date=${date}&timeZone=Asia%2FDhaka` }),
-    monthlyReport: builder.query({ query: ({ year, month }) => `/reports/monthly?year=${year}&month=${month}&timeZone=Asia%2FDhaka` }),
-    yearlyReport: builder.query({ query: (year) => `/reports/yearly?year=${year}&timeZone=Asia%2FDhaka` }),
+    monthlyReport: builder.query({ query: ({ year, month }) => `/reports/monthly?year=${year}&month=${month}&timeZone=Asia%2FDhaka`, providesTags: ['Reports'] }),
+    yearlyReport: builder.query({ query: (year) => `/reports/yearly?year=${year}&timeZone=Asia%2FDhaka`, providesTags: ['Reports'] }),
     adminOverview: builder.query({ query: () => '/admin/overview', providesTags: ['Admin'] }),
   }),
 });

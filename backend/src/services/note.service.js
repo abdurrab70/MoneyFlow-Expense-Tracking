@@ -30,7 +30,7 @@ export async function updateUserNote(userId, noteId, input) {
       if (input.description !== undefined) note.description = input.description.trim();
       if (input.cost !== undefined) note.cost = assertMoney(input.cost, { allowZero: true, field: 'cost' });
 
-      if (note.isCompleted && (input.title !== undefined || input.description !== undefined || input.cost !== undefined)) {
+      if (note.isCompleted && (input.title !== undefined || input.description !== undefined || input.cost !== undefined || input.date !== undefined || input.paymentMethod !== undefined)) {
         if (note.cost === 0) {
           if (note.linkedTransaction) {
             const deleted = await Transaction.deleteOne({ _id: note.linkedTransaction, user: userId, sourceNote: note._id, type: 'expense' }, { session });
@@ -40,7 +40,7 @@ export async function updateUserNote(userId, noteId, input) {
         } else if (note.linkedTransaction) {
           const result = await Transaction.updateOne(
             { _id: note.linkedTransaction, user: userId, sourceNote: note._id, type: 'expense' },
-            { $set: { category: note.title, amount: note.cost, description: `${note.title}${note.description ? ` — ${note.description}` : ''}` } },
+            { $set: { category: note.title, amount: note.cost, description: `${note.title}${note.description ? ` — ${note.description}` : ''}`, ...(input.date !== undefined ? { date: new Date(input.date) } : {}), ...(input.paymentMethod !== undefined ? { paymentMethod: input.paymentMethod } : {}) } },
             { session, runValidators: true },
           );
           if (result.matchedCount !== 1) throw new AppError('Linked checklist expense could not be verified.', 409, 'NOTE_EXPENSE_LINK_INVALID');

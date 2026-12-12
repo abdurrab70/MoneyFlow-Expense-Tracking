@@ -2,7 +2,7 @@ import { useState } from 'react';
 import toast from 'react-hot-toast';
 import Modal from './Modal.jsx';
 import CategoryInput from './CategoryInput.jsx';
-import { useAddTransactionMutation, useUpdateTransactionMutation } from '../services/api.js';
+import { useAddTransactionMutation, useUpdateTransactionMutation, useUpdateNoteMutation } from '../services/api.js';
 
 const today = () => { const date = new Date(); const offset = date.getTimezoneOffset(); return new Date(date.getTime() - offset * 60_000).toISOString().slice(0, 10); };
 
@@ -10,6 +10,7 @@ export default function TransactionForm({ onClose, transaction = null }) {
   const editing = Boolean(transaction);
   const [add, { isLoading: adding }] = useAddTransactionMutation();
   const [update, { isLoading: updating }] = useUpdateTransactionMutation();
+  const [updateNote, { isLoading: updatingNote }] = useUpdateNoteMutation();
   const incomeCategories = ['Salary', 'Eid Bonus', 'Yearly Bonus'];
   const expenseCategories = ['House Rent', 'Electricity', 'Gas', 'Water and Trash', 'Oil', 'Sugar', 'Milk', 'Groceries', 'Food', 'Transport', 'Internet', 'Healthcare', 'Education', 'Shopping'];
   const [form, setForm] = useState({
@@ -20,14 +21,16 @@ export default function TransactionForm({ onClose, transaction = null }) {
     date: transaction?.date ? new Date(transaction.date).toISOString().slice(0, 10) : today(),
     paymentMethod: transaction?.paymentMethod || 'Cash',
   });
-  const isLoading = adding || updating;
+  const isLoading = adding || updating || updatingNote;
   const change = (event) => setForm((current) => ({ ...current, [event.target.name]: event.target.value }));
 
   async function submit(event) {
     event.preventDefault();
     const payload = { ...form, amount: Number(form.amount) };
     try {
-      if (editing) await update({ id: transaction._id, ...payload }).unwrap();
+      if (editing && transaction.sourceNote) {
+        await updateNote({ id: transaction.sourceNote, title: payload.category, description: payload.description, cost: payload.amount, date: payload.date, paymentMethod: payload.paymentMethod }).unwrap();
+      } else if (editing) await update({ id: transaction._id, ...payload }).unwrap();
       else await add(payload).unwrap();
       toast.success(editing ? 'Transaction updated' : 'Transaction added');
       onClose();

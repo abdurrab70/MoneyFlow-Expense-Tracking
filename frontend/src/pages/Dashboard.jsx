@@ -46,7 +46,7 @@ export default function Dashboard() {
   const user = meData?.user;
   const isAuthenticated = Boolean(user);
   const { data: txData, isLoading: txLoading } = useTransactionsQuery(
-    undefined,
+    { limit: 500 },
     { skip: !isAuthenticated },
   );
   const { data: noteData } = useNotesQuery(undefined, {
@@ -67,6 +67,8 @@ export default function Dashboard() {
   const [confirmLogout, setConfirmLogout] = useState(false);
   const [confirmAction, setConfirmAction] = useState(null);
   const [transactionFilter, setTransactionFilter] = useState("all");
+  const [transactionPage, setTransactionPage] = useState(1);
+  const transactionsPerPage = 6;
   const [scrollPercent, setScrollPercent] = useState(0);
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -101,11 +103,21 @@ export default function Dashboard() {
   const balance = report?.balance || 0;
   const visibleTransactions = useMemo(
     () =>
-      transactionFilter === "all"
+      (transactionFilter === "all"
         ? transactions
-        : transactions.filter((item) => item.type === transactionFilter),
+        : transactions.filter((item) => item.type === transactionFilter)),
     [transactions, transactionFilter],
   );
+  const transactionPageCount = Math.ceil(visibleTransactions.length / transactionsPerPage);
+  const paginatedTransactions = visibleTransactions.slice(
+    (transactionPage - 1) * transactionsPerPage,
+    transactionPage * transactionsPerPage,
+  );
+
+  useEffect(() => {
+    const lastPage = Math.max(1, transactionPageCount);
+    if (transactionPage > lastPage) setTransactionPage(lastPage);
+  }, [transactionPage, transactionPageCount]);
 
   async function signOut() {
     try {
@@ -279,7 +291,7 @@ export default function Dashboard() {
                   className={
                     transactionFilter === filter ? "filter active" : "filter"
                   }
-                  onClick={() => setTransactionFilter(filter)}
+                  onClick={() => { setTransactionFilter(filter); setTransactionPage(1); }}
                 >
                   {filter === "all"
                     ? "All"
@@ -315,7 +327,7 @@ export default function Dashboard() {
               </div>
             ) : (
               <div className="transaction-list">
-                {visibleTransactions.slice(0, 8).map((transaction) => (
+                {paginatedTransactions.map((transaction) => (
                   <div className="transaction-row" key={transaction._id}>
                     <div className={`transaction-icon ${transaction.type}`}>
                       {transaction.type === "income" ? (
@@ -358,61 +370,43 @@ export default function Dashboard() {
                       {transaction.type === "income" ? "+" : "−"}
                       <MoneyAmount value={transaction.amount} />
                     </strong>
-                    {transaction.sourceNote ? (
-                      <>
-                        <button
-                          className="icon-button subtle"
-                          onClick={() => {
-                            document
-                              .getElementById("checklist")
-                              ?.scrollIntoView({
-                                behavior: "smooth",
-                                block: "center",
-                              });
-                          }}
-                          title="Edit linked checklist item"
-                          aria-label="Edit linked checklist item"
-                        >
-                          <SquarePen size={15} />
-                        </button>
-                        <button
-                          className="icon-button subtle"
-                          onClick={() => {
-                            const linked = notes.find(
-                              (item) => item._id === transaction.sourceNote,
-                            );
-                            if (linked) requestDelete("note", linked._id);
-                          }}
-                          title="Delete checklist item (keep expense)"
-                          aria-label="Delete checklist item and linked expense"
-                        >
-                          <Trash2 size={15} />
-                        </button>
-                      </>
-                    ) : (
-                      <>
-                        <button
-                          className="icon-button subtle"
-                          onClick={() => setEditingTransaction(transaction)}
-                          title="Edit transaction"
-                          aria-label="Edit transaction"
-                        >
-                          <SquarePen size={15} />
-                        </button>
-                        <button
-                          className="icon-button subtle"
-                          onClick={() =>
-                            requestDelete("transaction", transaction._id)
-                          }
-                          title="Delete transaction"
-                          aria-label="Delete transaction"
-                        >
-                          <Trash2 size={15} />
-                        </button>
-                      </>
-                    )}
+                    <>
+                      <button
+                        className="icon-button subtle"
+                        onClick={() => setEditingTransaction(transaction)}
+                        title="Edit transaction"
+                        aria-label="Edit transaction"
+                      >
+                        <SquarePen size={15} />
+                      </button>
+                      <button
+                        className="icon-button subtle"
+                        onClick={() => transaction.sourceNote
+                          ? requestDelete("note", transaction.sourceNote)
+                          : requestDelete("transaction", transaction._id)}
+                        title={transaction.sourceNote ? "Remove checklist item (keep expense)" : "Delete transaction"}
+                        aria-label={transaction.sourceNote ? "Remove checklist item and keep expense" : "Delete transaction"}
+                      >
+                        <Trash2 size={15} />
+                      </button>
+                    </>
                   </div>
                 ))}
+              </div>
+            )}
+            {visibleTransactions.length > transactionsPerPage && (
+              <div className="transaction-pagination" aria-label="Transaction pages">
+                {transactionPage > 1 && (
+                  <button type="button" className="secondary-button" onClick={() => setTransactionPage((page) => Math.max(1, page - 1))}>
+                    Previous
+                  </button>
+                )}
+                <span>Page {transactionPage} of {transactionPageCount}</span>
+                {transactionPage < transactionPageCount && (
+                  <button type="button" className="secondary-button" onClick={() => setTransactionPage((page) => Math.min(transactionPageCount, page + 1))}>
+                    Next
+                  </button>
+                )}
               </div>
             )}
           </div>

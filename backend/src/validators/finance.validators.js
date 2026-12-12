@@ -66,11 +66,13 @@ export const createNoteValidator = [
 
 export const updateNoteValidator = [
   ...idParamValidator,
-  onlyKeys(['title', 'description', 'cost']),
+  onlyKeys(['title', 'description', 'cost', 'date', 'paymentMethod']),
   body().custom((value) => Object.keys(value || {}).length > 0).withMessage('At least one field is required.'),
   body('title').optional().isString().trim().isLength({ min: 1, max: 120 }),
   body('description').optional().isString().trim().isLength({ max: 300 }),
   money('cost', { optional: true, allowZero: true }),
+  isoDate('date', true),
+  body('paymentMethod').optional().isIn(['Cash', 'Bank', 'Card', 'Mobile Banking', 'Other']).withMessage('Invalid payment method.'),
 ];
 
 export const toggleNoteValidator = [

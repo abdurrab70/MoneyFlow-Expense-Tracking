@@ -75,12 +75,16 @@ export async function monthlyReport(userId, yearValue, monthValue, timeZone = DE
   validateYearMonth(year, month);
   const start = zonedDate(year, month, 1, timeZone);
   const end = zonedDate(year, month + 1, 1, timeZone);
-  const [totals, dailyRows] = await Promise.all([
+  const [totals, dailyRows, transactions] = await Promise.all([
     aggregateTotals(userId, start, end),
     Transaction.aggregate([
       { $match: { user: userId, date: { $gte: start, $lt: end } } },
       { $group: { _id: { date: { $dateToString: { format: '%Y-%m-%d', date: '$date', timezone: timeZone } }, type: '$type' }, total: { $sum: '$amount' } } },
     ]),
+    Transaction.find({ user: userId, date: { $gte: start, $lt: end } })
+      .populate('sourceNote', 'title')
+      .sort({ date: -1, createdAt: -1 })
+      .lean(),
   ]);
   const daily = {};
   for (const row of dailyRows) {
@@ -88,7 +92,7 @@ export async function monthlyReport(userId, yearValue, monthValue, timeZone = DE
     daily[day] ??= { income: 0, expense: 0 };
     daily[day][row._id.type] = row.total;
   }
-  return { year, month, ...totals, balance: totals.income - totals.expense, daily };
+  return { year, month, ...totals, balance: totals.income - totals.expense, daily, transactions };
 }
 
 export async function yearlyReport(userId, yearValue, timeZone = DEFAULT_TIME_ZONE) {

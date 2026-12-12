@@ -292,3 +292,27 @@ Before deploying, verify the production `.env` values, exact frontend origin in 
 - Improved desktop side gutters and mobile footer centering.
 - Refined the monthly/yearly summary amount layout for narrow screens.
 - Removed rounded corners from native range slider tracks and thumbs.
+
+
+## Phase 3.9.2 monthly transaction breakdown
+
+- Monthly financial summaries now include a transaction ledger for every income and expense in the selected month.
+- The ledger shows date, type, transaction details, and amount in BDT. Checklist-generated expenses display the original checklist title.
+- Monthly A4 preview and PNG export include the same transaction breakdown and final income-minus-expenses calculation.
+- The monthly report endpoint returns only the authenticated user's transactions for the selected month.
+
+
+## Phase 3.9.3 updates
+
+- Recent transactions can now open the edit form for checklist-linked expenses. Saving updates the linked checklist item and its expense together, including amount, title, description, date, and payment method.
+- Monthly report tables now include a serial number and larger, more readable text.
+- Renamed the report calculation label to “Summation” and the report dialog heading to “Preview”.
+- Monthly and annual financial summary totals use a three-card row, including on narrow screens.
+- A4 report summary totals use three cards in one row. The generated-by line sits beneath the calculation divider, with the developer credit aligned to the right.
+
+
+## Phase 3.9.4 updates
+
+- Monthly Income & Expense Details are ordered by creation time, newest first, so newly added records appear at the top without changing order on unrelated renders.
+- Recent Transactions now show six records per page with Previous and Next controls; controls are shown only when another page is available.
+- Monthly and yearly report queries now provide the Reports cache tag, so adding, editing, deleting or recording transactions automatically refreshes financial summaries without a manual reload.
