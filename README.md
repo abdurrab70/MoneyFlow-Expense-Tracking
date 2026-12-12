@@ -282,3 +282,13 @@ Checklist creation and expense recording are intentionally separate actions to a
 Before deploying, verify the production `.env` values, exact frontend origin in `CLIENT_URL`, frontend `VITE_API_URL`, Google OAuth authorized origins/redirect configuration, SMTP credentials if password recovery is enabled, and MongoDB Atlas replica-set availability for multi-document transactions. Run the backend and frontend build checks locally, test signup/login/Google login/password recovery, verify user data isolation, test checklist add/pay/unpay/edit/delete, and export monthly and yearly reports. Configure HTTPS, backups, monitoring, and rate-limit storage for a multi-instance production deployment.
 
 > This update improves the application source and user experience, but production readiness still requires environment-specific integration tests and deployment verification. Do not deploy without running those checks against the actual production configuration.
+
+
+## Phase 3.9.1 UI refinements
+
+- Fixed the transaction category picker so it remains open while typing and selecting options; outside clicks close it without an overlay blocking the modal.
+- Added a selectable transaction date to both new and edited transactions (defaults to today).
+- Moved checklist completion controls to the right side, immediately before delete.
+- Improved desktop side gutters and mobile footer centering.
+- Refined the monthly/yearly summary amount layout for narrow screens.
+- Removed rounded corners from native range slider tracks and thumbs.

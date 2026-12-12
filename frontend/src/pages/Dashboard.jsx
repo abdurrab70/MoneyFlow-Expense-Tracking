@@ -140,10 +140,10 @@ export default function Dashboard() {
     try {
       if (confirmAction.kind === "note") {
         await deleteNote(confirmAction.id).unwrap();
-        toast.success("Checklist item deleted");
+        toast.success("Checklist item deleted; expense records were kept");
       } else if (confirmAction.kind === "clear-notes") {
         await clearNotes().unwrap();
-        toast.success("Checklist cleared");
+        toast.success("Checklist cleared; expense records were kept");
       } else {
         await deleteTransaction(confirmAction.id).unwrap();
         toast.success("Transaction deleted");

@@ -935,3 +935,92 @@ div[role="status"] svg { border-radius: 50%; }
   .summary-preview-toolbar > div { width: 100%; }
   .summary-preview-toolbar .secondary-button { flex: 1 1 auto; justify-content: center; }
 }
+
+
+/* Phase 3.9.1 refinements */
+@media (min-width: 1200px) {
+  .main-content { padding-inline: clamp(44px, 7.2vw, 118px) !important; }
+}
+.welcome-row h2 { font-size: clamp(16px, 1.45vw, 19px) !important; }
+.welcome-row p { font-size: 12px !important; }
+
+/* Category suggestions stay inside the dialog and remain clickable. */
+.modal-backdrop { overflow-y: auto !important; }
+.modal { overflow: visible !important; }
+.form-stack, .form-stack label { overflow: visible !important; }
+.category-combo { z-index: 8; }
+.category-combo:has(.category-options) { z-index: 120; }
+.category-options {
+  z-index: 121 !important;
+  max-height: min(230px, 38dvh) !important;
+  overflow-y: auto !important;
+  pointer-events: auto !important;
+}
+.category-options button { position: relative; z-index: 1; cursor: pointer; }
+
+/* Checklist actions sit at the trailing edge: tick, then delete. */
+.quick-checklist-head,
+.quick-checklist-row {
+  grid-template-columns: minmax(0, 1fr) minmax(88px, .42fr) 32px 32px !important;
+}
+.quick-checklist-head > span:nth-child(1) { text-align: left; }
+.quick-checklist-head > span:nth-child(2) { text-align: left; }
+.quick-checklist-row .check-button,
+.quick-checklist-row .icon-button {
+  justify-self: center;
+}
+
+/* Date field is available for both new and edited transactions. */
+.form-stack input[type="date"] { color-scheme: dark; }
+
+/* Native range controls use square edges, matching the rest of the interface. */
+input[type="range"], .range-slider, .slider-track, .slider-thumb {
+  border-radius: 0 !important;
+}
+input[type="range"] { accent-color: var(--accent); }
+input[type="range"]::-webkit-slider-runnable-track { border-radius: 0 !important; }
+input[type="range"]::-webkit-slider-thumb { border-radius: 0 !important; }
+input[type="range"]::-moz-range-track,
+input[type="range"]::-moz-range-progress,
+input[type="range"]::-moz-range-thumb { border-radius: 0 !important; }
+
+.summary-result { min-width: 0; }
+.summary-totals > div { min-width: 0; }
+.summary-totals > div strong { min-width: 0; text-align: right; overflow-wrap: anywhere; }
+.summary-calculation { min-width: 0; }
+.summary-calculation strong { overflow-wrap: anywhere; }
+
+@media (max-width: 640px) {
+  .welcome-row h2 { font-size: 16px !important; }
+  .quick-checklist-head,
+  .quick-checklist-row {
+    grid-template-columns: minmax(0, 1fr) minmax(66px, .42fr) 28px 28px !important;
+    gap: 5px !important;
+  }
+  .quick-checklist-head { font-size: 10px !important; }
+  .quick-checklist-row input { min-width: 0 !important; }
+  .app-footer {
+    align-items: center !important;
+    text-align: center !important;
+    justify-content: center !important;
+  }
+  .app-footer .footer-copy,
+  .app-footer .footer-brand,
+  .app-footer .social-links {
+    width: 100% !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+  .app-footer .footer-copy { flex-direction: column !important; gap: 8px !important; }
+  .summary-result-heading { gap: 10px !important; }
+  .summary-totals > div { padding-inline: 2px !important; }
+}
+@media (max-width: 380px) {
+  .quick-checklist-head,
+  .quick-checklist-row {
+    grid-template-columns: minmax(0, 1fr) minmax(58px, .4fr) 26px 26px !important;
+    gap: 4px !important;
+  }
+  .quick-checklist-row input { padding-inline: 6px !important; font-size: 11px !important; }
+}
