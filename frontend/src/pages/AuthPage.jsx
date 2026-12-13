@@ -85,14 +85,14 @@ function GoogleButton({ onCredential }) {
         window.google.accounts.id.initialize({
           client_id: clientId,
           callback: (response) => latestGoogleCredentialHandler?.(response),
-          use_fedcm_for_button: true,
+          use_fedcm_for_button: false,
         });
         initializedGoogleClientId = clientId;
       }
       const slot = document.getElementById('google-button-slot');
       if (slot) {
         slot.innerHTML = '';
-        window.google.accounts.id.renderButton(slot, { theme: 'filled_black', size: 'large', shape: 'pill', width: 220 });
+        window.google.accounts.id.renderButton(slot, { type: 'standard', theme: 'outline', size: 'large', text: 'continue_with', shape: 'rectangular', logo_alignment: 'left', width: 280 });
       }
     };
 

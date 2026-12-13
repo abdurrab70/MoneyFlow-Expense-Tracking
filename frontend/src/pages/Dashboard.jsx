@@ -451,6 +451,7 @@ export default function Dashboard() {
           </div>
         </section>
 
+        <div className="dashboard-insights-grid">
         <section className="panel insight-panel">
           <div className="section-heading">
             <div>
@@ -492,6 +493,7 @@ export default function Dashboard() {
           </p>
         </section>
         {user && <SummaryCenter transactions={transactions} />}
+        </div>
         <footer className="footer app-footer">
           <div className="footer-copy">
             <div className="footer-brand">
