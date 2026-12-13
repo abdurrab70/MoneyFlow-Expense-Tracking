@@ -16,12 +16,19 @@ import adminRoutes from "./routes/admin.routes.js";
 
 import { notFound, errorHandler } from "./middleware/error.middleware.js";
 
+// --------------------------------------------------
+// Express Application
+// --------------------------------------------------
+
 const app = express();
 
 app.disable("x-powered-by");
 app.set("trust proxy", process.env.NODE_ENV === "production" ? 1 : false);
 
-// Security
+// --------------------------------------------------
+// Security Middleware
+// --------------------------------------------------
+
 app.use(
   helmet({
     crossOriginOpenerPolicy: {
@@ -30,7 +37,10 @@ app.use(
   }),
 );
 
-// CORS
+// --------------------------------------------------
+// CORS Configuration
+// --------------------------------------------------
+
 app.use(
   cors({
     origin(origin, callback) {
@@ -40,18 +50,40 @@ app.use(
 
       return callback(new Error("Origin is not allowed by CORS."));
     },
+
     credentials: true,
+
     methods: ["GET", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"],
+
     allowedHeaders: ["Content-Type", "Authorization"],
   }),
 );
 
-app.use(express.json({ limit: "20kb", strict: true }));
-app.use(express.urlencoded({ extended: false, limit: "20kb" }));
+// --------------------------------------------------
+// Body & Cookie Parsers
+// --------------------------------------------------
+
+app.use(
+  express.json({
+    limit: "20kb",
+    strict: true,
+  }),
+);
+
+app.use(
+  express.urlencoded({
+    extended: false,
+    limit: "20kb",
+  }),
+);
+
 app.use(cookieParser());
 app.use(enforceTrustedOrigin);
 
-// API Rate Limit
+// --------------------------------------------------
+// API Rate Limiter
+// --------------------------------------------------
+
 app.use(
   "/api",
   rateLimit({
@@ -59,6 +91,7 @@ app.use(
     limit: 300,
     standardHeaders: "draft-7",
     legacyHeaders: false,
+
     message: {
       success: false,
       code: "RATE_LIMITED",
@@ -67,7 +100,10 @@ app.use(
   }),
 );
 
+// --------------------------------------------------
 // Root API Status Page
+// --------------------------------------------------
+
 app.get("/", (_req, res) => {
   const isDbConnected = mongoose.connection.readyState === 1;
 
@@ -78,14 +114,19 @@ app.get("/", (_req, res) => {
   const databaseColor = isDbConnected ? "#16a34a" : "#dc2626";
 
   const timestamp = new Date().toISOString();
+  const currentYear = new Date().getFullYear();
 
   res.status(200).type("html").send(`
     <!DOCTYPE html>
     <html lang="en">
       <head>
         <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+          name="viewport"
+          content="width=device-width, initial-scale=1.0"
+        />
         <meta name="theme-color" content="#111827" />
+
         <title>MoneyFlow API Status</title>
 
         <style>
@@ -218,9 +259,13 @@ app.get("/", (_req, res) => {
 
       <body>
         <main class="container">
+
           <header class="header">
             <div class="brand">MoneyFlow</div>
-            <p class="subtitle">Expense Tracking API · Server Status</p>
+
+            <p class="subtitle">
+              Expense Tracking API · Server Status
+            </p>
 
             <div class="status">
               <span class="status-dot"></span>
@@ -229,48 +274,68 @@ app.get("/", (_req, res) => {
           </header>
 
           <section>
-            <h2 class="section-title">API Information</h2>
+            <h2 class="section-title">
+              API Information
+            </h2>
 
             <div class="details">
+
               <div class="item">
                 <span class="label">Application</span>
-                <span class="value">MoneyFlow Expense Tracking API</span>
+                <span class="value">
+                  MoneyFlow Expense Tracking API
+                </span>
               </div>
 
               <div class="item">
                 <span class="label">Server</span>
-                <span class="value">Server is running smoothly 🚀</span>
+                <span class="value">
+                  Server is running smoothly 🚀
+                </span>
               </div>
 
               <div class="item">
                 <span class="label">Database</span>
-                <span class="value" style="color: ${databaseColor}">
-                  ${databaseStatus} ${isDbConnected ? "✅" : "❌"}
+                <span
+                  class="value"
+                  style="color: ${databaseColor}"
+                >
+                  ${databaseStatus}
+                  ${isDbConnected ? "✅" : "❌"}
                 </span>
               </div>
 
               <div class="item">
                 <span class="label">Message</span>
-                <span class="value">Happy Coding! 💻</span>
+                <span class="value">
+                  Happy Coding! 💻
+                </span>
               </div>
 
               <div class="item">
                 <span class="label">Timestamp</span>
-                <span class="value">${timestamp}</span>
+                <span class="value">
+                  ${timestamp}
+                </span>
               </div>
+
             </div>
           </section>
 
           <footer class="footer">
-            © ${new Date().getFullYear()} MoneyFlow · API Status Page
+            © ${currentYear} MoneyFlow · API Status Page
           </footer>
+
         </main>
       </body>
     </html>
   `);
 });
 
-// API Health
+// --------------------------------------------------
+// API Health Check
+// --------------------------------------------------
+
 app.get("/api/health", (_req, res) => {
   res.json({
     success: true,
@@ -278,14 +343,20 @@ app.get("/api/health", (_req, res) => {
   });
 });
 
+// --------------------------------------------------
 // API Routes
+// --------------------------------------------------
+
 app.use("/api/auth", authRoutes);
 app.use("/api/transactions", transactionRoutes);
 app.use("/api/notes", noteRoutes);
 app.use("/api/reports", reportRoutes);
 app.use("/api/admin", adminRoutes);
 
+// --------------------------------------------------
 // Error Handling
+// --------------------------------------------------
+
 app.use(notFound);
 app.use(errorHandler);
 
