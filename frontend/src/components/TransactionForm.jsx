@@ -11,8 +11,8 @@ export default function TransactionForm({ onClose, transaction = null }) {
   const [add, { isLoading: adding }] = useAddTransactionMutation();
   const [update, { isLoading: updating }] = useUpdateTransactionMutation();
   const [updateNote, { isLoading: updatingNote }] = useUpdateNoteMutation();
-  const incomeCategories = ['Salary', 'Eid Bonus', 'Yearly Bonus', 'Sell Product'];
-  const expenseCategories = ['House Rent', 'Electricity Bill', 'Gas Bill','Mobile Recharge', 'Water and Trash', 'Oil', 'Sugar', 'Milk', 'Groceries', 'Food', 'Transport', 'Internet', 'Healthcare', 'Education', 'Shopping'];
+  const incomeCategories = ['Salary', 'Eid Bonus', 'Yearly Bonus'];
+  const expenseCategories = ['House Rent', 'Electricity', 'Gas', 'Water and Trash', 'Oil', 'Sugar', 'Milk', 'Groceries', 'Food', 'Transport', 'Internet', 'Healthcare', 'Education', 'Shopping'];
   const [form, setForm] = useState({
     type: transaction?.type || 'expense',
     amount: transaction?.amount ?? '',

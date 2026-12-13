@@ -1625,3 +1625,21 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
 /* Centered page numbering appears only for multi-page report previews. */
 .a4-summary { position: relative !important; }
 .a4-summary .a4-page-number { position: absolute !important; left: 0 !important; right: 0 !important; bottom: 12mm !important; text-align: center !important; color: #555 !important; font-size: 9px !important; font-weight: 600 !important; line-height: 1 !important; pointer-events: none !important; }
+
+
+/* Phase 3.9.20 — improve dashboard stat label spacing and readability */
+.stats-grid .stat-card .stat-top {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+  min-width: 0; line-height: 1.5; letter-spacing: 0.005em;
+}
+.stats-grid .stat-card .stat-top > .muted {
+  display: block; flex: 1 1 auto; min-width: 0; padding-top: 5px;
+  white-space: normal; overflow-wrap: normal; word-break: normal; text-wrap: pretty;
+  color: var(--mf-muted); font-size: 12px; font-weight: 550;
+}
+.stats-grid .stat-card .stat-icon { flex: 0 0 34px; margin-left: auto; }
+@media (max-width: 700px) {
+  .stats-grid .stat-card .stat-top { gap: 8px; }
+  .stats-grid .stat-card .stat-top > .muted { font-size: 11px; line-height: 1.45; padding-top: 4px; }
+  .stats-grid .stat-card .stat-icon { flex-basis: 30px; }
+}
