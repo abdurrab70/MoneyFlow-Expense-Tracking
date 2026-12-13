@@ -63,7 +63,7 @@ export async function getUserTransactions(userId, filters) {
   const page = Number(filters.page || 1);
   const limit = Number(filters.limit || 50);
   const [transactions, total] = await Promise.all([
-    Transaction.find(filter).sort({ date: -1, createdAt: -1 }).skip((page - 1) * limit).limit(limit).lean(),
+    Transaction.find(filter).sort({ createdAt: -1, _id: -1 }).skip((page - 1) * limit).limit(limit).lean(),
     Transaction.countDocuments(filter),
   ]);
   return { transactions, pagination: { page, limit, total, pages: Math.ceil(total / limit) } };

@@ -1,11 +1,11 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useEffect, useRef } from 'react';
 import { CalendarRange, ChartNoAxesCombined, FileImage, FileText, Printer, X } from 'lucide-react';
 import { useMonthlyReportQuery, useYearlyReportQuery } from '../services/api.js';
-import MoneyAmount from './MoneyAmount.jsx';
 
 const monthName = (month) => new Date(2000, month - 1, 1).toLocaleDateString('en', { month: 'long' });
-const plainAmount = (value) => Number(value || 0).toLocaleString('en-BD', { maximumFractionDigits: 0 });
+const plainAmount = (value) => Number(value || 0).toLocaleString('en-BD', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const formatDate = (value) => new Date(value).toLocaleDateString('en-BD', { day: '2-digit', month: 'short', year: 'numeric' });
+const generatedAt = () => new Date().toLocaleString('en-BD', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true });
 const transactionLabel = (item) => item.sourceNote?.title || item.description || item.category || 'Transaction';
 
 export default function SummaryCenter({ transactions = [] }) {
@@ -15,6 +15,27 @@ export default function SummaryCenter({ transactions = [] }) {
   const [year, setYear] = useState(currentYear);
   const [month, setMonth] = useState(now.getMonth() + 1);
   const [preview, setPreview] = useState(false);
+  const [pdfPreviewUrl, setPdfPreviewUrl] = useState('');
+  const [pdfBusy, setPdfBusy] = useState(false);
+  const [monthlyPage, setMonthlyPage] = useState(1);
+  const a4PagesRef = useRef(null);
+  const [previewScale, setPreviewScale] = useState(1);
+  const monthlyPageSize = 10;
+  useEffect(() => () => { if (pdfPreviewUrl) URL.revokeObjectURL(pdfPreviewUrl); }, [pdfPreviewUrl]);
+  useEffect(() => {
+    if (!preview) return undefined;
+    const host = a4PagesRef.current;
+    if (!host) return undefined;
+    const updateScale = () => {
+      const available = Math.max(280, host.clientWidth - 24);
+      setPreviewScale(Math.min(1, available / 794));
+    };
+    updateScale();
+    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(updateScale) : null;
+    observer?.observe(host);
+    window.addEventListener('resize', updateScale);
+    return () => { observer?.disconnect(); window.removeEventListener('resize', updateScale); };
+  }, [preview]);
   const { data: yearData } = useYearlyReportQuery(year);
   const { data: monthData } = useMonthlyReportQuery({ year, month });
   const yearly = yearData?.report || {};
@@ -35,60 +56,211 @@ export default function SummaryCenter({ transactions = [] }) {
     if (createdB !== createdA) return createdB - createdA;
     return String(b._id || '').localeCompare(String(a._id || ''));
   }), [monthly.transactions]);
+  const monthlyPageCount = Math.max(1, Math.ceil(monthlyTransactions.length / monthlyPageSize));
+  const paginatedMonthlyTransactions = monthlyTransactions.slice((monthlyPage - 1) * monthlyPageSize, monthlyPage * monthlyPageSize);
+  useEffect(() => { setMonthlyPage(1); }, [year, month]);
+  useEffect(() => { if (monthlyPage > monthlyPageCount) setMonthlyPage(monthlyPageCount); }, [monthlyPage, monthlyPageCount]);
 
-  function downloadImage() {
-    const ledgerRows = mode === 'monthly' ? monthlyTransactions : [];
-    const canvas = document.createElement('canvas');
-    canvas.width = 1240;
-    canvas.height = Math.max(1754, 1450 + ledgerRows.length * 46);
-    const ctx = canvas.getContext('2d');
-    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = '#22262E'; ctx.font = 'bold 52px Arial'; ctx.fillText('MoneyFlow', 90, 130);
-    ctx.fillStyle = '#667085'; ctx.font = '24px Arial'; ctx.fillText('FINANCIAL SUMMARY', 90, 190);
-    ctx.fillStyle = '#22262E'; ctx.font = 'bold 42px Arial'; ctx.fillText(title, 90, 280);
-    const rows = [['Total income', income], ['Total expenses', expense], ['Net balance', balance]];
-    rows.forEach(([label, value], index) => {
-      const y = 410 + index * 150;
-      ctx.fillStyle = '#f1f3f5'; ctx.fillRect(80, y - 58, 1080, 112);
-      ctx.fillStyle = '#667085'; ctx.font = '26px Arial'; ctx.fillText(label, 115, y);
-      ctx.fillStyle = '#22262E'; ctx.font = 'bold 32px Arial'; ctx.textAlign = 'right';
-      ctx.fillText(`BDT ${Number(value).toLocaleString('en-US', { maximumFractionDigits: 2 })}`, 1115, y); ctx.textAlign = 'left';
-    });
-    let calculationY = 1010;
-    if (ledgerRows.length) {
-      ctx.fillStyle = '#22262E'; ctx.font = 'bold 26px Arial'; ctx.fillText('Income & expense details', 90, 1010);
-      const tableTop = 1060;
-      ctx.fillStyle = '#eef1f4'; ctx.fillRect(80, tableTop, 1080, 46);
-      ctx.fillStyle = '#344054'; ctx.font = 'bold 19px Arial';
-      ctx.fillText('No.', 100, tableTop + 30); ctx.fillText('Date', 155, tableTop + 30); ctx.fillText('Type', 380, tableTop + 30); ctx.fillText('Details', 550, tableTop + 30);
-      ctx.textAlign = 'right'; ctx.fillText('Amount (BDT)', 1135, tableTop + 30); ctx.textAlign = 'left';
-      ledgerRows.forEach((item, index) => {
-        const y = tableTop + 46 + index * 46;
-        ctx.strokeStyle = '#d7dde5'; ctx.beginPath(); ctx.moveTo(80, y + 1); ctx.lineTo(1160, y + 1); ctx.stroke();
-        ctx.fillStyle = '#344054'; ctx.font = '18px Arial';
-        ctx.fillText(String(index + 1), 100, y + 29);
-        ctx.fillText(formatDate(item.date), 155, y + 29);
-        ctx.fillText(item.type === 'income' ? 'Income' : 'Expense', 380, y + 29);
-        ctx.fillText(transactionLabel(item).slice(0, 34), 550, y + 29);
-        ctx.textAlign = 'right'; ctx.fillText(`BDT ${plainAmount(item.amount)}`, 1135, y + 29); ctx.textAlign = 'left';
+  const reportRows = mode === 'monthly'
+    ? monthlyTransactions.map((item, index) => [String(index + 1), formatDate(item.date), item.type === 'income' ? 'Income' : 'Expense', transactionLabel(item), plainAmount(item.amount)])
+    : Array.from({ length: 12 }, (_, index) => { const value = index + 1; const item = yearly.monthly?.[value] || { income: 0, expense: 0 }; return [monthName(value), plainAmount(item.income), plainAmount(item.expense), plainAmount(item.income - item.expense)]; });
+  const rowChunks = (() => {
+    if (mode !== 'monthly') return [reportRows];
+    const chunks = [];
+    for (let index = 0; index < reportRows.length; index += 30) chunks.push(reportRows.slice(index, index + 30));
+    return chunks.length ? chunks : [[]];
+  })();
+
+  function renderReportCanvases() {
+    const pageWidth = 794;
+    const pageHeight = 1123;
+    const scale = 2;
+    const pages = [];
+    const drawText = (ctx, text, x, y, font = '12px Arial', color = '#222222', align = 'left') => {
+      ctx.font = font; ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = 'alphabetic';
+      ctx.fillText(String(text ?? ''), x, y);
+    };
+    const wrap = (ctx, text, maxWidth, font = '9px Arial') => {
+      ctx.font = font;
+      const words = String(text ?? '').split(/\s+/);
+      const lines = []; let line = '';
+      words.forEach((word) => { const next = line ? `${line} ${word}` : word; if (line && ctx.measureText(next).width > maxWidth) { lines.push(line); line = word; } else line = next; });
+      if (line) lines.push(line);
+      return lines.length ? lines : [''];
+    };
+
+    rowChunks.forEach((rows, pageIndex) => {
+      const canvas = document.createElement('canvas');
+      canvas.width = pageWidth * scale; canvas.height = pageHeight * scale;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(scale, scale); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, pageWidth, pageHeight);
+      // Draw the exact wallet mark used by /logo.svg so Preview, PNG and PDF match.
+      const walletPath = new Path2D('M22,14.5859a2.5038,2.5038,0,0,0-2-2.4494V10.5859a2.5026,2.5026,0,0,0-2.5-2.5h-.793L12.2676,3.6465a2.5027,2.5027,0,0,0-3.5352,0L4.27,8.1093A2.4944,2.4944,0,0,0,2,10.5859v8a2.5026,2.5026,0,0,0,2.5,2.5h13a2.5026,2.5026,0,0,0,2.5-2.5V17.0353A2.5037,2.5037,0,0,0,22,14.5859ZM9.44,4.3535a1.5012,1.5012,0,0,1,2.121,0L15.293,8.0859H5.707ZM17.5,20.0859H4.5a1.5016,1.5016,0,0,1-1.5-1.5v-8a1.5017,1.5017,0,0,1,1.5-1.5h13a1.5017,1.5017,0,0,1,1.5,1.5v1.5H17.5a2.5,2.5,0,0,0,0,5H19v1.5A1.5016,1.5016,0,0,1,17.5,20.0859Zm2-4h-2a1.5,1.5,0,0,1,0-3h2a1.5,1.5,0,1,1,0,3Z');
+      ctx.save(); ctx.translate(56, 48); ctx.scale(29 / 24, 29 / 24);
+      ctx.fillStyle = '#90D5FF'; ctx.fill(walletPath); ctx.restore();
+      drawText(ctx, 'MoneyFlow', 94, 76, 'bold 27px Arial', '#111111');
+      drawText(ctx, 'PERSONAL FINANCE', 738, 75, 'bold 10px Arial', '#333333', 'right');
+      ctx.fillStyle = '#111111'; ctx.fillRect(56, 93, 682, 2);
+      let y = 132;
+      if (pageIndex === 0) {
+        drawText(ctx, 'FINANCIAL SUMMARY', 56, y, 'bold 10px Arial', '#333333');
+        drawText(ctx, title, 56, y + 39, 'bold 28px Arial', '#111111');
+        drawText(ctx, 'A clear overview of your income, expenses and net position.', 56, y + 63, '12px Arial', '#333333');
+        y += 88;
+        const totals = [['Total income', income], ['Total expenses', expense], ['Net balance', balance]];
+        const gap = 10; const cardW = (682 - gap * 2) / 3;
+        totals.forEach(([label, amount], index) => {
+          const x = 56 + index * (cardW + gap);
+          ctx.fillStyle = '#F5F5F5'; ctx.strokeStyle = '#BDBDBD'; ctx.lineWidth = 1;
+          ctx.fillRect(x, y, cardW, 48); ctx.strokeRect(x, y, cardW, 48);
+          drawText(ctx, label, x + 11, y + 17, '10px Arial', '#333333');
+          drawText(ctx, `BDT ${plainAmount(amount)}`, x + 11, y + 36, 'bold 12px Arial', '#111111');
+        });
+        y += 67;
+      }
+      const headers = mode === 'monthly' ? ['No.', 'Date', 'Type', 'Details', 'Amount (BDT)'] : ['Month', 'Income', 'Expenses', 'Net'];
+      const widths = mode === 'monthly' ? [42, 100, 85, 300, 155] : [170.5, 170.5, 170.5, 170.5];
+      if (pageIndex === 0) {
+        drawText(ctx, mode === 'monthly' ? 'Income & expense details' : 'Monthly breakdown', 56, y + 1, 'bold 15px Arial', '#111111');
+        y += 17;
+      }
+      ctx.fillStyle = '#EEEEEE'; ctx.fillRect(56, y, 682, 25);
+      let x = 56;
+      headers.forEach((header, index) => { drawText(ctx, header, x + 6, y + 16, 'bold 9px Arial', '#111111'); x += widths[index]; });
+      y += 25;
+      const footerY = pageHeight - 112;
+      const preparedRows = rows.map((row) => ({
+        row,
+        wrapped: mode === 'monthly' ? wrap(ctx, row[3], widths[3] - 14, '9px Arial') : [],
+      }));
+      const minimumHeights = preparedRows.map(({ wrapped }) => mode === 'monthly' ? Math.max(18, wrapped.length * 10 + 6) : 25);
+      const minimumTotal = minimumHeights.reduce((sum, value) => sum + value, 0);
+      const availableRowsHeight = Math.max(minimumTotal, footerY - y - 10);
+      // Fill a full 30-row page (and the yearly overview), but keep a short
+      // continuation page anchored at the top instead of vertically centering it.
+      const shouldStretchRows = mode !== 'monthly' || rows.length === 30;
+      const extraPerRow = preparedRows.length && shouldStretchRows
+        ? Math.max(0, (availableRowsHeight - minimumTotal) / preparedRows.length)
+        : 0;
+      preparedRows.forEach(({ row, wrapped }, rowIndex) => {
+        const rowHeight = minimumHeights[rowIndex] + extraPerRow;
+        ctx.strokeStyle = '#D0D0D0'; ctx.beginPath(); ctx.moveTo(56, y + rowHeight); ctx.lineTo(738, y + rowHeight); ctx.stroke();
+        x = 56;
+        row.forEach((cell, index) => {
+          if (mode === 'monthly' && index === 3) {
+            const lineHeight = 10;
+            const textBlockHeight = wrapped.length * lineHeight;
+            const firstBaseline = y + Math.max(12, (rowHeight - textBlockHeight) / 2 + 9);
+            wrapped.forEach((line, lineIndex) => drawText(ctx, line, x + 6, firstBaseline + lineIndex * lineHeight, '9px Arial', '#222222'));
+          } else {
+            const numeric = mode === 'monthly' ? index === 4 : index > 0;
+            drawText(ctx, cell, numeric ? x + widths[index] - 7 : x + 6, y + rowHeight / 2 + 3, '9px Arial', '#222222', numeric ? 'right' : 'left');
+          }
+          x += widths[index];
+        });
+        y += rowHeight;
       });
-      calculationY = tableTop + 46 + ledgerRows.length * 46 + 70;
-    }
-    ctx.fillStyle = '#22262E'; ctx.font = 'bold 24px Arial';
-    ctx.fillText(`Summation: Income - Expenses = BDT ${plainAmount(balance)}`, 90, calculationY);
-    ctx.fillStyle = '#667085'; ctx.font = '20px Arial'; ctx.textAlign = 'left'; ctx.fillText(`Generated by MoneyFlow · ${new Date().toLocaleDateString('en-BD')}`, 90, canvas.height - 70); ctx.textAlign = 'right'; ctx.fillText('Develop by: Abdur Rab', 1150, canvas.height - 70); ctx.textAlign = 'left';
-    const anchor = document.createElement('a'); anchor.download = `MoneyFlow-${mode}-${year}${mode === 'monthly' ? `-${String(month).padStart(2, '0')}` : ''}.png`; anchor.href = canvas.toDataURL('image/png'); anchor.click();
+      if (rowChunks.length > 1) {
+        drawText(ctx, `${pageIndex + 1} / ${rowChunks.length}`, pageWidth / 2, pageHeight - 48, 'bold 10px Arial', '#555555', 'center');
+      }
+      if (pageIndex === rowChunks.length - 1) {
+        ctx.fillStyle = '#111111'; ctx.fillRect(56, footerY, 682, 2);
+        drawText(ctx, 'Summation', 56, footerY + 23, 'bold 11px Arial', '#111111');
+        drawText(ctx, `Income − Expenses = BDT ${plainAmount(balance)}`, 738, footerY + 23, 'bold 11px Arial', '#111111', 'right');
+        ctx.fillStyle = '#D0D0D0'; ctx.fillRect(56, footerY + 39, 682, 1);
+        drawText(ctx, `Generated by MoneyFlow · ${generatedAt()}`, 56, footerY + 61, '9px Arial', '#444444');
+        drawText(ctx, 'Developed by: Abdur Rab', 738, footerY + 61, 'bold 9px Arial', '#222222', 'right');
+      }
+      pages.push(canvas);
+    });
+    return pages;
   }
+
+  function makePdfBlob(canvases) {
+    const encoder = new TextEncoder();
+    const chunks = [];
+    const offsets = [0];
+    let length = 0;
+    const append = (part) => { const bytes = typeof part === 'string' ? encoder.encode(part) : part; chunks.push(bytes); length += bytes.length; };
+    const pageCount = canvases.length;
+    const objectCount = 2 + pageCount * 3;
+    append('%PDF-1.4\n%MoneyFlow\n');
+    const object = (id, body) => { offsets[id] = length; append(`${id} 0 obj\n`); append(body); append('\nendobj\n'); };
+    object(1, '<< /Type /Catalog /Pages 2 0 R >>');
+    const kids = canvases.map((_, index) => `${3 + index * 3} 0 R`).join(' ');
+    object(2, `<< /Type /Pages /Kids [${kids}] /Count ${pageCount} >>`);
+    canvases.forEach((canvas, index) => {
+      const pageId = 3 + index * 3; const imageId = pageId + 1; const contentId = pageId + 2;
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.96);
+      const binary = atob(dataUrl.split(',')[1]);
+      const imageBytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i += 1) imageBytes[i] = binary.charCodeAt(i);
+      object(pageId, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 ${imageId} 0 R >> >> /Contents ${contentId} 0 R >>`);
+      offsets[imageId] = length; append(`${imageId} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${canvas.width} /Height ${canvas.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imageBytes.length} >>\nstream\n`); append(imageBytes); append('\nendstream\nendobj\n');
+      const stream = 'q\n595.28 0 0 841.89 0 0 cm\n/Im0 Do\nQ';
+      object(contentId, `<< /Length ${encoder.encode(stream).length} >>\nstream\n${stream}\nendstream`);
+    });
+    const xrefOffset = length;
+    append(`xref\n0 ${objectCount + 1}\n0000000000 65535 f \n`);
+    for (let id = 1; id <= objectCount; id += 1) append(`${String(offsets[id]).padStart(10, '0')} 00000 n \n`);
+    append(`trailer\n<< /Size ${objectCount + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF`);
+    return new Blob(chunks, { type: 'application/pdf' });
+  }
+
+  async function exportPdf() {
+    setPdfBusy(true);
+    try {
+      const canvases = renderReportCanvases();
+      const blob = makePdfBlob(canvases);
+      const url = URL.createObjectURL(blob);
+      setPdfPreviewUrl((old) => { if (old) URL.revokeObjectURL(old); return url; });
+    } catch (error) {
+      console.error('Could not generate PDF:', error);
+      window.alert('PDF export failed. Please try again.');
+    } finally { setPdfBusy(false); }
+  }
+
+  function downloadPdf() {
+    if (!pdfPreviewUrl) return;
+    const link = document.createElement('a'); link.href = pdfPreviewUrl;
+    link.download = `MoneyFlow-${mode}-${year}${mode === 'monthly' ? `-${String(month).padStart(2, '0')}` : ''}.pdf`;
+    document.body.appendChild(link); link.click(); link.remove();
+  }
+
+  async function downloadImage() {
+    try {
+      const pages = renderReportCanvases();
+      const baseName = `MoneyFlow-${mode}-${year}${mode === 'monthly' ? `-${String(month).padStart(2, '0')}` : ''}`;
+      for (let index = 0; index < pages.length; index += 1) {
+        const page = pages[index];
+        const blob = await new Promise((resolve, reject) => page.toBlob((value) => value ? resolve(value) : reject(new Error(`Could not create page ${index + 1}.`)), 'image/png'));
+        const url = URL.createObjectURL(blob); const link = document.createElement('a');
+        link.href = url; link.download = `${baseName}-Page-${index + 1}.png`;
+        document.body.appendChild(link); link.click(); link.remove();
+        await new Promise((resolve) => window.setTimeout(resolve, 180));
+        window.setTimeout(() => URL.revokeObjectURL(url), 5000);
+      }
+    } catch (error) { console.error('Could not export report image:', error); window.alert('Image export failed. Please try again.'); }
+  }
+
 
   return <section className="panel insight-panel summary-center" id="summaries">
     <div className="section-heading"><div><h3>Financial summaries</h3><p className="muted">Review monthly and yearly income, expenses and net balance.</p></div><ChartNoAxesCombined size={21}/></div>
     <div className="summary-tabs"><button className={mode === 'monthly' ? 'active' : ''} onClick={() => setMode('monthly')}><CalendarRange size={15}/> Monthly</button><button className={mode === 'yearly' ? 'active' : ''} onClick={() => setMode('yearly')}><ChartNoAxesCombined size={15}/> Yearly</button></div>
     {mode === 'monthly' ? <div className="summary-periods"><div className="summary-period-group"><span className="summary-overline">RUNNING MONTH</span><button className={`summary-period current ${year === currentYear && month === now.getMonth() + 1 ? 'selected' : ''}`} onClick={() => { setYear(currentYear); setMonth(now.getMonth() + 1); }}><strong>{monthName(now.getMonth() + 1)} {currentYear}</strong><span>Current month summary</span></button></div><div className="summary-period-group"><span className="summary-overline">OTHER MONTHS</span><div className="summary-select-row"><label>Year<select value={year} onChange={(event) => setYear(Number(event.target.value))}>{years.map((value) => <option key={value} value={value}>{value}</option>)}</select></label><label>Month<select value={month} onChange={(event) => setMonth(Number(event.target.value))}>{Array.from({ length: 12 }, (_, index) => index + 1).map((value) => <option key={value} value={value}>{monthName(value)}</option>)}</select></label></div></div></div> : <div className="summary-periods"><div className="summary-period-group"><span className="summary-overline">RUNNING YEAR</span><button className={`summary-period current ${year === currentYear ? 'selected' : ''}`} onClick={() => setYear(currentYear)}><strong>{currentYear}</strong><span>Current financial year</span></button></div><div className="summary-period-group"><span className="summary-overline">YEAR HISTORY</span><div className="summary-year-list">{years.map((value) => <button key={value} className={year === value ? 'selected' : ''} onClick={() => setYear(value)}>{value}</button>)}</div></div></div>}
-    <div className="summary-result"><div className="summary-result-heading"><div><span className="summary-overline">{mode === 'monthly' ? 'MONTHLY RESULT' : 'YEARLY RESULT'}</span><h4>{title}</h4></div><button className="secondary-button" onClick={() => setPreview(true)}>Preview <FileText size={15}/></button></div><div className="summary-totals"><div><span>Income</span><strong className="positive"><MoneyAmount value={income}/></strong></div><div><span>Expenses</span><strong className="negative"><MoneyAmount value={expense}/></strong></div><div><span>Net balance</span><strong><MoneyAmount value={balance}/></strong></div></div>
-      {mode === 'monthly' && <div className="monthly-transactions"><div className="monthly-transactions-heading"><span className="summary-overline">INCOME & EXPENSE DETAILS</span><span>{monthlyTransactions.length} transactions</span></div>{monthlyTransactions.length ? <div className="monthly-table-wrap"><table className="monthly-transactions-table"><thead><tr><th>No.</th><th>Date</th><th>Type</th><th>Details</th><th className="amount-cell">Amount (BDT)</th></tr></thead><tbody>{monthlyTransactions.map((item, index) => <tr key={item._id}><td>{index + 1}</td><td>{formatDate(item.date)}</td><td><span className={`monthly-type ${item.type}`}>{item.type === 'income' ? 'Income' : 'Expense'}</span></td><td>{transactionLabel(item)}</td><td className="amount-cell">{plainAmount(item.amount)}</td></tr>)}</tbody></table></div> : <p className="monthly-transactions-empty">No income or expense transactions recorded for this month.</p>}</div>}
-      {mode === 'yearly' && <div className="summary-month-breakdown"><span className="summary-overline">MONTH-BY-MONTH</span>{Array.from({ length: 12 }, (_, index) => index + 1).map((value) => { const item = yearly.monthly?.[value] || { income: 0, expense: 0 }; return <button key={value} onClick={() => { setMonth(value); setMode('monthly'); }}><span>{monthName(value)}</span><strong><MoneyAmount value={item.income - item.expense}/></strong><small>Income <MoneyAmount value={item.income}/> · Expense <MoneyAmount value={item.expense}/></small></button>; })}</div>}
+    <div className="summary-result"><div className="summary-result-heading"><div><span className="summary-overline">{mode === 'monthly' ? 'MONTHLY RESULT' : 'YEARLY RESULT'}</span><h4>{title}</h4></div><button className="secondary-button" onClick={() => setPreview(true)}>Preview <FileText size={15}/></button></div><div className="summary-totals"><div><span>Income</span><strong className="positive">BDT {plainAmount(income)}</strong></div><div><span>Expenses</span><strong className="negative">BDT {plainAmount(expense)}</strong></div><div><span>Net balance</span><strong>BDT {plainAmount(balance)}</strong></div></div>
+      {mode === 'monthly' && <div className="monthly-transactions"><div className="monthly-transactions-heading"><span className="summary-overline">INCOME & EXPENSE DETAILS</span><span>{monthlyTransactions.length} transactions</span></div>{monthlyTransactions.length ? <><div className="monthly-table-wrap"><table className="monthly-transactions-table"><thead><tr><th>No.</th><th>Date</th><th>Type</th><th>Details</th><th className="amount-cell">Amount (BDT)</th></tr></thead><tbody>{paginatedMonthlyTransactions.map((item, index) => <tr key={item._id}><td>{(monthlyPage - 1) * monthlyPageSize + index + 1}</td><td>{formatDate(item.date)}</td><td><span className={`monthly-type ${item.type}`}>{item.type === 'income' ? 'Income' : 'Expense'}</span></td><td>{transactionLabel(item)}</td><td className="amount-cell">{plainAmount(item.amount)}</td></tr>)}</tbody></table></div><div className="monthly-pagination"><button className="secondary-button" onClick={() => setMonthlyPage((page) => Math.max(1, page - 1))} disabled={monthlyPage === 1}>Prev</button><span>Page {monthlyPage} of {monthlyPageCount}</span><button className="secondary-button" onClick={() => setMonthlyPage((page) => Math.min(monthlyPageCount, page + 1))} disabled={monthlyPage === monthlyPageCount}>Next</button></div></> : <p className="monthly-transactions-empty">No income or expense transactions recorded for this month.</p>}</div>}
+      {mode === 'yearly' && <div className="summary-month-breakdown"><span className="summary-overline">MONTH-BY-MONTH</span>{Array.from({ length: 12 }, (_, index) => index + 1).map((value) => { const item = yearly.monthly?.[value] || { income: 0, expense: 0 }; return <button key={value} onClick={() => { setMonth(value); setMode('monthly'); }}><span>{monthName(value)}</span><strong>BDT {plainAmount(item.income - item.expense)}</strong><small>Income BDT {plainAmount(item.income)} · Expense BDT {plainAmount(item.expense)}</small></button>; })}</div>}
       <div className="summary-calculation"><span>Summation</span><strong>Income − Expenses = BDT {plainAmount(balance)}</strong></div>
     </div>
-    {preview && <div className="summary-preview-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setPreview(false); }}><div className="summary-preview-dialog" role="dialog" aria-modal="true" aria-label="A4 financial summary preview"><div className="summary-preview-toolbar"><strong>Preview</strong><div><button className="secondary-button" onClick={downloadImage}><FileImage size={15}/> Export image</button><button className="secondary-button" onClick={() => window.print()}><Printer size={15}/> Export PDF</button><button className="icon-button" onClick={() => setPreview(false)} aria-label="Close preview"><X size={18}/></button></div></div><article className="a4-summary" id="a4-summary"><div className="a4-brand">MoneyFlow <span>PERSONAL FINANCE</span></div><div className="a4-rule"/><p className="summary-overline">FINANCIAL SUMMARY</p><h1>{title}</h1><p className="a4-subtitle">A clear overview of your income, expenses and net position.</p><div className="a4-total-grid"><div><span>Total income</span><strong>BDT {income.toLocaleString('en-BD')}</strong></div><div><span>Total expenses</span><strong>BDT {expense.toLocaleString('en-BD')}</strong></div><div><span>Net balance</span><strong>BDT {balance.toLocaleString('en-BD')}</strong></div></div>{mode === 'monthly' && <><h2>Income & expense details</h2>{monthlyTransactions.length ? <table className="a4-transactions-table"><thead><tr><th>No.</th><th>Date</th><th>Type</th><th>Details</th><th>Amount (BDT)</th></tr></thead><tbody>{monthlyTransactions.map((item, index) => <tr key={item._id}><td>{index + 1}</td><td>{formatDate(item.date)}</td><td>{item.type === 'income' ? 'Income' : 'Expense'}</td><td>{transactionLabel(item)}</td><td>BDT {plainAmount(item.amount)}</td></tr>)}</tbody></table> : <p>No income or expense transactions recorded for this month.</p>}</>}{mode === 'yearly' && <><h2>Monthly breakdown</h2><table><thead><tr><th>Month</th><th>Income</th><th>Expenses</th><th>Net</th></tr></thead><tbody>{Array.from({ length: 12 }, (_, index) => index + 1).map((value) => { const item = yearly.monthly?.[value] || { income: 0, expense: 0 }; return <tr key={value}><td>{monthName(value)}</td><td>BDT {Number(item.income).toLocaleString('en-BD')}</td><td>BDT {Number(item.expense).toLocaleString('en-BD')}</td><td>BDT {(item.income - item.expense).toLocaleString('en-BD')}</td></tr>; })}</tbody></table></>}<div className="a4-calculation"><span>Summation</span><strong>Income − Expenses = BDT {plainAmount(balance)}</strong></div><footer className="a4-report-footer"><span>Generated by MoneyFlow · {new Date().toLocaleDateString('en-BD')}</span><strong>Develop by: Abdur Rab</strong></footer></article></div></div>}
+    {preview && <div className="summary-preview-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setPreview(false); }}><div className="summary-preview-dialog" role="dialog" aria-modal="true" aria-label="A4 financial summary preview"><div className="summary-preview-toolbar"><strong>Preview</strong><div><button className="secondary-button" onClick={downloadImage}><FileImage size={15}/> Export image</button><button className="secondary-button" onClick={exportPdf} disabled={pdfBusy}><Printer size={15}/> {pdfBusy ? 'Preparing PDF…' : 'Preview PDF'}</button><button className="icon-button" onClick={() => setPreview(false)} aria-label="Close preview"><X size={18}/></button></div></div><div className="a4-report-pages" id="a4-summary" ref={a4PagesRef}>{rowChunks.map((rows, pageIndex) => <article className={`a4-summary ${mode === "monthly" && pageIndex > 0 && rows.length < 30 ? "a4-summary-continuation" : ""}`} key={pageIndex} style={{ "--report-row-count": Math.max(rows.length, 1), zoom: previewScale }}>
+      <div className="a4-brand"><div className="a4-brand-name"><img src="/logo.svg" alt=""/><strong>MoneyFlow</strong></div><span>PERSONAL FINANCE</span></div><div className="a4-rule"/>
+      {pageIndex === 0 && <div className="a4-report-intro"><p className="summary-overline">FINANCIAL SUMMARY</p><h1>{title}</h1><p className="a4-subtitle">A clear overview of your income, expenses and net position.</p><div className="a4-total-grid"><div><span>Total income</span><strong>BDT {plainAmount(income)}</strong></div><div><span>Total expenses</span><strong>BDT {plainAmount(expense)}</strong></div><div><span>Net balance</span><strong>BDT {plainAmount(balance)}</strong></div></div></div>}
+      {pageIndex === 0 && <h2>{mode === 'monthly' ? 'Income & expense details' : 'Monthly breakdown'}</h2>}
+      {mode === 'monthly' ? <table className="a4-transactions-table"><thead><tr><th>No.</th><th>Date</th><th>Type</th><th>Details</th><th className="report-amount-cell">Amount (BDT)</th></tr></thead><tbody>{rows.map((row) => <tr key={row[0]}>{row.map((cell, cellIndex) => <td key={cellIndex} className={cellIndex === 4 ? "report-amount-cell" : ""}>{cell}</td>)}</tr>)}</tbody></table> : <table className="a4-yearly-table"><thead><tr><th>Month</th><th>Income</th><th>Expenses</th><th>Net</th></tr></thead><tbody>{rows.map((row,index)=><tr key={index}>{row.map((cell,cellIndex)=><td key={cellIndex} className={cellIndex > 0 ? "report-amount-cell" : ""}>{cell}</td>)}</tr>)}</tbody></table>}
+      {pageIndex === rowChunks.length - 1 && <div className="a4-report-ending"><div className="a4-calculation"><span>Summation</span><strong>Income − Expenses = BDT {plainAmount(balance)}</strong></div><footer className="a4-report-footer"><span>Generated by MoneyFlow · {generatedAt()}</span><strong>Develop by: Abdur Rab</strong></footer></div>}
+      {rowChunks.length > 1 && <div className="a4-page-number">{pageIndex + 1} / {rowChunks.length}</div>}
+    </article>)}</div></div></div>}
+    {pdfPreviewUrl && <div className="pdf-preview-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) { URL.revokeObjectURL(pdfPreviewUrl); setPdfPreviewUrl(''); } }}><div className="pdf-preview-dialog" role="dialog" aria-modal="true" aria-label="PDF report preview"><div className="pdf-preview-toolbar"><strong>PDF Preview</strong><div><button className="primary-button" onClick={downloadPdf}><FileText size={15}/> Download PDF</button><button className="icon-button" onClick={() => { URL.revokeObjectURL(pdfPreviewUrl); setPdfPreviewUrl(''); }} aria-label="Close PDF preview"><X size={18}/></button></div></div><iframe title="MoneyFlow PDF preview" src={pdfPreviewUrl}/></div></div>}
   </section>;
 }

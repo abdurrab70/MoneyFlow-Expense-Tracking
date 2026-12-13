@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useDispatch } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   Wallet,
   TrendingUp,
@@ -46,7 +46,7 @@ export default function Dashboard() {
   const user = meData?.user;
   const isAuthenticated = Boolean(user);
   const { data: txData, isLoading: txLoading } = useTransactionsQuery(
-    { limit: 500 },
+    { limit: 200 },
     { skip: !isAuthenticated },
   );
   const { data: noteData } = useNotesQuery(undefined, {
@@ -68,7 +68,7 @@ export default function Dashboard() {
   const [confirmAction, setConfirmAction] = useState(null);
   const [transactionFilter, setTransactionFilter] = useState("all");
   const [transactionPage, setTransactionPage] = useState(1);
-  const transactionsPerPage = 6;
+  const transactionsPerPage = 10;
   const [scrollPercent, setScrollPercent] = useState(0);
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -97,7 +97,12 @@ export default function Dashboard() {
     return true;
   }
 
-  const transactions = txData?.transactions || [];
+  const transactions = useMemo(() => [...(txData?.transactions || [])].sort((a, b) => {
+    const createdA = new Date(a.createdAt || a.date || 0).getTime();
+    const createdB = new Date(b.createdAt || b.date || 0).getTime();
+    if (createdB !== createdA) return createdB - createdA;
+    return String(b._id || "").localeCompare(String(a._id || ""));
+  }), [txData?.transactions]);
   const notes = noteData?.notes || [];
   const month = report?.month || { income: 0, expense: 0, balance: 0 };
   const balance = report?.balance || 0;
@@ -152,10 +157,10 @@ export default function Dashboard() {
     try {
       if (confirmAction.kind === "note") {
         await deleteNote(confirmAction.id).unwrap();
-        toast.success("Checklist item deleted; expense records were kept");
+        toast.success("Checklist item deleted.");
       } else if (confirmAction.kind === "clear-notes") {
         await clearNotes().unwrap();
-        toast.success("Checklist cleared; expense records were kept");
+        toast.success("Checklist cleared.");
       } else {
         await deleteTransaction(confirmAction.id).unwrap();
         toast.success("Transaction deleted");
@@ -179,14 +184,14 @@ export default function Dashboard() {
     <div className="app-shell">
       <main className="main-content" id="overview">
         <header className="topbar app-header">
-          <a className="dashboard-brand" href="/" aria-label="MoneyFlow home">
+          <Link className="dashboard-brand" to="/" aria-label="MoneyFlow home">
             <span className="dashboard-logo-wrap">
               <img src="/logo.svg" alt="" />
             </span>
             <strong>MoneyFlow</strong>
-          </a>
+          </Link>
           <nav className="header-links" aria-label="Main navigation">
-            {user?.role === "admin" && <a href="/admin">Admin</a>}
+            {user?.role === "admin" && <Link to="/admin">Admin</Link>}
           </nav>
           <div className="top-actions">
             {!user && (
@@ -212,7 +217,7 @@ export default function Dashboard() {
             </h2>
             <p className="muted">
               {user
-                ? "Here's what's happening with your money."
+                ? "Keep track of your money."
                 : "Track income, expenses and upcoming costs in one simple place."}
             </p>
           </div>
@@ -229,7 +234,7 @@ export default function Dashboard() {
               <button
                 className="primary-button compact add-transaction-date"
                 onClick={() => {
-                  if (requireLogin()) setShowTransactionForm(true);
+                  if (requireLogin()) { setTransactionPage(1); setShowTransactionForm(true); }
                 }}
               >
                 <Plus size={16} /> Add new
@@ -278,7 +283,7 @@ export default function Dashboard() {
               <button
                 className="primary-button compact recent-add-button"
                 onClick={() => {
-                  if (requireLogin()) setShowTransactionForm(true);
+                  if (requireLogin()) { setTransactionPage(1); setShowTransactionForm(true); }
                 }}
               >
                 <Plus size={15} /> {user ? "Add new" : "Login to add"}
@@ -396,17 +401,8 @@ export default function Dashboard() {
             )}
             {visibleTransactions.length > transactionsPerPage && (
               <div className="transaction-pagination" aria-label="Transaction pages">
-                {transactionPage > 1 && (
-                  <button type="button" className="secondary-button" onClick={() => setTransactionPage((page) => Math.max(1, page - 1))}>
-                    Previous
-                  </button>
-                )}
-                <span>Page {transactionPage} of {transactionPageCount}</span>
-                {transactionPage < transactionPageCount && (
-                  <button type="button" className="secondary-button" onClick={() => setTransactionPage((page) => Math.min(transactionPageCount, page + 1))}>
-                    Next
-                  </button>
-                )}
+                <button type="button" className="secondary-button" disabled={transactionPage <= 1} onClick={() => setTransactionPage((page) => Math.max(1, page - 1))}>Prev</button>
+                <button type="button" className="secondary-button" disabled={transactionPage >= transactionPageCount} onClick={() => setTransactionPage((page) => Math.min(transactionPageCount, page + 1))}>Next</button>
               </div>
             )}
           </div>
@@ -563,7 +559,7 @@ export default function Dashboard() {
       </main>
 
       {showTransactionForm && user && (
-        <TransactionForm onClose={() => setShowTransactionForm(false)} />
+        <TransactionForm onClose={() => { setShowTransactionForm(false); setTransactionPage(1); }} />
       )}
       {editingTransaction && user && (
         <TransactionForm

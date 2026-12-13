@@ -50,7 +50,7 @@ export default function ChecklistQuickAdd({ notes = [], onToggle, onDelete }) {
   return <div className="quick-checklist" aria-label="Cost checklist items">
     <div className="quick-checklist-head"><span>Item</span><span>Amount</span><span /><span /></div>
     <div className="quick-checklist-row draft fixed-checklist-draft">
-      <input aria-label="New checklist title" placeholder="e.g. Electricity bill" maxLength={120} value={draft.title} onChange={(event) => setDraft((current) => ({ ...current, title: event.target.value }))} onKeyDown={(event) => { if (event.key === 'Enter') { event.preventDefault(); document.getElementById('checklist-draft-amount')?.focus(); } }} />
+      <input aria-label="New checklist title" placeholder="Add your bill" maxLength={120} value={draft.title} onChange={(event) => setDraft((current) => ({ ...current, title: event.target.value }))} onKeyDown={(event) => { if (event.key === 'Enter') { event.preventDefault(); document.getElementById('checklist-draft-amount')?.focus(); } }} />
       <input id="checklist-draft-amount" aria-label="New checklist amount" type="number" min="0" max="999999999999" step="0.01" placeholder="0.00" value={draft.cost} onChange={(event) => setDraft((current) => ({ ...current, cost: event.target.value }))} onKeyDown={(event) => { if (event.key === 'Enter') { event.preventDefault(); persist(); } }} />
       <button className="check-button" disabled={saving} onClick={() => persist()} aria-label="Add checklist item" title="Add checklist item"><Check size={19}/></button>
       <button className="icon-button subtle" disabled={saving || (!draft.title && !draft.cost)} onClick={() => setDraft(emptyDraft())} aria-label="Clear new checklist row" title="Clear input"><X size={15}/></button>

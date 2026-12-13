@@ -316,3 +316,89 @@ Before deploying, verify the production `.env` values, exact frontend origin in 
 - Monthly Income & Expense Details are ordered by creation time, newest first, so newly added records appear at the top without changing order on unrelated renders.
 - Recent Transactions now show six records per page with Previous and Next controls; controls are shown only when another page is available.
 - Monthly and yearly report queries now provide the Reports cache tag, so adding, editing, deleting or recording transactions automatically refreshes financial summaries without a manual reload.
+
+
+## Phase 3.9.5 — dashboard, report export and documentation
+
+- Recent transactions are sorted newest-first using creation time, with a stable ID tie-breaker; the API request is capped at the backend-supported `limit=200`.
+- The Recent Transactions Add new action is shown on desktop; on small screens the welcome-row Add new action is used to avoid showing the same action twice.
+- Header navigation keeps the default cursor; the MoneyFlow logo and account control remain the intended pointer targets.
+- Preview, PDF and PNG exports are based on the same A4 report markup. PNG export rasterizes the visible report document rather than drawing a separate, simplified report.
+- Preview uses one vertical scroll container, and report spacing has been tightened.
+- Developer Information now places the available GitHub, Discord, LinkedIn and Gmail links at the bottom of the dialog. A personal WhatsApp URL is intentionally not fabricated; add it when a verified profile link is available.
+- See [USER_GUIDE.md](./USER_GUIDE.md) for the updated end-user workflow.
+
+### Phase 3.9.5 verification
+
+Run `pnpm build` from `frontend/` and `pnpm test` / the configured backend checks from `backend/` where available. Also test Recent Transactions ordering after creating a new record, the responsive Add new visibility, preview scrolling, and PDF/PNG output in the target browser.
+
+
+## Phase 3.9.6 updates
+- Authentication screens use the MoneyFlow slate palette with muted accent actions and consistent form focus states.
+- Monthly reports are split into A4 pages when the transaction table exceeds the available page space. The summation and report footer appear at the end of the report.
+- Preview, PDF print layout, and PNG image export use the same report rows and page grouping. PNG export saves one image per report page.
+- On small screens, the Recent transactions Add new action is shown and the welcome-area Add new action is hidden.
+
+
+## Phase 3.9.7
+- Reworked report image export to render a single PNG containing all report pages without relying on SVG image decoding or multiple browser downloads.
+- Rebuilt report pagination around fixed A4 page bounds, repeating the MoneyFlow header and table headings on continuation pages and keeping the final summation/footer at the bottom of the last page.
+- Recent Transactions now displays eight compact rows per page.
+- Developer Information now includes the same five social destinations as the app footer, including WhatsApp.
+- Navigation links use the normal cursor; only the MoneyFlow logo and account control use the pointer cursor.
+
+
+## Phase 3.9.8
+- Monthly report image export follows the A4 preview page structure; PDF continues to print the same preview pages.
+- Yearly monthly-breakdown table spans the full report content width.
+- Developer Information is kept clean without social icons; social links remain in the main footer.
+- Auth pages use the MoneyFlow slate palette with a consistent top-left logo position.
+
+### Phase 3.9.9 — PDF page sizing
+
+The report PDF action now opens a dedicated print document built from the exact visible A4 preview pages. Each preview page is printed at 210 × 297 mm (A4 portrait), with its preview styling retained and one report page per PDF page. In the browser print dialog, choose **Save as PDF** and keep paper size set to **A4** with scale **100%** (disable browser headers/footers if enabled).
+
+## Phase 3.9.10 report export
+- Monthly report preview is paginated at 30 transaction rows per page.
+- Image and PDF exports share the same high-resolution report renderer, including the three summary totals in one horizontal row.
+- PDF preview opens inside the app; use **Download PDF** from that modal to save the file without opening a new browser tab.
+- Monthly and yearly report tables use the full printable content width.
+
+
+## Phase 3.9.12
+- Financial report preview, PNG exports, and PDF output use a strict black-and-white visual system.
+- Multi-page image exports are downloaded as separate `Page-1`, `Page-2`, etc. PNG files.
+- Report transaction rows show numeric amounts without repeating the BDT prefix; amount columns remain right-aligned.
+- Dashboard transaction history shows 15 items per page with Prev/Next controls.
+- Authentication hover and Google sign-in container styling are standardized; dashboard navigation uses client-side routing.
+
+
+## Phase 3.9.13
+
+- A4 report pages use a fixed A4 canvas with transaction rows flexibly distributing available vertical space; PDF and image exports retain the same page dimensions.
+- Financial summary amounts display two decimal places.
+- Recent transactions show 10 entries per page with Prev/Next navigation.
+- Authentication Google wrapper border removed; authentication hover and primary actions use the muted light-blue accent `#90D5FF`.
+
+
+## Phase 3.9.14
+- Removed focus border and focus glow from input/select controls while preserving keyboard focus behavior for buttons and links.
+- Increased dashboard financial metric label emphasis and neutralized the current-month shortcut background.
+- Added 10-row pagination to the monthly Income & Expense Details table.
+- Updated the MoneyFlow logo mark to Light Blue `#90D5FF` and removed the hand cursor from header navigation.
+
+
+## Phase 3.9.16
+- Fixed short continuation pages in the HTML report preview so rows remain directly below the table header, matching image/PDF export alignment.
+- Enabled FedCM for the Google sign-in button to avoid third-party iframe storage-access failures in browsers that restrict embedded storage.
+
+## Phase 3.9.17 — Responsive report preview
+- A4 report preview now scales proportionally to the available viewport width on mobile and tablet while retaining its fixed A4 dimensions and layout for PDF/image exports.
+- Removed mobile table overflow behavior from the A4 preview so the report table remains full-width without an internal horizontal/vertical scrollbar.
+- Added the MoneyFlow wallet mark to the report header using the brand light blue `#90D5FF`; export dimensions and report data remain unchanged.
+
+## Phase 3.9.19
+- The report heading “Income & expense details” appears only on the first page; continuation pages begin with the table header and remaining rows.
+- Multi-page numbering is positioned higher within the printable bottom margin for safer photocopying.
+- The report footer now includes the generated date and time (hours and minutes).
+- Confirmed the frontend source does not call `chrome.storage`, `browser.storage`, `localStorage`, `sessionStorage`, or IndexedDB directly.

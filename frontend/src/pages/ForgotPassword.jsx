@@ -27,7 +27,7 @@ export default function ForgotPassword() {
         <Link className="auth-brand" to="/login"><img src="/logo.svg" alt=""/><span>MoneyFlow</span></Link>
         <div className="visual-copy">
           <span className="eyebrow">PERSONAL FINANCE, SIMPLIFIED</span>
-          <h1>Your money, in a clearer light.</h1>
+          <h2>Your money, in a clearer light.</h2>
           <p>Bring your everyday finances together. Know what comes in, what goes out, and what matters next.</p>
         </div>
         <div className="visual-orbit"><div className="orbit-card">
@@ -35,13 +35,11 @@ export default function ForgotPassword() {
           <small>A little more clarity, every day.</small>
           <div className="orbit-bars"><i/><i/><i/><i/><i/><i/><i/></div>
         </div></div>
-        <div className="visual-caption">A calmer way to stay on top of your finances.</div>
       </section>
       <section className="auth-content">
         <div className="auth-card panel">
-          <div className="eyebrow">ACCOUNT RECOVERY</div>
           <h1>{result?.method === 'google' ? 'Continue with Google' : result ? 'Check your inbox' : 'Forgot your password?'}</h1>
-          <p className="muted">{result?.message || 'Enter the email address associated with your account. We will send a secure reset link if password sign-in is enabled.'}</p>
+          <p className="muted">{result?.message || 'Enter the email address associated with your account.'}</p>
           {!result && <form className="form-stack auth-form" onSubmit={submit}>
             <label>Email address<input required type="email" maxLength="254" autoComplete="email" autoCapitalize="none" spellCheck="false" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="name@example.com" /></label>
             <button className="primary-button" disabled={isLoading}>{isLoading ? 'Sending…' : 'Send reset link'} <Mail size={17}/></button>

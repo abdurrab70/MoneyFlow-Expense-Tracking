@@ -26,7 +26,6 @@ function ProtectedRoute({ children }) {
 export default function App() {
   useEffect(() => {
     document.documentElement.classList.add('dark');
-    localStorage.setItem('mf-theme', 'dark');
   }, []);
 
   return (
