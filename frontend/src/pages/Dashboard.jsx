@@ -105,6 +105,11 @@ export default function Dashboard() {
   }), [txData?.transactions]);
   const notes = noteData?.notes || [];
   const month = report?.month || { income: 0, expense: 0, balance: 0 };
+  const today = new Date();
+  const daysElapsed = today.getDate();
+  const daysInMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate();
+  const averageDailySpend = daysElapsed > 0 ? month.expense / daysElapsed : 0;
+  const projectedMonthlySpend = averageDailySpend * daysInMonth;
   const balance = report?.balance || 0;
   const visibleTransactions = useMemo(
     () =>
@@ -491,6 +496,23 @@ export default function Dashboard() {
           <p className="spending-insight">
             {Math.round(spentPercent)}% of this month's income has been spent.
           </p>
+          <div className="snapshot-pace">
+            <div className="snapshot-pace-heading">
+              <span className="pace-indicator" />
+              <strong>Monthly spending pace</strong>
+            </div>
+            <div className="snapshot-pace-metrics">
+              <div>
+                <span className="muted">Average per day</span>
+                <strong><MoneyAmount value={averageDailySpend} /></strong>
+              </div>
+              <div>
+                <span className="muted">Estimated month-end expenses</span>
+                <strong><MoneyAmount value={projectedMonthlySpend} /></strong>
+              </div>
+            </div>
+            <p>Estimated using your average daily spending across {daysElapsed} {daysElapsed === 1 ? "day" : "days"} this month.</p>
+          </div>
         </section>
         {user && <SummaryCenter transactions={transactions} />}
         </div>

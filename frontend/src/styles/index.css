@@ -1711,3 +1711,15 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
     flex-wrap: wrap;
   }
 }
+
+
+/* Desktop-only monthly pace insight inside the Monthly snapshot panel. */
+.snapshot-pace { display:block; margin-top:25px; padding:17px 18px; border:1px solid #414957; background:linear-gradient(135deg,var(--elevated-bg),var(--card-bg)); }
+.snapshot-pace-heading { display:flex; align-items:center; gap:9px; color:var(--text-primary); font-size:12px; font-weight:750; letter-spacing:.01em; }
+.pace-indicator { width:7px; height:7px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 14%,transparent); }
+.snapshot-pace-metrics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin-top:16px; }
+.snapshot-pace-metrics>div { display:flex; flex-direction:column; gap:6px; min-width:0; }
+.snapshot-pace-metrics span { color:var(--text-secondary); font-size:11px; line-height:1.5; }
+.snapshot-pace-metrics strong { color:var(--text-primary); font-size:17px; line-height:1.4; overflow-wrap:anywhere; }
+.snapshot-pace>p { margin:13px 0 0; color:var(--text-secondary); font-size:10px; line-height:1.5; }
+@media(max-width:680px) { .snapshot-pace { display:none!important; } }
