@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Check, CheckCircle2, Circle, Trash2, X } from 'lucide-react';
+import { Check, CheckCircle2, ClipboardList, Circle, Trash2, X } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useAddNoteMutation, useUpdateNoteMutation } from '../services/api.js';
 
@@ -47,8 +47,17 @@ export default function ChecklistQuickAdd({ notes = [], onToggle, onDelete }) {
     finally { setSaving(false); }
   }
 
-  return <div className="quick-checklist" aria-label="Cost checklist items">
-    <div className="quick-checklist-head"><span>Item</span><span>Amount</span><span /><span /></div>
+  const isEmpty = orderedNotes.length === 0;
+  return <div className={`quick-checklist${isEmpty ? ' is-empty' : ''}`} aria-label="Cost checklist items">
+    {isEmpty ? <div className="checklist-empty-deco" aria-hidden="true">
+      <span className="checklist-empty-ring" />
+      <span className="checklist-empty-ring ring-2" />
+      <span className="checklist-empty-dot dot-1" />
+      <span className="checklist-empty-dot dot-2" />
+      <span className="checklist-empty-dot dot-3" />
+      <span className="checklist-empty-icon"><ClipboardList size={20} /></span>
+      <span className="checklist-empty-hint"><strong>Start your cost list</strong><small>Type a bill or planned cost, then add it</small></span>
+    </div> : <div className="quick-checklist-head"><span>Item</span><span>Amount</span><span /><span /></div>}
     <div className="quick-checklist-row draft fixed-checklist-draft">
       <input aria-label="New checklist title" placeholder="e.g. Electricity bill" maxLength={120} value={draft.title} onChange={(event) => setDraft((current) => ({ ...current, title: event.target.value }))} onKeyDown={(event) => { if (event.key === 'Enter') { event.preventDefault(); document.getElementById('checklist-draft-amount')?.focus(); } }} />
       <input id="checklist-draft-amount" aria-label="New checklist amount" type="number" min="0" max="999999999999" step="0.01" placeholder="0.00" value={draft.cost} onChange={(event) => setDraft((current) => ({ ...current, cost: event.target.value }))} onKeyDown={(event) => { if (event.key === 'Enter') { event.preventDefault(); persist(); } }} />

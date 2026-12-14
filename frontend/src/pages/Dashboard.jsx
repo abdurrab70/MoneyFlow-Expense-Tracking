@@ -22,7 +22,17 @@ import {
 } from "lucide-react";
 import toast from "react-hot-toast";
 import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
+import {
   useMeQuery,
+  useMonthlyReportQuery,
   useLogoutMutation,
   useTransactionsQuery,
   useNotesQuery,
@@ -107,10 +117,8 @@ export default function Dashboard() {
   const month = report?.month || { income: 0, expense: 0, balance: 0 };
   const today = new Date();
   const daysElapsed = today.getDate();
-  const daysInMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate();
   const averageDailySpend = daysElapsed > 0 ? month.expense / daysElapsed : 0;
   const averageDailyNet = daysElapsed > 0 ? (month.income - month.expense) / daysElapsed : 0;
-  const projectedMonthlySpend = averageDailySpend * daysInMonth;
   const balance = report?.balance || 0;
   const visibleTransactions = useMemo(
     () =>
@@ -179,6 +187,57 @@ export default function Dashboard() {
   }
 
   const completedCount = notes.filter((note) => note.isCompleted).length;
+
+  const chartOptions = useMemo(() => {
+    const now = new Date();
+    return Array.from({ length: 12 }, (_, index) => {
+      const date = new Date(now.getFullYear(), now.getMonth() - index, 1);
+      return {
+        value: `${date.getFullYear()}-${date.getMonth() + 1}`,
+        label: date.toLocaleDateString("en", { month: "long", year: "numeric" }),
+        year: date.getFullYear(),
+        month: date.getMonth() + 1,
+      };
+    });
+  }, []);
+  const [chartValue, setChartValue] = useState(chartOptions[0].value);
+  const chartPeriod =
+    chartOptions.find((option) => option.value === chartValue) || chartOptions[0];
+  const { data: chartReport, isFetching: chartFetching } =
+    useMonthlyReportQuery(
+      { year: chartPeriod.year, month: chartPeriod.month },
+      { skip: !isAuthenticated },
+    );
+  const chartDaysInMonth = new Date(chartPeriod.year, chartPeriod.month, 0).getDate();
+  const dailyChartData = Array.from({ length: chartDaysInMonth }, (_, index) => {
+    const day = index + 1;
+    const row = chartReport?.report?.daily?.[day] || { income: 0, expense: 0 };
+    return { day: String(day), expense: Number(row.expense || 0), income: Number(row.income || 0) };
+  });
+  const chartTotalExpense = dailyChartData.reduce((sum, item) => sum + item.expense, 0);
+
+  const [headerHidden, setHeaderHidden] = useState(false);
+  useEffect(() => {
+    let lastY = window.scrollY;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const y = window.scrollY;
+      const diff = y - lastY;
+      if (y <= 8) setHeaderHidden(false);
+      else if (diff > 6) setHeaderHidden(true);
+      else if (diff < -6) setHeaderHidden(false);
+      lastY = y;
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
   const pendingCost = notes
     .filter((note) => !note.isCompleted)
     .reduce((sum, note) => sum + note.cost, 0);
@@ -189,13 +248,13 @@ export default function Dashboard() {
   return (
     <div className="app-shell">
       <main className="main-content" id="overview">
-        <header className="topbar app-header">
-          <Link className="dashboard-brand" to="/" aria-label="MoneyFlow home">
+        <header className={`topbar app-header${headerHidden ? " is-hidden" : ""}`}>
+          <a className="dashboard-brand" href="/" aria-label="MoneyFlow home">
             <span className="dashboard-logo-wrap">
               <img src="/logo.svg" alt="" />
             </span>
             <strong>MoneyFlow</strong>
-          </Link>
+          </a>
           <nav className="header-links" aria-label="Main navigation">
             {user?.role === "admin" && <Link to="/admin">Admin</Link>}
           </nav>
@@ -436,25 +495,6 @@ export default function Dashboard() {
                     <MoneyAmount value={pendingCost} /> pending
                   </strong>
                 </div>
-                {notes.length === 0 && (
-                  <div className="checklist-empty" role="status">
-                    <div className="checklist-empty-art" aria-hidden="true">
-                      <span className="checklist-empty-ring" />
-                      <span className="checklist-empty-ring ring-2" />
-                      <span className="checklist-empty-dot dot-1" />
-                      <span className="checklist-empty-dot dot-2" />
-                      <span className="checklist-empty-dot dot-3" />
-                      <div className="checklist-empty-icon">
-                        <ClipboardList size={22} />
-                      </div>
-                    </div>
-                    <strong>Plan your upcoming costs</strong>
-                    <span>
-                      Add bills, rent or planned purchases below. Tick an item
-                      when you pay it and the expense is recorded for you.
-                    </span>
-                  </div>
-                )}
                 <ChecklistQuickAdd
                   notes={notes}
                   onToggle={handleNoteCompletion}
@@ -527,11 +567,54 @@ export default function Dashboard() {
                 <strong><MoneyAmount value={averageDailyNet} /></strong>
               </div>
               <div>
-                <span className="muted">Estimated month-end expenses</span>
-                <strong><MoneyAmount value={projectedMonthlySpend} /></strong>
+                <span className="muted">Average expenses per day</span>
+                <strong><MoneyAmount value={averageDailySpend} /></strong>
               </div>
             </div>
-            <p>Average net balance is income minus expenses across {daysElapsed} {daysElapsed === 1 ? "day" : "days"} this month. Month-end expenses are estimated from your average daily spending.</p>
+            <p>Based on {daysElapsed} {daysElapsed === 1 ? "day" : "days"} of this month: net balance is income minus expenses, and expenses per day is your total spending divided by those days.</p>
+          </div>
+          <div className="daily-chart">
+            <div className="daily-chart-head">
+              <div>
+                <strong>Daily expenses</strong>
+                <span className="muted">
+                  Total <MoneyAmount value={chartTotalExpense} /> in {chartPeriod.label}
+                </span>
+              </div>
+              <label className="daily-chart-select">
+                <span className="sr-only">Choose month</span>
+                <select
+                  value={chartPeriod.value}
+                  onChange={(event) => setChartValue(event.target.value)}
+                >
+                  {chartOptions.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+            <div className={`daily-chart-body${chartFetching ? " is-loading" : ""}`}>
+              {chartTotalExpense === 0 && !chartFetching ? (
+                <p className="daily-chart-empty muted">No expenses recorded in {chartPeriod.label}.</p>
+              ) : (
+                <ResponsiveContainer width="100%" height={240}>
+                  <BarChart key={chartPeriod.value} data={dailyChartData} margin={{ top: 10, right: 6, left: 0, bottom: 0 }}>
+                    <CartesianGrid vertical={false} stroke="#8a978e33" strokeDasharray="3 3" />
+                    <XAxis dataKey="day" tick={{ fontSize: 10, fill: "#8a978e" }} tickLine={false} axisLine={false} interval="preserveStartEnd" minTickGap={6} />
+                    <YAxis tick={{ fontSize: 10, fill: "#8a978e" }} tickLine={false} axisLine={false} width={46} tickFormatter={(value) => (value >= 1000 ? `${(value / 1000).toFixed(value % 1000 ? 1 : 0)}k` : String(value))} />
+                    <Tooltip
+                      cursor={{ fill: "#8a978e1f" }}
+                      labelFormatter={(day) => `Day ${day}`}
+                      formatter={(value) => [`BDT ${Number(value).toLocaleString("en-BD", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, "Expenses"]}
+                      contentStyle={{ background: "var(--mf-surface)", border: "1px solid var(--mf-border)", borderRadius: 10, fontSize: 12, color: "var(--mf-ink)" }}
+                    />
+                    <Bar dataKey="expense" fill="#5ea57c" radius={[4, 4, 0, 0]} maxBarSize={22} animationDuration={600} />
+                  </BarChart>
+                </ResponsiveContainer>
+              )}
+            </div>
           </div>
         </section>
         {user && <SummaryCenter transactions={transactions} />}

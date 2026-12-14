@@ -1739,7 +1739,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
 .a4-summary .a4-transactions-table.ledger-7 th:nth-child(6),
 .a4-summary .a4-transactions-table.ledger-7 td:nth-child(6) { width: 13% !important; }
 .a4-summary .a4-transactions-table.ledger-7 th:nth-child(7),
-.a4-summary .a4-transactions-table.ledger-7 td:nth-child(7) { width: 19% !important; text-align: right !important; white-space: nowrap !important; }
+.a4-summary .a4-transactions-table.ledger-7 td:nth-child(7) { width: 19% !important; white-space: nowrap !important; }
 
 /* Cost checklist empty state: calm illustration with gentle motion. */
 .checklist-empty {
@@ -1822,4 +1822,148 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
   .checklist-empty-ring,
   .checklist-empty-dot { animation: none !important; }
   .checklist-empty-ring { display: none; }
+}
+
+/* ===== Phase 4: centred report cells ===== */
+.a4-summary .a4-transactions-table th,
+.a4-summary .a4-transactions-table td,
+.a4-summary .a4-yearly-table th,
+.a4-summary .a4-yearly-table td,
+.a4-summary .a4-transactions-table.ledger-7 th,
+.a4-summary .a4-transactions-table.ledger-7 td { text-align: center !important; }
+.a4-summary .report-amount-cell { text-align: center !important; font-variant-numeric: tabular-nums; }
+
+/* ===== Phase 4: header hides on scroll down, returns on scroll up / at top ===== */
+.app-header {
+  position: sticky !important;
+  top: 0;
+  z-index: 40;
+  transition: transform .28s ease, box-shadow .28s ease !important;
+  will-change: transform;
+}
+.app-header.is-hidden { transform: translateY(-100%); }
+.app-header a.dashboard-brand { text-decoration: none; }
+
+/* ===== Phase 4: cost checklist body (same card as the input, no separate block) ===== */
+.quick-checklist.is-empty {
+  position: relative;
+  overflow: hidden;
+  padding: 16px !important;
+  border: 1px dashed var(--mf-accent) !important;
+  border-radius: 16px !important;
+  background: linear-gradient(150deg, var(--mf-surface-muted, var(--mf-canvas)) 0%, var(--mf-surface) 65%) !important;
+  animation: checklistEmptyIn .5s ease-out both;
+}
+.quick-checklist.is-empty .checklist-empty-deco { position: absolute; inset: 0; pointer-events: none; }
+.quick-checklist.is-empty .checklist-empty-deco .checklist-empty-ring {
+  position: absolute; inset: auto; top: -54px; right: -46px; width: 150px; height: 150px;
+  border-radius: 50%; border: 1.5px solid var(--mf-accent); opacity: 0;
+  animation: checklistEmptyRing 3s ease-out infinite;
+}
+.quick-checklist.is-empty .checklist-empty-deco .checklist-empty-ring.ring-2 { animation-delay: 1.5s; }
+.quick-checklist.is-empty .checklist-empty-deco .checklist-empty-dot { position: absolute; }
+.quick-checklist.is-empty .checklist-empty-deco .dot-1 { top: 18px; right: 96px; }
+.quick-checklist.is-empty .checklist-empty-deco .dot-2 { top: 70px; right: 30px; animation-delay: .9s; }
+.quick-checklist.is-empty .checklist-empty-deco .dot-3 { top: 40px; right: 130px; width: 4px; height: 4px; animation-delay: 1.8s; }
+.quick-checklist.is-empty .checklist-empty-deco .checklist-empty-icon {
+  position: absolute; top: 14px; right: 16px; width: 44px; height: 44px; border-radius: 14px;
+  display: grid; place-items: center; background: var(--mf-accent-soft); color: var(--mf-accent);
+  box-shadow: 0 8px 18px rgba(20, 50, 30, .14);
+  animation: checklistEmptyFloat 3.2s ease-in-out infinite;
+}
+.quick-checklist.is-empty .checklist-empty-hint {
+  position: relative; display: flex; flex-direction: column; gap: 3px; padding: 2px 2px 14px; max-width: calc(100% - 70px);
+}
+.quick-checklist.is-empty .checklist-empty-hint strong { font-size: 14px; color: var(--mf-ink); letter-spacing: -.01em; }
+.quick-checklist.is-empty .checklist-empty-hint small { font-size: 11px; color: var(--mf-muted); line-height: 1.5; }
+.quick-checklist.is-empty .quick-checklist-row.draft { position: relative; }
+.quick-checklist.is-empty .quick-checklist-row.draft input { height: 44px; border-radius: 11px !important; }
+.quick-checklist.is-empty .quick-checklist-row.draft .check-button { width: 44px; height: 44px; border-radius: 11px !important; background: var(--mf-accent) !important; color: var(--mf-surface) !important; border: 0 !important; }
+.quick-checklist.is-empty .quick-checklist-row.draft .icon-button { height: 44px; width: 36px; }
+
+/* ===== Phase 4: daily expense chart ===== */
+.snapshot-pace { display: block !important; }
+.daily-chart { margin-top: 18px; padding: 16px; border: 1px solid var(--mf-border); border-radius: 14px; background: var(--mf-canvas); min-width: 0; }
+.daily-chart-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.daily-chart-head strong { display: block; font-size: 13px; margin-bottom: 4px; color: var(--mf-ink); }
+.daily-chart-head span { font-size: 11px; }
+.daily-chart-head .money-amount { color: var(--mf-ink); font-weight: 650; }
+.daily-chart-select select {
+  border: 1px solid var(--mf-border); background: var(--mf-surface); color: var(--mf-ink);
+  border-radius: 10px; padding: 9px 12px; font-size: 12px; font-weight: 600; outline: none;
+  max-width: 100%; min-height: 40px; cursor: pointer;
+}
+.daily-chart-select select:focus { border-color: var(--mf-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--mf-accent) 22%, transparent); }
+.daily-chart-body { width: 100%; min-width: 0; margin-top: 10px; transition: opacity .2s ease; }
+.daily-chart-body.is-loading { opacity: .5; }
+.daily-chart-body .recharts-wrapper, .daily-chart-body .recharts-surface { max-width: 100%; }
+.daily-chart-empty { padding: 56px 0; text-align: center; font-size: 12px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+/* ===== Phase 4: 100% responsive ===== */
+*, *::before, *::after { min-width: 0; }
+html, body { max-width: 100%; overflow-x: hidden; }
+img, svg, video, canvas { max-width: 100%; }
+.main-content, .app-shell { width: 100%; box-sizing: border-box; }
+.main-content { padding-inline: clamp(14px, 4vw, 38px) !important; }
+h1, h2, h3, p { overflow-wrap: anywhere; }
+.welcome-row { flex-wrap: wrap; gap: 12px; }
+.stats-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) !important; }
+.content-grid, .dashboard-insights-grid { grid-template-columns: minmax(0, 1fr) !important; }
+.snapshot-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: clamp(8px, 2vw, 15px) !important; }
+.snapshot-grid strong { font-size: clamp(12px, 2.4vw, 17px) !important; overflow-wrap: anywhere; }
+.snapshot-pace-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 14px !important; }
+.snapshot-pace-metrics strong { font-size: clamp(13px, 2.4vw, 17px) !important; }
+.summary-center, .insight-panel, .section-panel { max-width: 100%; overflow: hidden; }
+.transaction-row, .note-row { flex-wrap: nowrap; }
+.transaction-info, .note-info { min-width: 0; }
+.app-footer { flex-wrap: wrap; }
+.modal { width: min(100%, 470px); max-width: calc(100vw - 24px); }
+.summary-preview-dialog, .pdf-preview-dialog {
+  width: min(1100px, 100vw) !important; max-width: 100vw !important; height: min(94dvh, 1000px) !important;
+}
+.a4-report-pages { max-width: 100%; }
+.a4-summary .a4-transactions-table, .a4-summary .a4-yearly-table { table-layout: fixed; }
+
+@media (max-width: 1024px) {
+  .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .content-grid { grid-template-columns: minmax(0, 1fr) !important; }
+}
+@media (max-width: 768px) {
+  .app-header { grid-template-columns: minmax(0, 1fr) auto !important; gap: 10px !important; padding: 10px 0 12px !important; }
+  .app-header .header-links { grid-column: 1 / -1; justify-content: flex-start; }
+  .app-header .header-links:empty { display: none; }
+  .dashboard-brand { font-size: 17px !important; }
+  .snapshot-pace-metrics { grid-template-columns: minmax(0, 1fr) !important; }
+  .daily-chart-head { flex-direction: column; align-items: stretch; }
+  .daily-chart-select select { width: 100%; }
+  .daily-chart-body .recharts-responsive-container { height: 210px !important; }
+  .daily-chart-body { height: auto; }
+  .summary-preview-dialog, .pdf-preview-dialog { height: 100dvh !important; width: 100vw !important; border: 0 !important; }
+  .summary-preview-backdrop, .pdf-preview-backdrop { padding: 0 !important; }
+}
+@media (max-width: 560px) {
+  .stats-grid { grid-template-columns: minmax(0, 1fr) 1fr !important; gap: 8px !important; }
+  .stat-value { font-size: clamp(15px, 4.8vw, 20px) !important; overflow-wrap: anywhere; }
+  .snapshot-grid { gap: 8px !important; }
+  .quick-checklist.is-empty .checklist-empty-hint { max-width: calc(100% - 56px); }
+  .quick-checklist.is-empty .checklist-empty-deco .checklist-empty-icon { width: 36px; height: 36px; top: 10px; right: 10px; }
+  .quick-checklist.is-empty .checklist-empty-deco .checklist-empty-ring { width: 110px; height: 110px; top: -40px; right: -36px; }
+  .quick-checklist.is-empty .checklist-empty-deco .dot-1 { right: 70px; }
+  .quick-checklist.is-empty .checklist-empty-deco .dot-3 { right: 100px; }
+  .section-heading { flex-wrap: wrap; gap: 8px; }
+  .welcome-row .welcome-actions { width: 100%; }
+  .top-actions .primary-button { font-size: 0; width: 40px; height: 40px; padding: 0; }
+  .transaction-row > strong { white-space: nowrap; }
+  .a4-summary { padding: 14px !important; }
+}
+@media (max-width: 380px) {
+  .stats-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .snapshot-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .snapshot-grid > div { flex-direction: row; justify-content: space-between; align-items: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-header { transition: none !important; }
+  .quick-checklist.is-empty, .quick-checklist.is-empty * { animation: none !important; }
+  .quick-checklist.is-empty .checklist-empty-deco .checklist-empty-ring { display: none; }
 }

@@ -290,7 +290,7 @@ export default function SummaryCenter({ transactions = [] }) {
       ctx.fillRect(56, y, 682, 25);
       let x = 56;
       headers.forEach((header, index) => {
-        drawText(ctx, header, x + 6, y + 16, "bold 9px Arial", "#111111");
+        drawText(ctx, header, x + widths[index] / 2, y + 16, "bold 9px Arial", "#111111", "center");
         x += widths[index];
       });
       y += 25;
@@ -350,22 +350,22 @@ export default function SummaryCenter({ transactions = [] }) {
               drawText(
                 ctx,
                 line,
-                x + 6,
+                x + widths[index] / 2,
                 firstBaseline + lineIndex * lineHeight,
                 "9px Arial",
                 "#222222",
+                "center",
               ),
             );
           } else {
-            const numeric = mode === "monthly" ? index === 6 : index > 0;
             drawText(
               ctx,
               cell,
-              numeric ? x + widths[index] - 7 : x + 6,
+              x + widths[index] / 2,
               y + rowHeight / 2 + 3,
               "9px Arial",
               "#222222",
-              numeric ? "right" : "left",
+              "center",
             );
           }
           x += widths[index];
