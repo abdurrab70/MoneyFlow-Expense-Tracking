@@ -290,7 +290,12 @@ export default function SummaryCenter({ transactions = [] }) {
       ctx.fillRect(56, y, 682, 25);
       let x = 56;
       headers.forEach((header, index) => {
-        drawText(ctx, header, x + widths[index] / 2, y + 16, "bold 9px Arial", "#111111", "center");
+        if (mode === "monthly") {
+          const isAmount = index === headers.length - 1;
+          drawText(ctx, header, isAmount ? x + widths[index] - 7 : x + 6, y + 16, "bold 9px Arial", "#111111", isAmount ? "right" : "left");
+        } else {
+          drawText(ctx, header, x + widths[index] / 2, y + 16, "bold 9px Arial", "#111111", "center");
+        }
         x += widths[index];
       });
       y += 25;
@@ -350,22 +355,23 @@ export default function SummaryCenter({ transactions = [] }) {
               drawText(
                 ctx,
                 line,
-                x + widths[index] / 2,
+                x + 6,
                 firstBaseline + lineIndex * lineHeight,
                 "9px Arial",
                 "#222222",
-                "center",
+                "left",
               ),
             );
           } else {
+            const isAmount = mode === "monthly" && index === row.length - 1;
             drawText(
               ctx,
               cell,
-              x + widths[index] / 2,
+              isAmount ? x + widths[index] - 7 : mode === "monthly" ? x + 6 : x + widths[index] / 2,
               y + rowHeight / 2 + 3,
               "9px Arial",
               "#222222",
-              "center",
+              isAmount ? "right" : mode === "monthly" ? "left" : "center",
             );
           }
           x += widths[index];

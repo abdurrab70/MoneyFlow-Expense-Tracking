@@ -1969,3 +1969,17 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
     min-width: 0 !important;
   }
 }
+
+/* ===== Phase 7: Income & expense table alignment ===== */
+.a4-summary .a4-transactions-table.ledger-7 th,
+.a4-summary .a4-transactions-table.ledger-7 td { text-align: left !important; }
+.a4-summary .a4-transactions-table.ledger-7 th.report-amount-cell,
+.a4-summary .a4-transactions-table.ledger-7 td.report-amount-cell { text-align: right !important; font-variant-numeric: tabular-nums; }
+
+/* ===== Phase 7: no rounded corners anywhere ===== */
+*, *::before, *::after { border-radius: 0 !important; }
+
+/* ===== Phase 7: desktop footer content inset to the content column ===== */
+@media (min-width: 1101px) {
+  .app-footer { padding-left: 128px !important; padding-right: 128px !important; }
+}
