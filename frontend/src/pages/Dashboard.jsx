@@ -601,16 +601,16 @@ export default function Dashboard() {
               ) : (
                 <ResponsiveContainer width="100%" height={240}>
                   <BarChart key={chartPeriod.value} data={dailyChartData} margin={{ top: 10, right: 6, left: 0, bottom: 0 }}>
-                    <CartesianGrid vertical={false} stroke="#8a978e33" strokeDasharray="3 3" />
-                    <XAxis dataKey="day" tick={{ fontSize: 10, fill: "#8a978e" }} tickLine={false} axisLine={false} interval="preserveStartEnd" minTickGap={6} />
-                    <YAxis tick={{ fontSize: 10, fill: "#8a978e" }} tickLine={false} axisLine={false} width={46} tickFormatter={(value) => (value >= 1000 ? `${(value / 1000).toFixed(value % 1000 ? 1 : 0)}k` : String(value))} />
+                    <CartesianGrid vertical={false} stroke="currentColor" strokeOpacity={0.15} strokeDasharray="3 3" />
+                    <XAxis dataKey="day" tick={{ fontSize: 10 }} tickLine={false} axisLine={false} interval="preserveStartEnd" minTickGap={6} />
+                    <YAxis tick={{ fontSize: 10 }} tickLine={false} axisLine={false} width={46} tickFormatter={(value) => (value >= 1000 ? `${(value / 1000).toFixed(value % 1000 ? 1 : 0)}k` : String(value))} />
                     <Tooltip
-                      cursor={{ fill: "#8a978e1f" }}
+                      cursor={{ fill: "currentColor", fillOpacity: 0.08 }}
                       labelFormatter={(day) => `Day ${day}`}
                       formatter={(value) => [`BDT ${Number(value).toLocaleString("en-BD", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, "Expenses"]}
                       contentStyle={{ background: "var(--mf-surface)", border: "1px solid var(--mf-border)", borderRadius: 10, fontSize: 12, color: "var(--mf-ink)" }}
                     />
-                    <Bar dataKey="expense" fill="#5ea57c" radius={[4, 4, 0, 0]} maxBarSize={22} animationDuration={600} />
+                    <Bar dataKey="expense" fill="currentColor" radius={[4, 4, 0, 0]} maxBarSize={22} animationDuration={600} />
                   </BarChart>
                 </ResponsiveContainer>
               )}
