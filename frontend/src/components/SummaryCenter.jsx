@@ -34,8 +34,10 @@ const generatedAt = () =>
     minute: "2-digit",
     hour12: true,
   });
-const transactionLabel = (item) =>
-  item.sourceNote?.title || item.description || item.category || "Transaction";
+const transactionTitle = (item) =>
+  item.sourceNote?.title || item.category || "Transaction";
+const transactionDetails = (item) => item.description || "-";
+const paymentLabel = (item) => item.paymentMethod || "Cash";
 
 export default function SummaryCenter({ transactions = [] }) {
   const now = new Date();
@@ -129,7 +131,9 @@ export default function SummaryCenter({ transactions = [] }) {
           String(index + 1),
           formatDate(item.date),
           item.type === "income" ? "Income" : "Expense",
-          transactionLabel(item),
+          transactionTitle(item),
+          transactionDetails(item),
+          paymentLabel(item),
           plainAmount(item.amount),
         ])
       : Array.from({ length: 12 }, (_, index) => {
@@ -257,11 +261,19 @@ export default function SummaryCenter({ transactions = [] }) {
       }
       const headers =
         mode === "monthly"
-          ? ["No.", "Date", "Type", "Details", "Amount (BDT)"]
+          ? [
+              "No.",
+              "Date",
+              "Type",
+              "Title",
+              "Details",
+              "Payment method",
+              "Amount (BDT)",
+            ]
           : ["Month", "Income", "Expenses", "Net"];
       const widths =
         mode === "monthly"
-          ? [42, 100, 85, 300, 155]
+          ? [34, 78, 62, 130, 170, 90, 118]
           : [170.5, 170.5, 170.5, 170.5];
       if (pageIndex === 0) {
         drawText(
@@ -283,15 +295,26 @@ export default function SummaryCenter({ transactions = [] }) {
       });
       y += 25;
       const footerY = pageHeight - 112;
+      const WRAPPED_COLUMNS = [3, 4];
       const preparedRows = rows.map((row) => ({
         row,
-        wrapped:
-          mode === "monthly"
-            ? wrap(ctx, row[3], widths[3] - 14, "9px Arial")
-            : [],
+        wrapped: row.map((cell, index) =>
+          mode === "monthly" && WRAPPED_COLUMNS.includes(index)
+            ? wrap(ctx, cell, widths[index] - 14, "9px Arial")
+            : null,
+        ),
       }));
       const minimumHeights = preparedRows.map(({ wrapped }) =>
-        mode === "monthly" ? Math.max(18, wrapped.length * 10 + 6) : 25,
+        mode === "monthly"
+          ? Math.max(
+              18,
+              Math.max(
+                ...wrapped.map((lines) => (lines ? lines.length : 0)),
+              ) *
+                10 +
+                6,
+            )
+          : 25,
       );
       const minimumTotal = minimumHeights.reduce(
         (sum, value) => sum + value,
@@ -317,12 +340,13 @@ export default function SummaryCenter({ transactions = [] }) {
         ctx.stroke();
         x = 56;
         row.forEach((cell, index) => {
-          if (mode === "monthly" && index === 3) {
+          const lines = wrapped[index];
+          if (lines) {
             const lineHeight = 10;
-            const textBlockHeight = wrapped.length * lineHeight;
+            const textBlockHeight = lines.length * lineHeight;
             const firstBaseline =
               y + Math.max(12, (rowHeight - textBlockHeight) / 2 + 9);
-            wrapped.forEach((line, lineIndex) =>
+            lines.forEach((line, lineIndex) =>
               drawText(
                 ctx,
                 line,
@@ -333,7 +357,7 @@ export default function SummaryCenter({ transactions = [] }) {
               ),
             );
           } else {
-            const numeric = mode === "monthly" ? index === 4 : index > 0;
+            const numeric = mode === "monthly" ? index === 6 : index > 0;
             drawText(
               ctx,
               cell,
@@ -779,13 +803,15 @@ export default function SummaryCenter({ transactions = [] }) {
                     </h2>
                   )}
                   {mode === "monthly" ? (
-                    <table className="a4-transactions-table">
+                    <table className="a4-transactions-table ledger-7">
                       <thead>
                         <tr>
                           <th>No.</th>
                           <th>Date</th>
                           <th>Type</th>
+                          <th>Title</th>
                           <th>Details</th>
+                          <th>Payment method</th>
                           <th className="report-amount-cell">Amount (BDT)</th>
                         </tr>
                       </thead>
@@ -796,7 +822,9 @@ export default function SummaryCenter({ transactions = [] }) {
                               <td
                                 key={cellIndex}
                                 className={
-                                  cellIndex === 4 ? "report-amount-cell" : ""
+                                  mode === "monthly" && cellIndex === 6
+                                    ? "report-amount-cell"
+                                    : ""
                                 }
                               >
                                 {cell}

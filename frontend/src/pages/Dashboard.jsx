@@ -109,6 +109,7 @@ export default function Dashboard() {
   const daysElapsed = today.getDate();
   const daysInMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate();
   const averageDailySpend = daysElapsed > 0 ? month.expense / daysElapsed : 0;
+  const averageDailyNet = daysElapsed > 0 ? (month.income - month.expense) / daysElapsed : 0;
   const projectedMonthlySpend = averageDailySpend * daysInMonth;
   const balance = report?.balance || 0;
   const visibleTransactions = useMemo(
@@ -435,6 +436,25 @@ export default function Dashboard() {
                     <MoneyAmount value={pendingCost} /> pending
                   </strong>
                 </div>
+                {notes.length === 0 && (
+                  <div className="checklist-empty" role="status">
+                    <div className="checklist-empty-art" aria-hidden="true">
+                      <span className="checklist-empty-ring" />
+                      <span className="checklist-empty-ring ring-2" />
+                      <span className="checklist-empty-dot dot-1" />
+                      <span className="checklist-empty-dot dot-2" />
+                      <span className="checklist-empty-dot dot-3" />
+                      <div className="checklist-empty-icon">
+                        <ClipboardList size={22} />
+                      </div>
+                    </div>
+                    <strong>Plan your upcoming costs</strong>
+                    <span>
+                      Add bills, rent or planned purchases below. Tick an item
+                      when you pay it and the expense is recorded for you.
+                    </span>
+                  </div>
+                )}
                 <ChecklistQuickAdd
                   notes={notes}
                   onToggle={handleNoteCompletion}
@@ -503,15 +523,15 @@ export default function Dashboard() {
             </div>
             <div className="snapshot-pace-metrics">
               <div>
-                <span className="muted">Average per day</span>
-                <strong><MoneyAmount value={averageDailySpend} /></strong>
+                <span className="muted">Average net balance per day</span>
+                <strong><MoneyAmount value={averageDailyNet} /></strong>
               </div>
               <div>
                 <span className="muted">Estimated month-end expenses</span>
                 <strong><MoneyAmount value={projectedMonthlySpend} /></strong>
               </div>
             </div>
-            <p>Estimated using your average daily spending across {daysElapsed} {daysElapsed === 1 ? "day" : "days"} this month.</p>
+            <p>Average net balance is income minus expenses across {daysElapsed} {daysElapsed === 1 ? "day" : "days"} this month. Month-end expenses are estimated from your average daily spending.</p>
           </div>
         </section>
         {user && <SummaryCenter transactions={transactions} />}

@@ -1723,3 +1723,103 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
 .snapshot-pace-metrics strong { color:var(--text-primary); font-size:17px; line-height:1.4; overflow-wrap:anywhere; }
 .snapshot-pace>p { margin:13px 0 0; color:var(--text-secondary); font-size:10px; line-height:1.5; }
 @media(max-width:680px) { .snapshot-pace { display:none!important; } }
+
+/* Report ledger: 7 columns (No., Date, Type, Title, Details, Payment method, Amount).
+   Widths sum to 100% and match the canvas layout used by PDF and image export. */
+.a4-summary .a4-transactions-table.ledger-7 th:nth-child(1),
+.a4-summary .a4-transactions-table.ledger-7 td:nth-child(1) { width: 5% !important; }
+.a4-summary .a4-transactions-table.ledger-7 th:nth-child(2),
+.a4-summary .a4-transactions-table.ledger-7 td:nth-child(2) { width: 11% !important; white-space: nowrap; }
+.a4-summary .a4-transactions-table.ledger-7 th:nth-child(3),
+.a4-summary .a4-transactions-table.ledger-7 td:nth-child(3) { width: 9% !important; }
+.a4-summary .a4-transactions-table.ledger-7 th:nth-child(4),
+.a4-summary .a4-transactions-table.ledger-7 td:nth-child(4) { width: 19% !important; }
+.a4-summary .a4-transactions-table.ledger-7 th:nth-child(5),
+.a4-summary .a4-transactions-table.ledger-7 td:nth-child(5) { width: 24% !important; }
+.a4-summary .a4-transactions-table.ledger-7 th:nth-child(6),
+.a4-summary .a4-transactions-table.ledger-7 td:nth-child(6) { width: 13% !important; }
+.a4-summary .a4-transactions-table.ledger-7 th:nth-child(7),
+.a4-summary .a4-transactions-table.ledger-7 td:nth-child(7) { width: 19% !important; text-align: right !important; white-space: nowrap !important; }
+
+/* Cost checklist empty state: calm illustration with gentle motion. */
+.checklist-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 22px 16px 18px;
+  margin: 14px 0 4px;
+  text-align: center;
+  border: 1px dashed var(--mf-border);
+  border-radius: 14px;
+  background: var(--mf-canvas);
+  animation: checklistEmptyIn .5s ease-out both;
+}
+.checklist-empty strong { color: var(--mf-ink); font-size: 13px; font-weight: 700; }
+.checklist-empty > span { color: var(--mf-muted); font-size: 11px; line-height: 1.6; max-width: 300px; }
+.checklist-empty-art {
+  position: relative;
+  width: 84px;
+  height: 84px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 4px;
+}
+.checklist-empty-icon {
+  position: relative;
+  z-index: 1;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: var(--mf-accent-soft);
+  color: var(--mf-accent);
+  box-shadow: 0 6px 16px rgba(32, 59, 37, 0.12);
+  animation: checklistEmptyFloat 3.2s ease-in-out infinite;
+}
+.checklist-empty-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--mf-accent);
+  opacity: 0;
+  animation: checklistEmptyRing 2.8s ease-out infinite;
+}
+.checklist-empty-ring.ring-2 { animation-delay: 1.4s; }
+.checklist-empty-dot {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mf-accent);
+  opacity: .35;
+  animation: checklistEmptyTwinkle 2.4s ease-in-out infinite;
+}
+.checklist-empty-dot.dot-1 { top: 6px; right: 12px; }
+.checklist-empty-dot.dot-2 { bottom: 10px; left: 8px; animation-delay: .8s; }
+.checklist-empty-dot.dot-3 { top: 18px; left: 4px; width: 4px; height: 4px; animation-delay: 1.6s; }
+
+@keyframes checklistEmptyIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes checklistEmptyFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes checklistEmptyRing {
+  0% { transform: scale(.7); opacity: .55; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+@keyframes checklistEmptyTwinkle {
+  0%, 100% { opacity: .2; transform: scale(.8); }
+  50% { opacity: .75; transform: scale(1.15); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .checklist-empty,
+  .checklist-empty-icon,
+  .checklist-empty-ring,
+  .checklist-empty-dot { animation: none !important; }
+  .checklist-empty-ring { display: none; }
+}
