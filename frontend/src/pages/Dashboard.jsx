@@ -571,7 +571,7 @@ export default function Dashboard() {
                 <strong><MoneyAmount value={averageDailySpend} /></strong>
               </div>
             </div>
-            <p>Based on {daysElapsed} {daysElapsed === 1 ? "day" : "days"} of this month. Expenses per day is your total spending divided by those days.</p>
+            <p>Based on {daysElapsed} {daysElapsed === 1 ? "day" : "days"} of this month.</p>
           </div>
           <div className="daily-chart">
             <div className="daily-chart-head">
