@@ -1967,3 +1967,97 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
   .quick-checklist.is-empty, .quick-checklist.is-empty * { animation: none !important; }
   .quick-checklist.is-empty .checklist-empty-deco .checklist-empty-ring { display: none; }
 }
+
+/* ===== Phase 5: cost checklist empty body, clean flex layout (no overlap) ===== */
+.quick-checklist.is-empty {
+  display: flex !important;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px !important;
+  box-sizing: border-box;
+}
+.quick-checklist.is-empty .checklist-empty-deco {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.quick-checklist.is-empty .checklist-empty-deco .checklist-empty-icon {
+  top: 16px;
+  right: 16px;
+}
+.quick-checklist.is-empty .checklist-empty-hint {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  max-width: calc(100% - 72px);
+}
+.quick-checklist.is-empty .checklist-empty-hint strong { font-size: 14px; line-height: 1.3; color: var(--mf-ink); }
+.quick-checklist.is-empty .checklist-empty-hint small { font-size: 11px; line-height: 1.5; color: var(--mf-muted); }
+
+/* Draft row: flex, title input grows, amount and buttons never shrink */
+.quick-checklist.is-empty .quick-checklist-row.draft {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  grid-template-columns: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  position: relative !important;
+  top: auto !important;
+  min-width: 0;
+}
+.quick-checklist.is-empty .quick-checklist-row.draft > input {
+  box-sizing: border-box !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  margin: 0 !important;
+  min-width: 0 !important;
+  border-radius: 11px !important;
+}
+.quick-checklist.is-empty .quick-checklist-row.draft > input:first-of-type {
+  flex: 1 1 0% !important;
+  width: auto !important;
+}
+.quick-checklist.is-empty .quick-checklist-row.draft > #checklist-draft-amount {
+  flex: 0 0 116px !important;
+  width: 116px !important;
+}
+.quick-checklist.is-empty .quick-checklist-row.draft > button {
+  flex: 0 0 40px !important;
+  width: 40px !important;
+  min-width: 40px !important;
+  height: 40px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: grid !important;
+  place-items: center !important;
+  border-radius: 11px !important;
+}
+.quick-checklist.is-empty .quick-checklist-row.draft > button.check-button {
+  background: var(--mf-accent) !important;
+  color: var(--mf-surface) !important;
+  border: 0 !important;
+}
+.quick-checklist.is-empty .quick-checklist-row.draft > button.icon-button {
+  border: 1px solid var(--mf-border) !important;
+  background: var(--mf-surface) !important;
+  color: var(--mf-muted) !important;
+}
+.quick-checklist.is-empty .quick-checklist-row.draft > button:disabled { opacity: .45; cursor: not-allowed; }
+
+@media (max-width: 560px) {
+  .quick-checklist.is-empty { padding: 14px !important; gap: 12px; }
+  .quick-checklist.is-empty .checklist-empty-hint { max-width: calc(100% - 56px); }
+  .quick-checklist.is-empty .quick-checklist-row.draft { gap: 6px !important; }
+  .quick-checklist.is-empty .quick-checklist-row.draft > #checklist-draft-amount { flex-basis: 92px !important; width: 92px !important; }
+  .quick-checklist.is-empty .quick-checklist-row.draft > input { height: 42px !important; min-height: 42px !important; }
+  .quick-checklist.is-empty .quick-checklist-row.draft > button { flex-basis: 36px !important; width: 36px !important; min-width: 36px !important; height: 36px !important; }
+}

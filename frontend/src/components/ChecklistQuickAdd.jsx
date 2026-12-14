@@ -56,8 +56,8 @@ export default function ChecklistQuickAdd({ notes = [], onToggle, onDelete }) {
       <span className="checklist-empty-dot dot-2" />
       <span className="checklist-empty-dot dot-3" />
       <span className="checklist-empty-icon"><ClipboardList size={20} /></span>
-      <span className="checklist-empty-hint"><strong>Start your cost list</strong><small>Type a bill or planned cost, then add it</small></span>
     </div> : <div className="quick-checklist-head"><span>Item</span><span>Amount</span><span /><span /></div>}
+    {isEmpty && <div className="checklist-empty-hint"><strong>Start your cost list</strong><small>Type a bill or planned cost, then add it</small></div>}
     <div className="quick-checklist-row draft fixed-checklist-draft">
       <input aria-label="New checklist title" placeholder="e.g. Electricity bill" maxLength={120} value={draft.title} onChange={(event) => setDraft((current) => ({ ...current, title: event.target.value }))} onKeyDown={(event) => { if (event.key === 'Enter') { event.preventDefault(); document.getElementById('checklist-draft-amount')?.focus(); } }} />
       <input id="checklist-draft-amount" aria-label="New checklist amount" type="number" min="0" max="999999999999" step="0.01" placeholder="0.00" value={draft.cost} onChange={(event) => setDraft((current) => ({ ...current, cost: event.target.value }))} onKeyDown={(event) => { if (event.key === 'Enter') { event.preventDefault(); persist(); } }} />
