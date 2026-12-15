@@ -2096,3 +2096,60 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   outline: none !important;
   box-shadow: none !important;
 }
+
+
+/* Dashboard activity panels: remove persistent outer/stacked borders and keep spacing consistent. */
+.dashboard-activity-grid {
+  gap: 16px !important;
+  margin-top: 16px !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+.dashboard-activity-panel,
+#transactions,
+#checklist {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background-image: none !important;
+  min-width: 0 !important;
+}
+#transaction-list {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+#transaction-list > div {
+  border-left: 0 !important;
+  border-right: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+#transaction-list > div:last-child { border-bottom: 0 !important; }
+#checklist-items {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+#checklist-items > div {
+  border-left: 0 !important;
+  border-right: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+#checklist-items > div:first-child,
+#checklist-items > div:nth-child(2) { border-bottom: 0 !important; }
+#checklist-items > div:last-child { border-bottom: 0 !important; }
+.monthly-spending-pace {
+  border: 0 !important;
+  border-top: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  padding: 12px 0 0 !important;
+  margin-top: 16px !important;
+}
+.dashboard-insights-grid { gap: 16px !important; margin-top: 16px !important; }
+@media (max-width: 680px) {
+  .dashboard-activity-grid, .dashboard-insights-grid { gap: 16px !important; margin-top: 16px !important; }
+  .dashboard-activity-panel { padding: 16px !important; }
+}

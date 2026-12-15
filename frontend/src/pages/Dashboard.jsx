@@ -325,8 +325,8 @@ export default function Dashboard() {
           />
         </section>
 
-        <section className="!mt-4 !grid !grid-cols-1 !gap-4 !border-0 !bg-transparent min-[1101px]:!grid-cols-2">
-          <div className="!min-w-0 !rounded-none !border-0 !outline-none !bg-[#292E38] !p-5 !shadow-none max-[680px]:!p-[14px]" id="transactions">
+        <section className="dashboard-activity-grid !mt-4 !grid !grid-cols-1 !gap-4 !border-0 !bg-transparent min-[1101px]:!grid-cols-2">
+          <div className="dashboard-activity-panel !min-w-0 !border-0 !outline-none !bg-[#292E38] !p-5 !shadow-none max-[680px]:!p-4" id="transactions">
             <div className="!flex !min-w-0 !items-center !justify-between !gap-3 max-[480px]:!flex-wrap">
               <div className="!min-w-0">
                 <h3 className="!m-0 !mb-[5px] !text-base !font-semibold !leading-[1.45] !tracking-[-0.025em] !text-[#D8DEE9]">Recent transactions</h3>
@@ -455,7 +455,7 @@ export default function Dashboard() {
             )}
           </div>
 
-          <div className="!min-w-0 !border-0 !outline-none !bg-[#292E38] !p-5 !shadow-none max-[680px]:!p-[14px]" id="checklist">
+          <div className="dashboard-activity-panel !min-w-0 !border-0 !outline-none !bg-[#292E38] !p-5 !shadow-none max-[680px]:!p-4" id="checklist">
             <div className="!flex !items-center !justify-between !gap-3">
               <div className="!min-w-0">
                 <h3 className="!m-0 !mb-[5px] !text-base !font-semibold !leading-[1.45] !tracking-[-0.025em] !text-[#D8DEE9]">Cost checklist</h3>
@@ -500,7 +500,7 @@ export default function Dashboard() {
         </section>
 
         <div className="dashboard-insights-grid">
-        <section className="!mt-4 !min-w-0 !bg-[#292E38] !p-5 max-[680px]:!p-[14px]">
+        <section className="!mt-4 !min-w-0 !bg-[#292E38] !p-5 max-[680px]:!p-4">
           <div className="!flex !items-center !justify-between !gap-3 max-[480px]:!flex-wrap">
             <div>
               <h3 className="!m-0 !mb-[5px] !text-base !font-semibold !leading-[1.45] !tracking-[-0.025em] !text-[#D8DEE9]">Monthly snapshot</h3>
@@ -539,7 +539,7 @@ export default function Dashboard() {
           <p className="!my-3 !text-xs !leading-relaxed !text-[#A0A9B8]">
             {spentMessage}.
           </p>
-          <div className="!mt-4 !flex !flex-col !gap-3 !border-t !border-solid !border-[#414957] !pt-4">
+          <div className="monthly-spending-pace !mt-4 !flex !min-w-0 !flex-col !gap-3 !border-0 !pt-4">
             <div className="!flex !items-center !gap-2">
               <span className="!h-2 !w-2 !rounded-full !bg-[#90D5FF]" />
               <strong className="!text-sm !font-semibold !text-[#D8DEE9]">Monthly spending pace</strong>

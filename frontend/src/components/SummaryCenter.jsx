@@ -551,7 +551,7 @@ export default function SummaryCenter({ transactions = [] }) {
   }
 
   return (
-    <section className="!m-0 !mt-0 !min-w-0 !border-0 !bg-[#292E38] !p-5 !shadow-none max-[680px]:!p-[14px]" id="summaries">
+    <section className="!m-0 !mt-0 !min-w-0 !border-0 !bg-[#292E38] !p-5 !shadow-none max-[680px]:!p-4" id="summaries">
       <div className="!flex !min-w-0 !items-center !justify-between !gap-3">
         <div>
           <h3 className="!m-0 !mb-[5px] !text-base !font-semibold !leading-[1.45] !text-[#D8DEE9]">Financial summaries</h3>
