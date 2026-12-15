@@ -5,7 +5,7 @@ import { ShieldCheck, Users, ReceiptText, ClipboardList, ArrowLeft } from 'lucid
 import { useAdminOverviewQuery, useMeQuery, useLogoutMutation } from '../services/api.js';
 import { clearUser } from '../features/auth/authSlice.js';
 import { money } from '../utils/money.js';
-import UserMenu from '../components/UserMenu.jsx';
+import AppHeader from '../components/AppHeader.jsx';
 
 export default function AdminDashboard() {
   const { data: me } = useMeQuery();
@@ -20,7 +20,7 @@ export default function AdminDashboard() {
   const income = stats?.totals?.find((item) => item._id === 'income');
   const expense = stats?.totals?.find((item) => item._id === 'expense');
   return <main className="main-content admin-page">
-    <header className="topbar app-header"><div><div className="dashboard-brand"><span className="dashboard-logo-wrap"><img src="/logo.svg" alt=""/></span><span className="muted tiny">MONEYFLOW ADMIN</span></div><h1>Admin dashboard</h1></div><UserMenu user={me?.user} onLogout={signOut} /></header>
+    <AppHeader user={me?.user} onLogout={signOut} admin />
     <p className="muted admin-intro">Platform overview and recent account activity. This data is available only to server-authorized administrators.</p>
     {isLoading ? <p className="empty-state">Loading admin data…</p> : <>
       <section className="stats-grid admin-stats">

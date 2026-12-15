@@ -48,7 +48,7 @@ import MoneyAmount from "../components/MoneyAmount.jsx";
 import TransactionForm from "../components/TransactionForm.jsx";
 import ConfirmDialog from "../components/ConfirmDialog.jsx";
 import ChecklistQuickAdd from "../components/ChecklistQuickAdd.jsx";
-import UserMenu from "../components/UserMenu.jsx";
+import AppHeader from "../components/AppHeader.jsx";
 import SummaryCenter from "../components/SummaryCenter.jsx";
 
 export default function Dashboard() {
@@ -261,30 +261,7 @@ export default function Dashboard() {
   return (
     <div className="app-shell">
       <main className="main-content" id="overview">
-        <header className={`topbar app-header${headerHidden ? " is-hidden" : ""}`}>
-          <a className="dashboard-brand" href="/" aria-label="MoneyTrack home">
-            <span className="dashboard-logo-wrap">
-              <img src="/logo.svg" alt="" />
-            </span>
-            <strong>MoneyTrack</strong>
-          </a>
-          <nav className="header-links" aria-label="Main navigation">
-            {user?.role === "admin" && <Link to="/admin">Admin</Link>}
-          </nav>
-          <div className="top-actions">
-            {!user && (
-              <button
-                className="login-text-button"
-                onClick={() => navigate("/login")}
-              >
-                Login
-              </button>
-            )}
-            {user && (
-              <UserMenu user={user} onLogout={() => setConfirmLogout(true)} />
-            )}
-          </div>
-        </header>
+        <AppHeader user={user} headerHidden={headerHidden} onLogin={() => navigate("/login")} />
 
         <section className="welcome-row">
           <div>
