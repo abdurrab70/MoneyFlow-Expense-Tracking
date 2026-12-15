@@ -277,12 +277,12 @@ export default function Dashboard() {
           <div>
             <h2>
               {user
-                ? `Good to see you, ${user.name?.split(" ")[0] || "there"}.`
-                : "A clearer view of your money."}
+                ? `Good to see you, ${user.name?.split(" ")[0] || "there"}`
+                : "A clearer view of your money"}
             </h2>
             <p className="muted">
               {user
-                ? "Keep track of your money."
+                ? "Keep track of your money"
                 : "Track income, expenses and upcoming costs in one simple place."}
             </p>
           </div>
@@ -571,7 +571,7 @@ export default function Dashboard() {
                 <strong><MoneyAmount value={averageDailySpend} /></strong>
               </div>
             </div>
-            <p>Based on {daysElapsed} {daysElapsed === 1 ? "day" : "days"} of this month.</p>
+            <p>Based on {daysElapsed} {daysElapsed === 1 ? "day" : "days"} of this month: net balance is income minus expenses, and expenses per day is your total spending divided by those days.</p>
           </div>
           <div className="daily-chart">
             <div className="daily-chart-head">
