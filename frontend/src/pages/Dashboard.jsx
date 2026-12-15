@@ -21,6 +21,8 @@ import {
   ArrowUp,
 } from "lucide-react";
 import toast from "react-hot-toast";
+import { Moon, Sun } from "lucide-react";
+import { getTheme, setTheme } from "../theme";
 import {
   Bar,
   BarChart,
@@ -216,6 +218,12 @@ export default function Dashboard() {
   });
   const chartTotalExpense = dailyChartData.reduce((sum, item) => sum + item.expense, 0);
 
+  const [theme, setThemeState] = useState(getTheme);
+  function toggleTheme() {
+    const next = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    setThemeState(next);
+  }
   const [headerHidden, setHeaderHidden] = useState(false);
   useEffect(() => {
     let lastY = window.scrollY;
@@ -272,6 +280,14 @@ export default function Dashboard() {
             {user?.role === "admin" && <Link to="/admin">Admin</Link>}
           </nav>
           <div className="top-actions">
+            <button
+              className="icon-button theme-toggle"
+              onClick={toggleTheme}
+              aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              title={theme === "dark" ? "Light mode" : "Dark mode"}
+            >
+              {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
+            </button>
             {!user && (
               <button
                 className="login-text-button"
