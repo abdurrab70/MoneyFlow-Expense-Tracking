@@ -6,10 +6,6 @@ import {
   TrendingUp,
   TrendingDown,
   Plus,
-  Github,
-  MessageCircle,
-  Linkedin,
-  Mail,
   ArrowUpRight,
   ArrowDownRight,
   Trash2,
@@ -49,6 +45,7 @@ import TransactionForm from "../components/TransactionForm.jsx";
 import ConfirmDialog from "../components/ConfirmDialog.jsx";
 import ChecklistQuickAdd from "../components/ChecklistQuickAdd.jsx";
 import AppHeader from "../components/AppHeader.jsx";
+import AppFooter from "../components/AppFooter.jsx";
 import SummaryCenter from "../components/SummaryCenter.jsx";
 
 export default function Dashboard() {
@@ -609,70 +606,7 @@ export default function Dashboard() {
         </section>
         {user && <SummaryCenter transactions={transactions} />}
         </div>
-        <footer className="footer app-footer">
-          <div className="footer-copy">
-            <div className="footer-brand">
-              <span className="footer-logo-wrap">
-                <img src="/logo.svg" alt="" />
-              </span>
-              <strong>MoneyTrack</strong>
-            </div>
-            <span>
-              © 2026–{new Date().getFullYear()} MoneyTrack. All rights reserved.
-            </span>
-          </div>
-          <div className="social-links" aria-label="Social links">
-            <a
-              href="https://github.com/abdurrab70"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="GitHub"
-              title="GitHub"
-            >
-              <Github size={18} />
-            </a>
-            <a
-              href="https://wa.me/abdur_rab2001"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="WhatsApp"
-              title="WhatsApp"
-            >
-              <MessageCircle size={18} />
-            </a>
-            <a
-              href="https://www.discord.com/users/1513803127663366287"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Discord"
-              title="Discord"
-            >
-              <img
-                className="discord-brand-icon"
-                src="/discord-logo.svg"
-                alt=""
-              />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/md-abdur-rab-90b110185"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="LinkedIn"
-              title="LinkedIn"
-            >
-              <Linkedin size={18} />
-            </a>
-            <a
-              href="https://mail.google.com/mail/?view=cm&fs=1&to=cse.abdur.rab%40gmail.com"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Gmail"
-              title="Gmail"
-            >
-              <Mail size={18} />
-            </a>
-          </div>
-        </footer>
+        <AppFooter />
       </main>
 
       {showTransactionForm && user && (
