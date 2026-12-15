@@ -1,3 +1,4 @@
+import { applyTheme, getTheme } from './theme';
 import { useEffect } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { useMeQuery } from './services/api.js';
@@ -25,7 +26,7 @@ function ProtectedRoute({ children }) {
 
 export default function App() {
   useEffect(() => {
-    document.documentElement.classList.add('dark');
+    applyTheme(getTheme());
   }, []);
 
   return (
