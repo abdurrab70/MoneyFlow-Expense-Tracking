@@ -556,7 +556,7 @@ export default function SummaryCenter({ transactions = [] }) {
         <div>
           <h3>Financial summaries</h3>
           <p className="muted">
-            Review monthly and yearly income, expenses and net balance.
+            Income, expenses and net, monthly or yearly.
           </p>
         </div>
         <ChartNoAxesCombined size={21} />
@@ -682,8 +682,7 @@ export default function SummaryCenter({ transactions = [] }) {
         </div>
         {mode === "monthly" && (
           <p className="summary-preview-note">
-            Monthly transaction details are available in the report preview and
-            exports.
+            Full details in the preview and exports.
           </p>
         )}
         {mode === "yearly" && (

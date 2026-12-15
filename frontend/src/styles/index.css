@@ -2078,3 +2078,67 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   outline: 2px solid var(--mf-accent, #367a4c);
   outline-offset: 2px;
 }
+
+/* ===== Header: pointer on logo, 10px inset on phones ===== */
+.dashboard-brand, .dashboard-brand * { cursor: pointer !important; }
+@media (max-width: 760px) {
+  .app-header { padding-left: 10px !important; padding-right: 10px !important; }
+}
+
+/* ===== Light theme: black and white. Dark stays the default. ===== */
+html:not(.dark) {
+  --mf-ink: #000000;
+  --mf-muted: #5c5c5c;
+  --mf-accent: #000000;
+  --mf-accent-soft: #efefef;
+  --mf-surface: #ffffff;
+  --mf-surface-muted: #f5f5f5;
+  --mf-canvas: #ffffff;
+  --mf-border: #e0e0e0;
+}
+html:not(.dark), html:not(.dark) body { background: #ffffff; color: #000000; }
+html:not(.dark) .main-content, html:not(.dark) .app-shell, html:not(.dark) .app-header,
+html:not(.dark) .app-footer, html:not(.dark) .sidebar, html:not(.dark) .section-panel,
+html:not(.dark) .stat-card, html:not(.dark) .insight-panel, html:not(.dark) .summary-center,
+html:not(.dark) .daily-chart, html:not(.dark) .modal, html:not(.dark) .panel,
+html:not(.dark) .auth-shell, html:not(.dark) .auth-card, html:not(.dark) .check-summary,
+html:not(.dark) .quick-checklist, html:not(.dark) .date-pill, html:not(.dark) .icon-button {
+  background: #ffffff; color: #000000; border-color: #e0e0e0;
+}
+html:not(.dark) .section-panel, html:not(.dark) .stat-card, html:not(.dark) .insight-panel,
+html:not(.dark) .summary-center, html:not(.dark) .daily-chart, html:not(.dark) .auth-card {
+  border: 1px solid #e0e0e0;
+}
+html:not(.dark) .muted, html:not(.dark) .stat-hint, html:not(.dark) .section-heading p,
+html:not(.dark) .transaction-info span, html:not(.dark) .note-info span,
+html:not(.dark) .snapshot-grid span, html:not(.dark) .footer, html:not(.dark) .auth-foot { color: #5c5c5c; }
+html:not(.dark) .transaction-row, html:not(.dark) .note-row, html:not(.dark) .profile-mini,
+html:not(.dark) .sidebar .brand { border-color: #e0e0e0; }
+html:not(.dark) .side-link { color: #5c5c5c; }
+html:not(.dark) .side-link.active, html:not(.dark) .side-link:hover,
+html:not(.dark) .filter.active, html:not(.dark) .segmented button.active,
+html:not(.dark) .icon-button:hover { background: #efefef; color: #000000; }
+html:not(.dark) .primary-button { background: #000000; color: #ffffff; }
+html:not(.dark) .primary-button:hover { background: #262626; }
+html:not(.dark) .text-button, html:not(.dark) .positive, html:not(.dark) .negative,
+html:not(.dark) .stat-icon, html:not(.dark) .transaction-icon, html:not(.dark) .empty-icon,
+html:not(.dark) .avatar, html:not(.dark) .brand-mark { color: #000000; background: #efefef; }
+html:not(.dark) .progress-track { background: #e6e6e6; }
+html:not(.dark) .progress-track div { background: #000000; }
+html:not(.dark) .daily-chart-body { color: #000000; }
+html:not(.dark) .daily-chart-body .recharts-cartesian-grid line { stroke: #e0e0e0; }
+html:not(.dark) input, html:not(.dark) select, html:not(.dark) textarea {
+  background: #ffffff; color: #000000; border: 1px solid #bdbdbd;
+}
+html:not(.dark) input:focus, html:not(.dark) select:focus { border-color: #000000; box-shadow: none; }
+html:not(.dark) .daily-chart-select select { background: #ffffff; border-color: #bdbdbd; }
+html:not(.dark) .dashboard-brand img, html:not(.dark) .auth-brand img,
+html:not(.dark) .brand img { filter: grayscale(1) contrast(1.1); }
+html:not(.dark) .dashboard-brand, html:not(.dark) .dashboard-brand strong { color: #000000; }
+
+/* Mobile header: logo and Login sit well inside the screen edges */
+@media (max-width: 760px) {
+  .app-header { padding-left: 20px !important; padding-right: 20px !important; }
+}
+/* Modals sit above the sticky header */
+.modal-backdrop { z-index: 200 !important; }
