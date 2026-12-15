@@ -2079,12 +2079,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   outline-offset: 2px;
 }
 
-<<<<<<< HEAD
+
 /* Mobile: keep logo and Login text inset from the screen edges */
 @media (max-width: 760px) {
   .app-header { padding-left: 10px !important; padding-right: 10px !important; }
 }
-=======
 /* ===== Header: pointer on logo, 10px inset on phones ===== */
 .dashboard-brand, .dashboard-brand * { cursor: pointer !important; }
 @media (max-width: 760px) {
@@ -2141,4 +2140,3 @@ html:not(.dark) .daily-chart-select select { background: #ffffff; border-color: 
 html:not(.dark) .dashboard-brand img, html:not(.dark) .auth-brand img,
 html:not(.dark) .brand img { filter: grayscale(1) contrast(1.1); }
 html:not(.dark) .dashboard-brand, html:not(.dark) .dashboard-brand strong { color: #000000; }
->>>>>>> a23861ed56b8d9f44b3bc088bac0edc9cd767f43
