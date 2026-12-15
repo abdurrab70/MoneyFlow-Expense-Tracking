@@ -258,22 +258,22 @@ export default function Dashboard() {
   return (
     <div className="app-shell">
       <main className="main-content" id="overview">
-        <AppHeader user={user} headerHidden={headerHidden} onLogin={() => navigate("/login")} />
+        <AppHeader user={user} onLogout={signOut} headerHidden={headerHidden} onLogin={() => navigate("/login")} />
 
-        <section className="welcome-row">
+        <section className="!my-[22px] !flex !min-w-0 !flex-wrap !items-center !justify-between !gap-[18px] !py-[18px] max-[640px]:!my-2 max-[640px]:!flex-col max-[640px]:!items-start max-[640px]:!gap-3 max-[640px]:!py-[15px]">
           <div>
-            <h2>
+            <h2 className="!m-0 !mb-[5px] !text-[clamp(19px,2vw,23px)] !font-semibold !leading-[1.35] !tracking-[-0.04em] !text-[#D8DEE9]">
               {user
                 ? `Good to see you, ${user.name?.split(" ")[0] || "there"}`
                 : "A clearer view of your money"}
             </h2>
-            <p className="muted">
+            <p className="!m-0 !text-[13px] !leading-[1.65] !text-[#A0A9B8]">
               {user
                 ? "Keep track of your money"
                 : "Track income, expenses and upcoming costs in one simple place."}
             </p>
           </div>
-          <div className="welcome-actions">
+          <div className="!flex !shrink-0 !flex-wrap !items-center !justify-end !gap-2.5 max-[640px]:!w-full max-[640px]:!justify-start">
             {/* <div className="date-pill">
               <CalendarDays size={16} />{" "}
               {new Date().toLocaleDateString("en-BD", {
