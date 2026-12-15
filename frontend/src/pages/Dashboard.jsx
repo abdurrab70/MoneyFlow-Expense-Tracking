@@ -326,14 +326,14 @@ export default function Dashboard() {
         </section>
 
         <section className="content-grid">
-          <div className="panel section-panel" id="transactions">
-            <div className="section-heading">
-              <div>
-                <h3>Recent transactions</h3>
-                <p className="muted">Your latest money movements</p>
+          <div className="!min-w-0 !rounded-none !border !border-solid !border-[#414957] !bg-[#292E38] !p-5 !shadow-none max-[680px]:!p-[14px]" id="transactions">
+            <div className="!flex !min-w-0 !items-center !justify-between !gap-3 max-[480px]:!flex-wrap">
+              <div className="!min-w-0">
+                <h3 className="!m-0 !mb-[5px] !text-base !font-semibold !leading-[1.45] !tracking-[-0.025em] !text-[#D8DEE9]">Recent transactions</h3>
+                <p className="!m-0 !text-xs !leading-[1.6] !text-[#A0A9B8]">Your latest money movements</p>
               </div>
               <button
-                className="primary-button compact recent-add-button"
+                className="primary-button compact recent-add-button !inline-flex !shrink-0 !items-center !justify-center !gap-1.5 !whitespace-nowrap"
                 onClick={() => {
                   if (requireLogin()) { setTransactionPage(1); setShowTransactionForm(true); }
                 }}
@@ -341,13 +341,11 @@ export default function Dashboard() {
                 <Plus size={15} /> {user ? "Add new" : "Login to add"}
               </button>
             </div>
-            <div className="filter-row">
+            <div className="!my-4 !flex !flex-wrap !items-center !gap-2">
               {["all", "income", "expense"].map((filter) => (
                 <button
                   key={filter}
-                  className={
-                    transactionFilter === filter ? "filter active" : "filter"
-                  }
+                  className={`!rounded-md !border !px-3 !py-2 !text-xs !font-medium !transition-colors ${transactionFilter === filter ? "!border-[#536273] !bg-[#39434C] !text-[#D8DEE9]" : "!border-[#414957] !bg-transparent !text-[#A0A9B8] hover:!border-[#647386] hover:!text-[#D8DEE9]"}`}
                   onClick={() => { setTransactionFilter(filter); setTransactionPage(1); }}
                 >
                   {filter === "all"
@@ -357,24 +355,24 @@ export default function Dashboard() {
               ))}
             </div>
             {txLoading ? (
-              <p className="empty-state">Loading transactions…</p>
+              <p className="!my-6 !text-center !text-[13px] !leading-[1.65] !text-[#A0A9B8]">Loading transactions…</p>
             ) : visibleTransactions.length === 0 ? (
-              <div className="empty-state">
-                <div className="empty-icon">
-                  <Wallet />
+              <div className="!flex !flex-col !items-center !gap-2 !px-3 !py-8 !text-center !text-[13px] !leading-[1.65] !text-[#A0A9B8]">
+                <div className="!mb-1 !grid !h-11 !w-11 !place-items-center !bg-[#323845] !text-[#B9C9CD]">
+                  <Wallet size={21} />
                 </div>
-                <strong>
+                <strong className="!text-sm !font-semibold !text-[#D8DEE9]">
                   {user
                     ? "No transactions yet"
                     : "Your transactions will appear here"}
                 </strong>
-                <span>
+                <span className="!max-w-[330px]">
                   {user
                     ? "Add your first income or expense to get started."
                     : "Sign in to keep your personal income and expenses private."}
                 </span>
                 <button
-                  className="text-button"
+                  className="text-button !mt-2 !border-0 !bg-transparent !text-xs !font-semibold !text-[#B9C9CD] hover:!text-[#D8DEE9]"
                   onClick={() => {
                     if (requireLogin()) setShowTransactionForm(true);
                   }}
@@ -383,18 +381,18 @@ export default function Dashboard() {
                 </button>
               </div>
             ) : (
-              <div className="transaction-list">
+              <div className="!flex !flex-col">
                 {paginatedTransactions.map((transaction) => (
-                  <div className="transaction-row" key={transaction._id}>
-                    <div className={`transaction-icon ${transaction.type}`}>
+                  <div className="!flex !min-h-12 !min-w-0 !items-center !gap-3 !border-b !border-solid !border-[#414957] !py-[13px] last:!border-b-0 max-[680px]:!gap-2" key={transaction._id}>
+                    <div className="!grid !h-8 !w-8 !shrink-0 !place-items-center !bg-[#323845] !text-[#B9C9CD]">
                       {transaction.type === "income" ? (
                         <ArrowDownRight size={18} />
                       ) : (
                         <ArrowUpRight size={18} />
                       )}
                     </div>
-                    <div className="transaction-info">
-                      <strong>
+                    <div className="!flex !min-w-0 !flex-1 !flex-col !gap-[3px]">
+                      <strong className="!overflow-hidden !text-ellipsis !text-[13px] !font-semibold !leading-[1.4] !text-[#D8DEE9]">
                         {transaction.sourceNote
                           ? notes.find(
                               (item) => item._id === transaction.sourceNote,
@@ -411,7 +409,7 @@ export default function Dashboard() {
                               ) || "Checklist expense"
                             : transaction.category}
                       </strong>
-                      <span>
+                      <span className="!overflow-hidden !text-ellipsis !text-[11px] !leading-[1.5] !text-[#A0A9B8]">
                         {transaction.sourceNote ||
                         transaction.category === "Checklist"
                           ? "Cost checklist"
@@ -420,16 +418,14 @@ export default function Dashboard() {
                       </span>
                     </div>
                     <strong
-                      className={
-                        transaction.type === "income" ? "positive" : "negative"
-                      }
+                      className="!shrink-0 !whitespace-nowrap !text-[13px] !font-semibold !text-[#D8DEE9] max-[680px]:!text-[11px]"
                     >
                       {transaction.type === "income" ? "+" : "−"}
                       <MoneyAmount value={transaction.amount} />
                     </strong>
                     <>
                       <button
-                        className="icon-button subtle"
+                        className="icon-button subtle !grid !h-7 !w-7 !shrink-0 !place-items-center !rounded-md !border !border-solid !border-[#414957] !bg-transparent !text-[#A0A9B8] hover:!border-[#647386] hover:!text-[#D8DEE9]"
                         onClick={() => setEditingTransaction(transaction)}
                         title="Edit transaction"
                         aria-label="Edit transaction"
@@ -437,7 +433,7 @@ export default function Dashboard() {
                         <SquarePen size={15} />
                       </button>
                       <button
-                        className="icon-button subtle"
+                        className="icon-button subtle !grid !h-7 !w-7 !shrink-0 !place-items-center !rounded-md !border !border-solid !border-[#414957] !bg-transparent !text-[#A0A9B8] hover:!border-[#647386] hover:!text-[#D8DEE9]"
                         onClick={() => transaction.sourceNote
                           ? requestDelete("note", transaction.sourceNote)
                           : requestDelete("transaction", transaction._id)}
@@ -452,9 +448,9 @@ export default function Dashboard() {
               </div>
             )}
             {visibleTransactions.length > transactionsPerPage && (
-              <div className="transaction-pagination" aria-label="Transaction pages">
-                <button type="button" className="secondary-button" disabled={transactionPage <= 1} onClick={() => setTransactionPage((page) => Math.max(1, page - 1))}>Prev</button>
-                <button type="button" className="secondary-button" disabled={transactionPage >= transactionPageCount} onClick={() => setTransactionPage((page) => Math.min(transactionPageCount, page + 1))}>Next</button>
+              <div className="!mt-3 !flex !items-center !justify-end !gap-2 !border-t !border-solid !border-[#414957] !pt-3" aria-label="Transaction pages">
+                <button type="button" className="secondary-button !min-h-[34px] !border !border-solid !border-[#4A5361] !bg-[#323845] !px-3 !py-[7px] !text-xs !text-[#D8DEE9] disabled:!cursor-not-allowed disabled:!opacity-40" disabled={transactionPage <= 1} onClick={() => setTransactionPage((page) => Math.max(1, page - 1))}>Prev</button>
+                <button type="button" className="secondary-button !min-h-[34px] !border !border-solid !border-[#4A5361] !bg-[#323845] !px-3 !py-[7px] !text-xs !text-[#D8DEE9] disabled:!cursor-not-allowed disabled:!opacity-40" disabled={transactionPage >= transactionPageCount} onClick={() => setTransactionPage((page) => Math.min(transactionPageCount, page + 1))}>Next</button>
               </div>
             )}
           </div>

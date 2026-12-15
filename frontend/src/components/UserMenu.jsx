@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { createPortal } from 'react-dom';
 import { ChevronDown, LogOut, BookOpen, Code2, ShieldCheck } from 'lucide-react';
@@ -6,8 +6,24 @@ import Modal from './Modal.jsx';
 
 export default function UserMenu({ user, onLogout }) {
   const [open, setOpen] = useState(false);
+  const menuRef = useRef(null);
   const [guide, setGuide] = useState(false);
   const [developer, setDeveloper] = useState(false);
+  useEffect(() => {
+    if (!open) return undefined;
+    const handleOutsidePointer = (event) => {
+      if (!menuRef.current?.contains(event.target)) setOpen(false);
+    };
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('pointerdown', handleOutsidePointer);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', handleOutsidePointer);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [open]);
   useEffect(() => {
     const showGuide = () => setGuide(true);
     const showDeveloper = () => setDeveloper(true);
@@ -16,13 +32,12 @@ export default function UserMenu({ user, onLogout }) {
     return () => { document.removeEventListener('moneyflow:guide', showGuide); document.removeEventListener('moneyflow:developer', showDeveloper); };
   }, []);
   if (!user) return null;
-  return <div className="user-menu-wrap">
+  return <div className="user-menu-wrap" ref={menuRef}>
     <button className="user-menu-trigger" onClick={() => setOpen((value) => !value)} aria-expanded={open}>
       <span className="user-menu-avatar">{user?.name?.[0]?.toUpperCase() || 'M'}</span>
       <span className="user-menu-name">{user?.name || 'Account'}</span><ChevronDown size={16}/>
     </button>
     {open && <>
-      <button className="menu-dismiss" aria-label="Close user menu" onClick={() => setOpen(false)} />
       <div className="user-menu-panel">
         <div className="user-menu-profile"><strong>{user?.name}</strong><span>{user?.email}</span></div>
         {user?.role === 'admin' && <Link to="/admin" onClick={() => setOpen(false)}><ShieldCheck size={16}/> Admin dashboard</Link>}
