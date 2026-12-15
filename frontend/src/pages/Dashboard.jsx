@@ -325,7 +325,7 @@ export default function Dashboard() {
           />
         </section>
 
-        <section className="content-grid">
+        <section className="!mt-4 !grid !grid-cols-1 !gap-4 !border-0 !bg-transparent min-[1101px]:!grid-cols-2">
           <div className="!min-w-0 !rounded-none !border-0 !bg-[#292E38] !p-5 !shadow-none max-[680px]:!p-[14px]" id="transactions">
             <div className="!flex !min-w-0 !items-center !justify-between !gap-3 max-[480px]:!flex-wrap">
               <div className="!min-w-0">
@@ -455,7 +455,7 @@ export default function Dashboard() {
             )}
           </div>
 
-          <div className="!min-w-0 !border !border-solid !border-[#414957] !bg-[#292E38] !p-5 max-[680px]:!p-[14px]" id="checklist">
+          <div className="!min-w-0 !border-0 !bg-[#292E38] !p-5 max-[680px]:!p-[14px]" id="checklist">
             <div className="!flex !items-center !justify-between !gap-3">
               <div className="!min-w-0">
                 <h3 className="!m-0 !mb-[5px] !text-base !font-semibold !leading-[1.45] !tracking-[-0.025em] !text-[#D8DEE9]">Cost checklist</h3>
@@ -500,61 +500,61 @@ export default function Dashboard() {
         </section>
 
         <div className="dashboard-insights-grid">
-        <section className="panel insight-panel">
-          <div className="section-heading">
+        <section className="!mt-4 !min-w-0 !bg-[#292E38] !p-5 max-[680px]:!p-[14px]">
+          <div className="!flex !items-center !justify-between !gap-3 max-[480px]:!flex-wrap">
             <div>
-              <h3>Monthly snapshot</h3>
-              <p className="muted">A quick look at this month's activity</p>
+              <h3 className="!m-0 !mb-[5px] !text-base !font-semibold !leading-[1.45] !tracking-[-0.025em] !text-[#D8DEE9]">Monthly snapshot</h3>
+              <p className="!m-0 !text-xs !leading-[1.6] !text-[#A0A9B8]">A quick look at this month's activity</p>
             </div>
-            <span className="date-pill">
+            <span className="!inline-flex !items-center !border !border-solid !border-[#414957] !px-3 !py-2 !text-xs !text-[#A0A9B8]">
               {new Date().toLocaleDateString("en", {
                 month: "long",
                 year: "numeric",
               })}
             </span>
           </div>
-          <div className="snapshot-grid">
-            <div>
-              <span className="muted">Income</span>
-              <strong className="positive">
+          <div className="!my-5 !grid !grid-cols-3 !gap-4 max-[480px]:!grid-cols-1">
+            <div className="!flex !min-w-0 !flex-col !gap-2">
+              <span className="!text-xs !text-[#A0A9B8]">Income</span>
+              <strong className="!text-base !font-semibold !text-[#D8DEE9]">
                 <MoneyAmount value={month.income} />
               </strong>
             </div>
-            <div>
-              <span className="muted">Expenses</span>
-              <strong className="negative">
+            <div className="!flex !min-w-0 !flex-col !gap-2">
+              <span className="!text-xs !text-[#A0A9B8]">Expenses</span>
+              <strong className="!text-base !font-semibold !text-[#D8DEE9]">
                 <MoneyAmount value={month.expense} />
               </strong>
             </div>
-            <div>
-              <span className="muted">Net balance</span>
-              <strong>
+            <div className="!flex !min-w-0 !flex-col !gap-2">
+              <span className="!text-xs !text-[#A0A9B8]">Net balance</span>
+              <strong className="!text-base !font-semibold !text-[#D8DEE9]">
                 <MoneyAmount value={month.balance} />
               </strong>
             </div>
           </div>
-          <div className="progress-track">
-            <div style={{ width: `${spentPercent}%` }} />
+          <div className="!h-2 !w-full !overflow-hidden !bg-[#323845]">
+            <div className="!h-full !bg-[#90D5FF]" style={{ width: `${spentPercent}%` }} />
           </div>
-          <p className="spending-insight">
+          <p className="!my-3 !text-xs !leading-relaxed !text-[#A0A9B8]">
             {spentMessage}.
           </p>
-          <div className="snapshot-pace">
-            <div className="snapshot-pace-heading">
-              <span className="pace-indicator" />
-              <strong>Monthly spending pace</strong>
+          <div className="!mt-4 !flex !flex-col !gap-3 !border-t !border-solid !border-[#414957] !pt-4">
+            <div className="!flex !items-center !gap-2">
+              <span className="!h-2 !w-2 !rounded-full !bg-[#90D5FF]" />
+              <strong className="!text-sm !font-semibold !text-[#D8DEE9]">Monthly spending pace</strong>
             </div>
-            <div className="snapshot-pace-metrics">
-              <div>
-                <span className="muted">Average net balance per day</span>
-                <strong><MoneyAmount value={averageDailyNet} /></strong>
+            <div className="!grid !grid-cols-2 !gap-4 max-[480px]:!grid-cols-1">
+              <div className="!flex !flex-col !gap-1">
+                <span className="!text-xs !text-[#A0A9B8]">Average net balance per day</span>
+                <strong className="!text-sm !font-semibold !text-[#D8DEE9]"><MoneyAmount value={averageDailyNet} /></strong>
               </div>
-              <div>
-                <span className="muted">Average expenses per day</span>
-                <strong><MoneyAmount value={averageDailySpend} /></strong>
+              <div className="!flex !flex-col !gap-1">
+                <span className="!text-xs !text-[#A0A9B8]">Average expenses per day</span>
+                <strong className="!text-sm !font-semibold !text-[#D8DEE9]"><MoneyAmount value={averageDailySpend} /></strong>
               </div>
             </div>
-            <p>Based on {daysElapsed} {daysElapsed === 1 ? "day" : "days"} so far.</p>
+            <p className="!m-0 !text-xs !text-[#A0A9B8]">Based on {daysElapsed} {daysElapsed === 1 ? "day" : "days"} so far.</p>
           </div>
           <div className="daily-chart">
             <div className="daily-chart-head">
