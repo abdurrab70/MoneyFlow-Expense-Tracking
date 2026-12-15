@@ -326,7 +326,7 @@ export default function Dashboard() {
         </section>
 
         <section className="content-grid">
-          <div className="!min-w-0 !rounded-none !border !border-solid !border-[#414957] !bg-[#292E38] !p-5 !shadow-none max-[680px]:!p-[14px]" id="transactions">
+          <div className="!min-w-0 !rounded-none !border-0 !bg-[#292E38] !p-5 !shadow-none max-[680px]:!p-[14px]" id="transactions">
             <div className="!flex !min-w-0 !items-center !justify-between !gap-3 max-[480px]:!flex-wrap">
               <div className="!min-w-0">
                 <h3 className="!m-0 !mb-[5px] !text-base !font-semibold !leading-[1.45] !tracking-[-0.025em] !text-[#D8DEE9]">Recent transactions</h3>
@@ -455,15 +455,15 @@ export default function Dashboard() {
             )}
           </div>
 
-          <div className="panel section-panel" id="checklist">
-            <div className="section-heading">
-              <div>
-                <h3>Cost checklist</h3>
-                <p className="muted">Tick an item to record its expense</p>
+          <div className="!min-w-0 !border !border-solid !border-[#414957] !bg-[#292E38] !p-5 max-[680px]:!p-[14px]" id="checklist">
+            <div className="!flex !items-center !justify-between !gap-3">
+              <div className="!min-w-0">
+                <h3 className="!m-0 !mb-[5px] !text-base !font-semibold !leading-[1.45] !tracking-[-0.025em] !text-[#D8DEE9]">Cost checklist</h3>
+                <p className="!m-0 !text-xs !leading-[1.6] !text-[#A0A9B8]">Tick an item to record its expense</p>
               </div>
               {user && notes.length > 0 && (
                 <button
-                  className="text-button danger-text"
+                  className="!inline-flex !shrink-0 !items-center !gap-1.5 !border-0 !bg-transparent !px-2 !py-2 !text-xs !font-semibold !text-[#E69A9A] hover:!text-[#F0B8B8]"
                   onClick={() => setConfirmAction({ kind: "clear-notes" })}
                 >
                   <ListX size={15} /> Clear list
@@ -472,9 +472,9 @@ export default function Dashboard() {
             </div>
             {user ? (
               <>
-                <div className="check-summary">
+                <div className="!my-4 !flex !items-center !justify-between !gap-3 !bg-[#323845] !px-3 !py-2.5 !text-xs !text-[#A0A9B8]">
                   <span>{completedCount} completed</span>
-                  <strong>
+                  <strong className="!font-semibold !text-[#D8DEE9]">
                     <MoneyAmount value={pendingCost} /> pending
                   </strong>
                 </div>
@@ -485,11 +485,11 @@ export default function Dashboard() {
                 />
               </>
             ) : (
-              <div className="guest-checklist">
-                <ClipboardList size={23} />
+              <div className="!flex !min-h-[170px] !flex-col !items-center !justify-center !gap-2.5 !text-center !text-[13px] !leading-[1.65] !text-[#A0A9B8]">
+                <ClipboardList size={23} className="!text-[#90D5FF]" />
                 <span>Sign in to create and manage your cost checklist.</span>
                 <button
-                  className="text-button"
+                  className="!border-0 !bg-transparent !px-2 !py-2 !text-xs !font-semibold !text-[#90D5FF] hover:!text-[#D8DEE9]"
                   onClick={() => navigate("/login")}
                 >
                   Login to continue
