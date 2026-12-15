@@ -556,17 +556,18 @@ export default function Dashboard() {
             </div>
             <p className="!m-0 !text-xs !text-[#A0A9B8]">Based on {daysElapsed} {daysElapsed === 1 ? "day" : "days"} so far.</p>
           </div>
-          <div className="daily-chart">
-            <div className="daily-chart-head">
-              <div>
-                <strong>Daily expenses</strong>
-                <span className="muted">
+          <div className="!mt-[18px] !min-w-0 !border !border-solid !border-[var(--mf-border)] !bg-[var(--mf-canvas)] !p-4">
+            <div className="!flex !flex-wrap !items-start !justify-between !gap-3 max-[768px]:!flex-col max-[768px]:!items-stretch">
+              <div className="!min-w-0">
+                <strong className="!mb-1 !block !text-[13px] !font-semibold !text-[var(--mf-ink)]">Daily expenses</strong>
+                <span className="!text-[13px] !leading-relaxed !text-[var(--mf-muted)]">
                   Total <MoneyAmount value={chartTotalExpense} /> in {chartPeriod.label}
                 </span>
               </div>
-              <label className="daily-chart-select">
+              <label className="!block !max-w-full max-[768px]:!w-full">
                 <span className="sr-only">Choose month</span>
                 <select
+                  className="!min-h-10 !max-w-full !cursor-pointer !border !border-solid !border-[var(--mf-border)] !bg-[var(--mf-surface)] !px-3 !py-[9px] !text-xs !font-semibold !text-[var(--mf-ink)] !outline-none focus:!border-[var(--mf-accent)] focus:!shadow-[0_0_0_3px_color-mix(in_srgb,var(--mf-accent)_22%,transparent)] max-[768px]:!w-full"
                   value={chartPeriod.value}
                   onChange={(event) => setChartValue(event.target.value)}
                 >
@@ -578,15 +579,15 @@ export default function Dashboard() {
                 </select>
               </label>
             </div>
-            <div className={`daily-chart-body${chartFetching ? " is-loading" : ""}`}>
+            <div className={`!mt-[10px] !h-[240px] !w-full !min-w-0 !text-[var(--mf-accent)] !transition-opacity !duration-200 max-[768px]:!h-[210px]${chartFetching ? " !opacity-50" : ""}`}>
               {chartTotalExpense === 0 && !chartFetching ? (
-                <p className="daily-chart-empty muted">No expenses recorded in {chartPeriod.label}.</p>
+                <p className="!m-0 !flex !h-full !items-center !justify-center !px-2 !text-center !text-xs !text-[var(--mf-muted)]">No expenses recorded in {chartPeriod.label}.</p>
               ) : (
-                <ResponsiveContainer width="100%" height={240}>
+                <ResponsiveContainer width="100%" height="100%">
                   <BarChart key={chartPeriod.value} data={dailyChartData} margin={{ top: 10, right: 6, left: 0, bottom: 0 }}>
-                    <CartesianGrid vertical={false} stroke="currentColor" strokeOpacity={0.15} strokeDasharray="3 3" />
-                    <XAxis dataKey="day" tick={{ fontSize: 10 }} tickLine={false} axisLine={false} interval="preserveStartEnd" minTickGap={6} />
-                    <YAxis tick={{ fontSize: 10 }} tickLine={false} axisLine={false} width={46} tickFormatter={(value) => (value >= 1000 ? `${(value / 1000).toFixed(value % 1000 ? 1 : 0)}k` : String(value))} />
+                    <CartesianGrid vertical={false} stroke="var(--mf-border)" strokeOpacity={0.7} strokeDasharray="3 3" />
+                    <XAxis dataKey="day" tick={{ fontSize: 10, fill: "var(--mf-muted)" }} tickLine={false} axisLine={false} interval="preserveStartEnd" minTickGap={6} />
+                    <YAxis tick={{ fontSize: 10, fill: "var(--mf-muted)" }} tickLine={false} axisLine={false} width={46} tickFormatter={(value) => (value >= 1000 ? `${(value / 1000).toFixed(value % 1000 ? 1 : 0)}k` : String(value))} />
                     <Tooltip
                       cursor={{ fill: "currentColor", fillOpacity: 0.08 }}
                       labelFormatter={(day) => `Day ${day}`}
