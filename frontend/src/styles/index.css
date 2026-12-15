@@ -2079,3 +2079,43 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 /* Modals sit above the sticky header */
 .modal-backdrop { z-index: 200 !important; }
+
+/* Step 8 — remove stacked outer borders from dashboard activity panels. */
+#transactions,
+#checklist {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+#transaction-list,
+#checklist-items {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+#transaction-list .transaction-row {
+  border: 0 !important;
+  border-bottom: 1px solid #39414D !important;
+}
+#transaction-list .transaction-row:last-child {
+  border-bottom: 0 !important;
+}
+#checklist-items > div {
+  border-top: 0 !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+  border-bottom: 1px solid #39414D !important;
+  box-shadow: none !important;
+}
+#checklist-items > div:last-child {
+  border-bottom: 0 !important;
+}
+#checklist-items input,
+#checklist-items button {
+  border: 1px solid #4A5361 !important;
+}
+#checklist-items input:focus {
+  border-color: #90D5FF !important;
+  outline: none !important;
+  box-shadow: none !important;
+}

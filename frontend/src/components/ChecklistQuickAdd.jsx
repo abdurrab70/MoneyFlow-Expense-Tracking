@@ -47,7 +47,7 @@ export default function ChecklistQuickAdd({ notes = [], onToggle, onDelete }) {
     finally { setSaving(false); }
   }
 
-  return <div className="!my-3 !flex !min-w-0 !flex-col !border-0 !bg-transparent !p-0" aria-label="Cost checklist items">
+  return <div className="!my-3 !flex !min-w-0 !flex-col !border-0 !outline-none !bg-transparent !p-0 !shadow-none" id="checklist-items" aria-label="Cost checklist items">
     <div className="!grid !grid-cols-[minmax(0,1fr)_minmax(76px,.52fr)_28px_28px] !items-center !gap-[5px] !px-0 !py-2 !text-[10px] !font-semibold !text-[#A0A9B8] max-[420px]:!grid-cols-[minmax(0,1fr)_64px_24px_24px]"><span>Item</span><span>Amount</span><span /><span /></div>
     <div className="!grid !min-w-0 !grid-cols-[minmax(0,1fr)_minmax(76px,.52fr)_28px_28px] !items-center !gap-[5px] !border-b !border-solid !border-[#414957] !py-2 max-[420px]:!grid-cols-[minmax(0,1fr)_64px_24px_24px]">
       <input className="!h-[42px] !w-full !min-w-0 !border !border-solid !border-[#414957] !bg-[#323845] !px-2 !py-[7px] !text-xs !text-[#D8DEE9] placeholder:!text-[#A0A9B8] focus:!border-[#90D5FF] focus:!outline-none max-[420px]:!px-1.5 max-[420px]:!text-[11px]" aria-label="New checklist title" placeholder="e.g. Electricity bill" maxLength={120} value={draft.title} onChange={(event) => setDraft((current) => ({ ...current, title: event.target.value }))} onKeyDown={(event) => { if (event.key === 'Enter') { event.preventDefault(); document.getElementById('checklist-draft-amount')?.focus(); } }} />

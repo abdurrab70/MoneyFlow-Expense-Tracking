@@ -326,7 +326,7 @@ export default function Dashboard() {
         </section>
 
         <section className="!mt-4 !grid !grid-cols-1 !gap-4 !border-0 !bg-transparent min-[1101px]:!grid-cols-2">
-          <div className="!min-w-0 !rounded-none !border-0 !bg-[#292E38] !p-5 !shadow-none max-[680px]:!p-[14px]" id="transactions">
+          <div className="!min-w-0 !rounded-none !border-0 !outline-none !bg-[#292E38] !p-5 !shadow-none max-[680px]:!p-[14px]" id="transactions">
             <div className="!flex !min-w-0 !items-center !justify-between !gap-3 max-[480px]:!flex-wrap">
               <div className="!min-w-0">
                 <h3 className="!m-0 !mb-[5px] !text-base !font-semibold !leading-[1.45] !tracking-[-0.025em] !text-[#D8DEE9]">Recent transactions</h3>
@@ -381,7 +381,7 @@ export default function Dashboard() {
                 </button>
               </div>
             ) : (
-              <div className="!flex !flex-col">
+              <div className="!flex !flex-col !border-0 !outline-none !shadow-none" id="transaction-list">
                 {paginatedTransactions.map((transaction) => (
                   <div className="!flex !min-h-12 !min-w-0 !items-center !gap-3 !border-b !border-solid !border-[#414957] !py-[13px] last:!border-b-0 max-[680px]:!gap-2" key={transaction._id}>
                     <div className="!grid !h-8 !w-8 !shrink-0 !place-items-center !bg-[#323845] !text-[#B9C9CD]">
@@ -455,7 +455,7 @@ export default function Dashboard() {
             )}
           </div>
 
-          <div className="!min-w-0 !border-0 !bg-[#292E38] !p-5 max-[680px]:!p-[14px]" id="checklist">
+          <div className="!min-w-0 !border-0 !outline-none !bg-[#292E38] !p-5 !shadow-none max-[680px]:!p-[14px]" id="checklist">
             <div className="!flex !items-center !justify-between !gap-3">
               <div className="!min-w-0">
                 <h3 className="!m-0 !mb-[5px] !text-base !font-semibold !leading-[1.45] !tracking-[-0.025em] !text-[#D8DEE9]">Cost checklist</h3>

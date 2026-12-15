@@ -551,53 +551,53 @@ export default function SummaryCenter({ transactions = [] }) {
   }
 
   return (
-    <section className="panel insight-panel summary-center" id="summaries">
-      <div className="section-heading">
+    <section className="!m-0 !mt-0 !min-w-0 !border-0 !bg-[#292E38] !p-5 !shadow-none max-[680px]:!p-[14px]" id="summaries">
+      <div className="!flex !min-w-0 !items-center !justify-between !gap-3">
         <div>
-          <h3>Financial summaries</h3>
-          <p className="muted">
+          <h3 className="!m-0 !mb-[5px] !text-base !font-semibold !leading-[1.45] !text-[#D8DEE9]">Financial summaries</h3>
+          <p className="!m-0 !text-xs !leading-[1.6] !text-[#A0A9B8]">
             Income, expenses and net, monthly or yearly.
           </p>
         </div>
-        <ChartNoAxesCombined size={21} />
+        <ChartNoAxesCombined size={21} className="!shrink-0 !text-[#90D5FF]" />
       </div>
-      <div className="summary-tabs">
+      <div className="!my-5 !flex !flex-wrap !gap-2 !border-b !border-[#414957] !pb-3">
         <button
-          className={mode === "monthly" ? "active" : ""}
+          className={`!inline-flex !items-center !gap-2 !border !px-3.5 !py-2 !text-xs !font-semibold !transition-colors ${mode === "monthly" ? "active !border-[#90D5FF] !bg-[#90D5FF] !text-[#22262E]" : "!border-[#414957] !bg-[#323845] !text-[#A0A9B8] hover:!text-[#D8DEE9]"}`}
           onClick={() => setMode("monthly")}
         >
           <CalendarRange size={15} /> Monthly
         </button>
         <button
-          className={mode === "yearly" ? "active" : ""}
+          className={`!inline-flex !items-center !gap-2 !border !px-3.5 !py-2 !text-xs !font-semibold !transition-colors ${mode === "yearly" ? "active !border-[#90D5FF] !bg-[#90D5FF] !text-[#22262E]" : "!border-[#414957] !bg-[#323845] !text-[#A0A9B8] hover:!text-[#D8DEE9]"}`}
           onClick={() => setMode("yearly")}
         >
           <ChartNoAxesCombined size={15} /> Yearly
         </button>
       </div>
       {mode === "monthly" ? (
-        <div className="summary-periods">
-          <div className="summary-period-group">
-            <span className="summary-overline">RUNNING MONTH</span>
+        <div className="!grid !grid-cols-2 !gap-3 max-[680px]:!grid-cols-1">
+          <div className="!flex !min-w-0 !flex-col !gap-2">
+            <span className="!text-[10px] !font-semibold !tracking-[0.08em] !text-[#A0A9B8]">RUNNING MONTH</span>
             <button
-              className={`summary-period current ${year === currentYear && month === now.getMonth() + 1 ? "selected" : ""}`}
+              className={`!flex !w-full !flex-col !items-start !gap-1 !border !px-3.5 !py-3 !text-left ${year === currentYear && month === now.getMonth() + 1 ? "selected !border-[#90D5FF] !bg-[#90D5FF]/10" : "!border-[#414957] !bg-[#323845]"}`}
               onClick={() => {
                 setYear(currentYear);
                 setMonth(now.getMonth() + 1);
               }}
             >
-              <strong>
+              <strong className="!text-sm !font-semibold !text-[#D8DEE9]">
                 {monthName(now.getMonth() + 1)} {currentYear}
               </strong>
-              <span>Current month summary</span>
+              <span className="!text-xs !text-[#A0A9B8]">Current month summary</span>
             </button>
           </div>
-          <div className="summary-period-group">
-            <span className="summary-overline">OTHER MONTHS</span>
-            <div className="summary-select-row">
-              <label>
+          <div className="!flex !min-w-0 !flex-col !gap-2">
+            <span className="!text-[10px] !font-semibold !tracking-[0.08em] !text-[#A0A9B8]">OTHER MONTHS</span>
+            <div className="!grid !grid-cols-2 !gap-2 max-[420px]:!grid-cols-1">
+              <label className="!flex !min-w-0 !flex-col !gap-1.5 !text-xs !text-[#A0A9B8]">
                 Year
-                <select
+                <select className="!min-h-[40px] !w-full !border !border-[#4A5361] !bg-[#323845] !px-2.5 !text-xs !text-[#D8DEE9]"
                   value={year}
                   onChange={(event) => setYear(Number(event.target.value))}
                 >
@@ -608,9 +608,9 @@ export default function SummaryCenter({ transactions = [] }) {
                   ))}
                 </select>
               </label>
-              <label>
+              <label className="!flex !min-w-0 !flex-col !gap-1.5 !text-xs !text-[#A0A9B8]">
                 Month
-                <select
+                <select className="!min-h-[40px] !w-full !border !border-[#4A5361] !bg-[#323845] !px-2.5 !text-xs !text-[#D8DEE9]"
                   value={month}
                   onChange={(event) => setMonth(Number(event.target.value))}
                 >
@@ -627,24 +627,24 @@ export default function SummaryCenter({ transactions = [] }) {
           </div>
         </div>
       ) : (
-        <div className="summary-periods">
-          <div className="summary-period-group">
-            <span className="summary-overline">RUNNING YEAR</span>
+        <div className="!grid !grid-cols-2 !gap-3 max-[680px]:!grid-cols-1">
+          <div className="!flex !min-w-0 !flex-col !gap-2">
+            <span className="!text-[10px] !font-semibold !tracking-[0.08em] !text-[#A0A9B8]">RUNNING YEAR</span>
             <button
-              className={`summary-period current ${year === currentYear ? "selected" : ""}`}
+              className={`!flex !w-full !flex-col !items-start !gap-1 !border !px-3.5 !py-3 !text-left ${year === currentYear ? "selected !border-[#90D5FF] !bg-[#90D5FF]/10" : "!border-[#414957] !bg-[#323845]"}`}
               onClick={() => setYear(currentYear)}
             >
-              <strong>{currentYear}</strong>
-              <span>Current financial year</span>
+              <strong className="!text-sm !font-semibold !text-[#D8DEE9]">{currentYear}</strong>
+              <span className="!text-xs !text-[#A0A9B8]">Current financial year</span>
             </button>
           </div>
-          <div className="summary-period-group">
-            <span className="summary-overline">YEAR HISTORY</span>
-            <div className="summary-year-list">
+          <div className="!flex !min-w-0 !flex-col !gap-2">
+            <span className="!text-[10px] !font-semibold !tracking-[0.08em] !text-[#A0A9B8]">YEAR HISTORY</span>
+            <div className="!flex !flex-wrap !gap-2">
               {years.map((value) => (
                 <button
                   key={value}
-                  className={year === value ? "selected" : ""}
+                  className={`!min-w-[62px] !border !px-3 !py-2 !text-xs !font-semibold ${year === value ? "selected !border-[#90D5FF] !bg-[#90D5FF] !text-[#22262E]" : "!border-[#414957] !bg-[#323845] !text-[#A0A9B8] hover:!text-[#D8DEE9]"}`}
                   onClick={() => setYear(value)}
                 >
                   {value}
@@ -654,40 +654,40 @@ export default function SummaryCenter({ transactions = [] }) {
           </div>
         </div>
       )}
-      <div className="summary-result">
-        <div className="summary-result-heading">
+      <div className="!mt-4 !min-w-0 !border !border-[#414957] !bg-[#323845] !p-4">
+        <div className="!flex !items-center !justify-between !gap-3 max-[480px]:!flex-wrap">
           <div>
-            <span className="summary-overline">
+            <span className="!text-[10px] !font-semibold !tracking-[0.08em] !text-[#A0A9B8]">
               {mode === "monthly" ? "MONTHLY RESULT" : "YEARLY RESULT"}
             </span>
-            <h4>{title}</h4>
+            <h4 className="!m-0 !mt-1 !text-lg !font-semibold !text-[#D8DEE9]">{title}</h4>
           </div>
-          <button className="secondary-button" onClick={() => setPreview(true)}>
+          <button className="!inline-flex !items-center !gap-2 !border !border-[#4A5361] !bg-[#292E38] !px-3 !py-2 !text-xs !font-semibold !text-[#D8DEE9] hover:!border-[#90D5FF]" onClick={() => setPreview(true)}>
             Preview <FileText size={15} />
           </button>
         </div>
-        <div className="summary-totals">
-          <div>
-            <span>Income</span>
-            <strong className="positive">BDT {plainAmount(income)}</strong>
+        <div className="!mt-4 !grid !grid-cols-3 !gap-2 max-[600px]:!grid-cols-1">
+          <div className="!flex !min-w-0 !flex-col !gap-2 !border !border-[#414957] !bg-[#292E38] !p-3">
+            <span className="!text-xs !text-[#A0A9B8]">Income</span>
+            <strong className="!text-sm !font-semibold !text-[#D8DEE9]">BDT {plainAmount(income)}</strong>
           </div>
-          <div>
-            <span>Expenses</span>
-            <strong className="negative">BDT {plainAmount(expense)}</strong>
+          <div className="!flex !min-w-0 !flex-col !gap-2 !border !border-[#414957] !bg-[#292E38] !p-3">
+            <span className="!text-xs !text-[#A0A9B8]">Expenses</span>
+            <strong className="!text-sm !font-semibold !text-[#D8DEE9]">BDT {plainAmount(expense)}</strong>
           </div>
-          <div>
-            <span>Net balance</span>
-            <strong>BDT {plainAmount(balance)}</strong>
+          <div className="!flex !min-w-0 !flex-col !gap-2 !border !border-[#414957] !bg-[#292E38] !p-3">
+            <span className="!text-xs !text-[#A0A9B8]">Net balance</span>
+            <strong className="!text-sm !font-semibold !text-[#D8DEE9]">BDT {plainAmount(balance)}</strong>
           </div>
         </div>
         {mode === "monthly" && (
-          <p className="summary-preview-note">
+          <p className="!my-3 !text-xs !leading-[1.6] !text-[#A0A9B8]">
             Full details in the preview and exports.
           </p>
         )}
         {mode === "yearly" && (
-          <div className="summary-month-breakdown">
-            <span className="summary-overline">MONTH-BY-MONTH</span>
+          <div className="!mt-4 !grid !grid-cols-3 !gap-2 max-[680px]:!grid-cols-2 max-[420px]:!grid-cols-1">
+            <span className="!col-span-full !text-[10px] !font-semibold !tracking-[0.08em] !text-[#A0A9B8]">MONTH-BY-MONTH</span>
             {Array.from({ length: 12 }, (_, index) => index + 1).map(
               (value) => {
                 const item = yearly.monthly?.[value] || {
@@ -697,16 +697,17 @@ export default function SummaryCenter({ transactions = [] }) {
                 return (
                   <button
                     key={value}
+                    className="!grid !min-w-0 !grid-cols-2 !gap-1.5 !border !border-[#414957] !bg-[#292E38] !p-3 !text-left hover:!border-[#90D5FF]"
                     onClick={() => {
                       setMonth(value);
                       setMode("monthly");
                     }}
                   >
-                    <span>{monthName(value)}</span>
-                    <strong>
+                    <span className="!text-xs !font-semibold !text-[#D8DEE9]">{monthName(value)}</span>
+                    <strong className="!text-xs !font-semibold !text-[#D8DEE9]">
                       BDT {plainAmount(item.income - item.expense)}
                     </strong>
-                    <small>
+                    <small className="!col-span-2 !text-[10px] !leading-[1.5] !text-[#A0A9B8]">
                       Income BDT {plainAmount(item.income)} · Expense BDT{" "}
                       {plainAmount(item.expense)}
                     </small>
@@ -716,9 +717,9 @@ export default function SummaryCenter({ transactions = [] }) {
             )}
           </div>
         )}
-        <div className="summary-calculation">
-          <span>Summation</span>
-          <strong>Income − Expenses = BDT {plainAmount(balance)}</strong>
+        <div className="!mt-4 !flex !items-center !justify-between !gap-3 !border-t !border-[#414957] !pt-3 !text-xs max-[480px]:!flex-col max-[480px]:!items-start">
+          <span className="!text-[#A0A9B8]">Summation</span>
+          <strong className="!text-[#D8DEE9]">Income − Expenses = BDT {plainAmount(balance)}</strong>
         </div>
       </div>
       {preview && (
@@ -870,7 +871,7 @@ export default function SummaryCenter({ transactions = [] }) {
                   {pageIndex === rowChunks.length - 1 && (
                     <div className="a4-report-ending">
                       <div className="a4-calculation">
-                        <span>Summation</span>
+                        <span className="!text-[#A0A9B8]">Summation</span>
                         <strong>
                           Income − Expenses = BDT {plainAmount(balance)}
                         </strong>
