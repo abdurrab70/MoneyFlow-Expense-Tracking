@@ -357,7 +357,6 @@ body { color-scheme: dark; font-size: 14px; line-height: 1.55; }
   .auth-card h1 { font-size: 27px; }
 }
 
-
 /* Phase 3.6 — exact MoneyTrack slate palette, square geometry, unified icon tone */
 :root, .dark {
   color-scheme: dark;
@@ -935,7 +934,6 @@ div[role="status"] svg { border-radius:0!important; }
   .summary-preview-toolbar .secondary-button { flex: 1 1 auto; justify-content: center; }
 }
 
-
 /* Phase 3.9.1 refinements */
 @media (min-width: 1200px) {
   .main-content { padding-inline: clamp(44px, 7.2vw, 118px) !important; }
@@ -1048,7 +1046,6 @@ input[type="range"]::-moz-range-thumb { border-radius:0!important; }
   .monthly-transactions-table th,.monthly-transactions-table td { padding:9px 8px; font-size:11px; }
 }
 
-
 /* Phase 3.9.3: report hierarchy and readable ledger */
 .monthly-transactions-table th,
 .monthly-transactions-table td { font-size: 13px !important; padding: 12px 10px !important; }
@@ -1080,7 +1077,6 @@ input[type="range"]::-moz-range-thumb { border-radius:0!important; }
   .monthly-transactions-table { min-width: 560px; }
 }
 
-
 /* Phase 3.9.4: stable transaction history and pagination */
 .transaction-pagination {
   display: flex;
@@ -1107,7 +1103,6 @@ input[type="range"]::-moz-range-thumb { border-radius:0!important; }
   .transaction-pagination { gap: 10px; }
   .transaction-pagination .secondary-button { min-height: 36px; padding-inline: 12px; }
 }
-
 
 /* Phase 3.9.5 — interaction and report consistency refinements */
 .app-header, .app-header nav, .app-header nav * { cursor: default !important; }
@@ -1401,7 +1396,6 @@ input[type="range"]::-moz-range-thumb { border-radius:0!important; }
 .transaction-pagination { display:flex !important; justify-content:flex-end !important; gap:8px !important; }
 .transaction-pagination .secondary-button:disabled { opacity:.4 !important; cursor:not-allowed !important; }
 
-
 /* Phase 3.9.13 — A4 full-page balance, light-blue accents and auth cleanup */
 :root, .dark {
   --mf-accent: #90D5FF;
@@ -1554,7 +1548,6 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
   .monthly-pagination { justify-content:space-between; }
 }
 
-
 /* Phase 3.9.16 — short continuation pages stay top-aligned in Preview */
 .a4-summary-continuation .a4-transactions-table {
   flex: 0 0 auto !important;
@@ -1619,11 +1612,9 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
   .a4-report-pages { align-items:center !important; padding:12px 8px 20px !important; }
 }
 
-
 /* Centered page numbering appears only for multi-page report previews. */
 .a4-summary { position: relative !important; }
 .a4-summary .a4-page-number { position: absolute !important; left: 0 !important; right: 0 !important; bottom: 12mm !important; text-align: center !important; color: #555 !important; font-size: 9px !important; font-weight: 600 !important; line-height: 1 !important; pointer-events: none !important; }
-
 
 /* Phase 3.9.20 — improve dashboard stat label spacing and readability */
 .stats-grid .stat-card .stat-top {
@@ -1641,7 +1632,6 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
   .stats-grid .stat-card .stat-top > .muted { font-size: 11px; line-height: 1.45; padding-top: 4px; }
   .stats-grid .stat-card .stat-icon { flex-basis: 30px; }
 }
-
 
 /* Phase 3.9.21 — dashboard hierarchy and embedded Google sign-in polish */
 /* Keep BDT and the numeric amount optically identical in the four KPI cards. */
@@ -1709,7 +1699,6 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
     flex-wrap: wrap;
   }
 }
-
 
 /* Desktop-only monthly pace insight inside the Monthly snapshot panel. */
 .snapshot-pace { display:block; margin-top:25px; padding:17px 18px; border:1px solid #414957; background:transparent; }
@@ -1922,7 +1911,6 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
   .app-header { transition: none !important; }
 }
 
-
 /* ===== Phase 6: desktop layout (>=1101px) ===== */
 .daily-chart-body { color: var(--mf-accent); }
 .daily-chart-body .recharts-cartesian-axis-tick-value { fill: var(--mf-muted); }
@@ -2084,57 +2072,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 @media (max-width: 760px) {
   .app-header { padding-left: 10px !important; padding-right: 10px !important; }
 }
-
-/* ===== Light theme: black and white. Dark stays the default. ===== */
-html:not(.dark) {
-  --mf-ink: #000000;
-  --mf-muted: #5c5c5c;
-  --mf-accent: #000000;
-  --mf-accent-soft: #efefef;
-  --mf-surface: #ffffff;
-  --mf-surface-muted: #f5f5f5;
-  --mf-canvas: #ffffff;
-  --mf-border: #e0e0e0;
-}
-html:not(.dark), html:not(.dark) body { background: #ffffff; color: #000000; }
-html:not(.dark) .main-content, html:not(.dark) .app-shell, html:not(.dark) .app-header,
-html:not(.dark) .app-footer, html:not(.dark) .sidebar, html:not(.dark) .section-panel,
-html:not(.dark) .stat-card, html:not(.dark) .insight-panel, html:not(.dark) .summary-center,
-html:not(.dark) .daily-chart, html:not(.dark) .modal, html:not(.dark) .panel,
-html:not(.dark) .auth-shell, html:not(.dark) .auth-card, html:not(.dark) .check-summary,
-html:not(.dark) .quick-checklist, html:not(.dark) .date-pill, html:not(.dark) .icon-button {
-  background: #ffffff; color: #000000; border-color: #e0e0e0;
-}
-html:not(.dark) .section-panel, html:not(.dark) .stat-card, html:not(.dark) .insight-panel,
-html:not(.dark) .summary-center, html:not(.dark) .daily-chart, html:not(.dark) .auth-card {
-  border: 1px solid #e0e0e0;
-}
-html:not(.dark) .muted, html:not(.dark) .stat-hint, html:not(.dark) .section-heading p,
-html:not(.dark) .transaction-info span, html:not(.dark) .note-info span,
-html:not(.dark) .snapshot-grid span, html:not(.dark) .footer, html:not(.dark) .auth-foot { color: #5c5c5c; }
-html:not(.dark) .transaction-row, html:not(.dark) .note-row, html:not(.dark) .profile-mini,
-html:not(.dark) .sidebar .brand { border-color: #e0e0e0; }
-html:not(.dark) .side-link { color: #5c5c5c; }
-html:not(.dark) .side-link.active, html:not(.dark) .side-link:hover,
-html:not(.dark) .filter.active, html:not(.dark) .segmented button.active,
-html:not(.dark) .icon-button:hover { background: #efefef; color: #000000; }
-html:not(.dark) .primary-button { background: #000000; color: #ffffff; }
-html:not(.dark) .primary-button:hover { background: #262626; }
-html:not(.dark) .text-button, html:not(.dark) .positive, html:not(.dark) .negative,
-html:not(.dark) .stat-icon, html:not(.dark) .transaction-icon, html:not(.dark) .empty-icon,
-html:not(.dark) .avatar, html:not(.dark) .brand-mark { color: #000000; background: #efefef; }
-html:not(.dark) .progress-track { background: #e6e6e6; }
-html:not(.dark) .progress-track div { background: #000000; }
-html:not(.dark) .daily-chart-body { color: #000000; }
-html:not(.dark) .daily-chart-body .recharts-cartesian-grid line { stroke: #e0e0e0; }
-html:not(.dark) input, html:not(.dark) select, html:not(.dark) textarea {
-  background: #ffffff; color: #000000; border: 1px solid #bdbdbd;
-}
-html:not(.dark) input:focus, html:not(.dark) select:focus { border-color: #000000; box-shadow: none; }
-html:not(.dark) .daily-chart-select select { background: #ffffff; border-color: #bdbdbd; }
-html:not(.dark) .dashboard-brand img, html:not(.dark) .auth-brand img,
-html:not(.dark) .brand img { filter: grayscale(1) contrast(1.1); }
-html:not(.dark) .dashboard-brand, html:not(.dark) .dashboard-brand strong { color: #000000; }
 
 /* Mobile header: logo and Login sit well inside the screen edges */
 @media (max-width: 760px) {
