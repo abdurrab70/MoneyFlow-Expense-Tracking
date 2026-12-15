@@ -14,7 +14,7 @@ function ProtectedRoute({ children }) {
     return (
       <div className="loading-screen">
         <img className="loading-logo" src="/logo.svg" alt=""/>
-        <strong>MoneyFlow</strong>
+        <strong>MoneyTrack</strong>
         <span className="muted">Getting things ready…</span>
       </div>
     );

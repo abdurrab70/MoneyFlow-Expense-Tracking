@@ -241,19 +241,32 @@ export default function Dashboard() {
   const pendingCost = notes
     .filter((note) => !note.isCompleted)
     .reduce((sum, note) => sum + note.cost, 0);
-  const spentPercent = month.income
-    ? Math.min(100, (month.expense / month.income) * 100)
-    : 0;
+  const rawSpentPercent = month.income ? (month.expense / month.income) * 100 : 0;
+  const spentPercent = Math.min(100, rawSpentPercent);
+  const formatPercent = (value) => {
+    const floored = value >= 100 ? value : Math.floor(value * 100) / 100;
+    return String(Number(floored.toFixed(2)));
+  };
+  const spentMessage = (() => {
+    if (!month.income && !month.expense) return "No income recorded this month yet";
+    if (!month.income) return "Spending recorded with no income this month";
+    if (month.expense === month.income) return "100% of this month's income has been spent";
+    if (month.expense > month.income) {
+      const over = (month.expense - month.income).toLocaleString("en-BD", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      return `${formatPercent(rawSpentPercent)}% of this month's income has been spent, BDT ${over} over`;
+    }
+    return `${formatPercent(rawSpentPercent)}% of this month's income has been spent`;
+  })();
 
   return (
     <div className="app-shell">
       <main className="main-content" id="overview">
         <header className={`topbar app-header${headerHidden ? " is-hidden" : ""}`}>
-          <a className="dashboard-brand" href="/" aria-label="MoneyFlow home">
+          <a className="dashboard-brand" href="/" aria-label="MoneyTrack home">
             <span className="dashboard-logo-wrap">
               <img src="/logo.svg" alt="" />
             </span>
-            <strong>MoneyFlow</strong>
+            <strong>MoneyTrack</strong>
           </a>
           <nav className="header-links" aria-label="Main navigation">
             {user?.role === "admin" && <Link to="/admin">Admin</Link>}
@@ -261,7 +274,7 @@ export default function Dashboard() {
           <div className="top-actions">
             {!user && (
               <button
-                className="primary-button compact"
+                className="login-text-button"
                 onClick={() => navigate("/login")}
               >
                 Login
@@ -554,7 +567,7 @@ export default function Dashboard() {
             <div style={{ width: `${spentPercent}%` }} />
           </div>
           <p className="spending-insight">
-            {Math.round(spentPercent)}% of this month's income has been spent.
+            {spentMessage}.
           </p>
           <div className="snapshot-pace">
             <div className="snapshot-pace-heading">
@@ -625,10 +638,10 @@ export default function Dashboard() {
               <span className="footer-logo-wrap">
                 <img src="/logo.svg" alt="" />
               </span>
-              <strong>MoneyFlow</strong>
+              <strong>MoneyTrack</strong>
             </div>
             <span>
-              © 2026–{new Date().getFullYear()} MoneyFlow. All rights reserved.
+              © 2026–{new Date().getFullYear()} MoneyTrack. All rights reserved.
             </span>
           </div>
           <div className="social-links" aria-label="Social links">
@@ -733,7 +746,7 @@ export default function Dashboard() {
       )}
       {confirmLogout && user && (
         <ConfirmDialog
-          title="Sign out of MoneyFlow?"
+          title="Sign out of MoneyTrack?"
           message="You will need to sign in again to access your financial dashboard."
           confirmLabel="Sign out"
           danger

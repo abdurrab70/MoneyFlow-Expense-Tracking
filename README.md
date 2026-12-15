@@ -1,4 +1,4 @@
-# MoneyFlow
+# MoneyTrack
 
 A MERN personal-finance tracker starter with BDT currency, dark-only theme, email/password authentication, Google Identity Services sign-in, income/expense tracking, cost checklist, and daily/monthly/yearly summaries with a dark-only midnight and slate interface.
 
@@ -322,7 +322,7 @@ Before deploying, verify the production `.env` values, exact frontend origin in 
 
 - Recent transactions are sorted newest-first using creation time, with a stable ID tie-breaker; the API request is capped at the backend-supported `limit=200`.
 - The Recent Transactions Add new action is shown on desktop; on small screens the welcome-row Add new action is used to avoid showing the same action twice.
-- Header navigation keeps the default cursor; the MoneyFlow logo and account control remain the intended pointer targets.
+- Header navigation keeps the default cursor; the MoneyTrack logo and account control remain the intended pointer targets.
 - Preview, PDF and PNG exports are based on the same A4 report markup. PNG export rasterizes the visible report document rather than drawing a separate, simplified report.
 - Preview uses one vertical scroll container, and report spacing has been tightened.
 - Developer Information now places the available GitHub, Discord, LinkedIn and Gmail links at the bottom of the dialog. A personal WhatsApp URL is intentionally not fabricated; add it when a verified profile link is available.
@@ -334,7 +334,7 @@ Run `pnpm build` from `frontend/` and `pnpm test` / the configured backend check
 
 
 ## Phase 3.9.6 updates
-- Authentication screens use the MoneyFlow slate palette with muted accent actions and consistent form focus states.
+- Authentication screens use the MoneyTrack slate palette with muted accent actions and consistent form focus states.
 - Monthly reports are split into A4 pages when the transaction table exceeds the available page space. The summation and report footer appear at the end of the report.
 - Preview, PDF print layout, and PNG image export use the same report rows and page grouping. PNG export saves one image per report page.
 - On small screens, the Recent transactions Add new action is shown and the welcome-area Add new action is hidden.
@@ -342,17 +342,17 @@ Run `pnpm build` from `frontend/` and `pnpm test` / the configured backend check
 
 ## Phase 3.9.7
 - Reworked report image export to render a single PNG containing all report pages without relying on SVG image decoding or multiple browser downloads.
-- Rebuilt report pagination around fixed A4 page bounds, repeating the MoneyFlow header and table headings on continuation pages and keeping the final summation/footer at the bottom of the last page.
+- Rebuilt report pagination around fixed A4 page bounds, repeating the MoneyTrack header and table headings on continuation pages and keeping the final summation/footer at the bottom of the last page.
 - Recent Transactions now displays eight compact rows per page.
 - Developer Information now includes the same five social destinations as the app footer, including WhatsApp.
-- Navigation links use the normal cursor; only the MoneyFlow logo and account control use the pointer cursor.
+- Navigation links use the normal cursor; only the MoneyTrack logo and account control use the pointer cursor.
 
 
 ## Phase 3.9.8
 - Monthly report image export follows the A4 preview page structure; PDF continues to print the same preview pages.
 - Yearly monthly-breakdown table spans the full report content width.
 - Developer Information is kept clean without social icons; social links remain in the main footer.
-- Auth pages use the MoneyFlow slate palette with a consistent top-left logo position.
+- Auth pages use the MoneyTrack slate palette with a consistent top-left logo position.
 
 ### Phase 3.9.9 — PDF page sizing
 
@@ -385,7 +385,7 @@ The report PDF action now opens a dedicated print document built from the exact 
 - Removed focus border and focus glow from input/select controls while preserving keyboard focus behavior for buttons and links.
 - Increased dashboard financial metric label emphasis and neutralized the current-month shortcut background.
 - Added 10-row pagination to the monthly Income & Expense Details table.
-- Updated the MoneyFlow logo mark to Light Blue `#90D5FF` and removed the hand cursor from header navigation.
+- Updated the MoneyTrack logo mark to Light Blue `#90D5FF` and removed the hand cursor from header navigation.
 
 
 ## Phase 3.9.16
@@ -395,7 +395,7 @@ The report PDF action now opens a dedicated print document built from the exact 
 ## Phase 3.9.17 — Responsive report preview
 - A4 report preview now scales proportionally to the available viewport width on mobile and tablet while retaining its fixed A4 dimensions and layout for PDF/image exports.
 - Removed mobile table overflow behavior from the A4 preview so the report table remains full-width without an internal horizontal/vertical scrollbar.
-- Added the MoneyFlow wallet mark to the report header using the brand light blue `#90D5FF`; export dimensions and report data remain unchanged.
+- Added the MoneyTrack wallet mark to the report header using the brand light blue `#90D5FF`; export dimensions and report data remain unchanged.
 
 ## Phase 3.9.19
 - The report heading “Income & expense details” appears only on the first page; continuation pages begin with the table header and remaining rows.

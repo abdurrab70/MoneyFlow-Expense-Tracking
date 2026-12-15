@@ -24,10 +24,10 @@ export async function sendPasswordResetEmail({ to, name, resetUrl }) {
   await mailer.verify();
   const from = process.env.EMAIL_FROM || process.env.SMTP_USER;
   const result = await mailer.sendMail({
-    from: `MoneyFlow <${from}>`, to,
-    subject: 'Reset your MoneyFlow password',
-    text: `Hello ${name},\n\nUse this link to reset your MoneyFlow password. It expires in 15 minutes and can only be used once:\n${resetUrl}\n\nIf you did not request this, you can ignore this email.`,
-    html: `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#26332d"><h1 style="color:#367a4c">MoneyFlow</h1><h2>Reset your password</h2><p>Hello ${escapeHtml(name)},</p><p>We received a request to reset your MoneyFlow password.</p><p><a href="${resetUrl}" style="display:inline-block;background:#367a4c;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none">Reset password</a></p><p>This link expires in 15 minutes and can only be used once.</p><p>If you did not request this, you can safely ignore this email.</p></div>`,
+    from: `MoneyTrack <${from}>`, to,
+    subject: 'Reset your MoneyTrack password',
+    text: `Hello ${name},\n\nUse this link to reset your MoneyTrack password. It expires in 15 minutes and can only be used once:\n${resetUrl}\n\nIf you did not request this, you can ignore this email.`,
+    html: `<div style="font-family:Arial,sans-serif;max-width:560px;margin:auto;color:#26332d"><h1 style="color:#367a4c">MoneyTrack</h1><h2>Reset your password</h2><p>Hello ${escapeHtml(name)},</p><p>We received a request to reset your MoneyTrack password.</p><p><a href="${resetUrl}" style="display:inline-block;background:#367a4c;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none">Reset password</a></p><p>This link expires in 15 minutes and can only be used once.</p><p>If you did not request this, you can safely ignore this email.</p></div>`,
   });
   if (!result.accepted?.length) throw new Error('SMTP did not accept the recipient address.');
   return result;

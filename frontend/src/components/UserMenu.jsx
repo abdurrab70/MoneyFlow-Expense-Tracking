@@ -30,14 +30,14 @@ export default function UserMenu({ user, onLogout }) {
         <button className="menu-logout" onClick={() => { onLogout(); setOpen(false); }}><LogOut size={16}/> Logout</button>
       </div>
     </>}
-    {guide && <Modal title="MoneyFlow user guide" onClose={() => setGuide(false)}><div className="guide-content">
-      <p>MoneyFlow helps you understand where your money comes from and where it goes.</p>
+    {guide && <Modal title="MoneyTrack user guide" onClose={() => setGuide(false)}><div className="guide-content">
+      <p>MoneyTrack helps you understand where your money comes from and where it goes.</p>
       <h4>Track income and expenses</h4><p>Add salary, freelance income, shopping, bills or other transactions. Your available balance is calculated from all recorded income minus expenses.</p>
       <h4>Cost checklist</h4><p>Enter a title and expected amount in the fixed first row, then press Enter or select the add check button to save it as a pending checklist item. Saving the first row does not create an expense. When the item is actually paid, use the check button on that saved list item to record one linked expense. Uncheck it to remove that linked expense while keeping the checklist item pending. You can edit or delete an item at any time.</p>
       <h4>Recent transactions</h4><p>Your newest transactions appear first. Use All, Income or Expense to filter the list, and Previous / Next to browse six records at a time. Add new is available in the welcome area on small screens and in both places on desktop.</p>
       <h4>Reports and monthly snapshot</h4><p>Use Monthly and Yearly summaries to review income, expenses and net balance. Preview displays the report layout used by PDF and image export, with a single vertical scroll area. The monthly snapshot also shows the share of this month’s income used by expenses.</p>
       <h4>Account and security</h4><p>Use the account menu to review your profile or log out. Forgot Password sends a one-time reset link that expires after 15 minutes.</p>
     </div></Modal>}
-    {developer && <Modal title="Developer Information" onClose={() => setDeveloper(false)}><div className="developer-card"><div className="developer-logo"><img src="/logo.svg" alt="MoneyFlow logo" /></div><strong>MoneyFlow</strong><p>Designed and developed by</p><h3>Md. Abdur Rab</h3><span>React & JavaScript Developer</span></div></Modal>}
+    {developer && <Modal title="Developer Information" onClose={() => setDeveloper(false)}><div className="developer-card"><div className="developer-logo"><img src="/logo.svg" alt="MoneyTrack logo" /></div><strong>MoneyTrack</strong><p>Designed and developed by</p><h3>Md. Abdur Rab</h3><span>React & JavaScript Developer</span></div></Modal>}
   </div>;
 }

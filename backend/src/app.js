@@ -39,7 +39,7 @@ app.use('/api', rateLimit({
   message: { success: false, code: 'RATE_LIMITED', message: 'Too many requests. Please try again later.' },
 }));
 
-app.get('/api/health', (_req, res) => res.json({ success: true, message: 'MoneyFlow API is healthy.' }));
+app.get('/api/health', (_req, res) => res.json({ success: true, message: 'MoneyTrack API is healthy.' }));
 app.use('/api/auth', authRoutes);
 app.use('/api/transactions', transactionRoutes);
 app.use('/api/notes', noteRoutes);

@@ -1,6 +1,6 @@
-# MoneyFlow User Guide
+# MoneyTrack User Guide
 
-MoneyFlow is a personal finance tracker for recording income, expenses and upcoming costs in BDT.
+MoneyTrack is a personal finance tracker for recording income, expenses and upcoming costs in BDT.
 
 ## Sign in and account
 
@@ -36,7 +36,7 @@ Financial records are scoped to the signed-in account. Log out when using a shar
 
 
 ## Authentication and report export (Phase 3.9.6)
-- Login and signup now share the MoneyFlow slate visual style.
+- Login and signup now share the MoneyTrack slate visual style.
 - Open **Preview** from a monthly or yearly summary to review the complete report. Long monthly tables continue onto additional A4 pages; the final page contains the summation and generated-by footer.
 - **Export PDF** prints the same paginated report shown in Preview. **Export image** downloads a PNG for each report page.
 - On small screens, use **Add new** in the Recent transactions panel; the welcome-area shortcut is hidden to avoid duplication.
@@ -46,7 +46,7 @@ Financial records are scoped to the signed-in account. Log out when using a shar
 - Monthly report image export follows the A4 preview page structure; PDF continues to print the same preview pages.
 - Yearly monthly-breakdown table spans the full report content width.
 - Developer Information is kept clean without social icons; social links remain in the main footer.
-- Auth pages use the MoneyFlow slate palette with a consistent top-left logo position.
+- Auth pages use the MoneyTrack slate palette with a consistent top-left logo position.
 
 ### Exporting a report as PDF (Phase 3.9.9)
 
@@ -73,4 +73,4 @@ Use **Preview → Export PDF**. The PDF print view is generated from the same re
 - Authentication Google wrapper border removed; authentication hover and primary actions use the muted light-blue accent `#90D5FF`.
 
 ### Phase 3.9.17 — Mobile report preview
-The A4 report preview scales to fit mobile and tablet screens without changing the A4-sized PDF and image exports. The report header now includes the MoneyFlow wallet mark in `#90D5FF`.
+The A4 report preview scales to fit mobile and tablet screens without changing the A4-sized PDF and image exports. The report header now includes the MoneyTrack wallet mark in `#90D5FF`.

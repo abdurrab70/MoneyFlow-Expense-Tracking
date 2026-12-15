@@ -55,7 +55,7 @@ export async function googleLogin(req, res) {
   let user = await User.findOne({ $or: [{ googleId: payload.sub }, { email }] }).select('+googleId +tokenVersion');
   if (!user) {
     user = await User.create({
-      name: payload.name || 'MoneyFlow User', email,
+      name: payload.name || 'MoneyTrack User', email,
       googleId: payload.sub, avatar: payload.picture || '',
     });
   } else if (user.googleId && user.googleId !== payload.sub) {
@@ -111,7 +111,7 @@ export async function forgotPassword(req, res) {
   const email = req.body.email.toLowerCase();
   const user = await User.findOne({ email }).select('+password +googleId +passwordResetToken +passwordResetExpires');
   if (user && !user.password && user.googleId) {
-    return res.json({ success: true, method: 'google', message: 'This account uses Google sign-in. Continue with Google to access your MoneyFlow account; there is no separate MoneyFlow password to reset.' });
+    return res.json({ success: true, method: 'google', message: 'This account uses Google sign-in. Continue with Google to access your MoneyTrack account; there is no separate MoneyTrack password to reset.' });
   }
   if (!user || !user.password) {
     return res.json({ success: true, method: 'email', message: 'If a password-based account exists for that email, reset instructions will be sent shortly.' });
