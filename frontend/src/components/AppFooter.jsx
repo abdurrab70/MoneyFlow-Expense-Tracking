@@ -10,8 +10,8 @@ const socialLinks = [
 
 export default function AppFooter() {
   return (
-    <footer className="app-footer !mt-3 !flex !min-h-[70px] !w-[calc(100%+2*clamp(24px,5.2vw,84px))] !-mx-[clamp(24px,5.2vw,84px)] !items-center !justify-between !gap-[18px] !border-0 !border-t !border-solid !border-[#414957] !bg-[#1F232B] !px-[clamp(24px,5.2vw,84px)] !py-[14px] !text-[#A0A9B8] max-[980px]:!w-[calc(100%+2*clamp(20px,4vw,38px))] max-[980px]:!-mx-[clamp(20px,4vw,38px)] max-[980px]:!px-[clamp(20px,4vw,38px)] max-[640px]:!w-[calc(100%+32px)] max-[640px]:!-mx-4 max-[640px]:!flex-col max-[640px]:!items-start max-[640px]:!gap-3 max-[640px]:!px-4 max-[380px]:!w-[calc(100%+24px)] max-[380px]:!-mx-3 max-[380px]:!px-3">
-      <div className="!flex !min-w-0 !flex-col !items-start !gap-[5px]">
+    <footer className="app-footer !mt-3 !flex !min-h-[70px] !w-[calc(100%+2*clamp(24px,5.2vw,84px))] !-mx-[clamp(24px,5.2vw,84px)] !items-center !justify-between !gap-[18px] !border-0 !border-t !border-solid !border-[#414957] !bg-[#1F232B] !px-[clamp(24px,5.2vw,84px)] !py-[14px] !text-[#A0A9B8] max-[980px]:!w-[calc(100%+2*clamp(20px,4vw,38px))] max-[980px]:!-mx-[clamp(20px,4vw,38px)] max-[980px]:!px-[clamp(20px,4vw,38px)] max-[640px]:!w-[calc(100%+32px)] max-[640px]:!-mx-4 max-[640px]:!flex-col max-[640px]:!items-center max-[640px]:!gap-3 max-[640px]:!px-4 max-[380px]:!w-[calc(100%+24px)] max-[380px]:!-mx-3 max-[380px]:!px-3">
+      <div className="!flex !min-w-0 !flex-col !items-start !gap-[5px] max-[640px]:!items-center max-[640px]:!text-center">
         <div className="!inline-flex !items-center !gap-[10px]">
           <span className="!grid !h-[34px] !w-[34px] !shrink-0 !place-items-center">
             <img className="!h-[30px] !w-[30px] !object-contain" src="/logo.svg" alt="" />
@@ -21,7 +21,7 @@ export default function AppFooter() {
         <span className="!text-[11px] !leading-[1.5] !text-[#A0A9B8]">© 2026–{new Date().getFullYear()} MoneyTrack. All rights reserved.</span>
       </div>
 
-      <nav className="!flex !min-w-0 !flex-wrap !items-center !justify-end !gap-[9px] max-[640px]:!w-full max-[640px]:!justify-start max-[380px]:!gap-[7px]" aria-label="Social links">
+      <nav className="!flex !min-w-0 !flex-wrap !items-center !justify-end !gap-[9px] max-[640px]:!w-full max-[640px]:!justify-center max-[640px]:!text-center max-[380px]:!gap-[7px]" aria-label="Social links">
         {socialLinks.map(({ label, href, icon: Icon, image, color }) => (
           <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} title={label}
             className={`!grid !h-[36px] !w-[36px] !shrink-0 !place-items-center !border !border-[#414957] !bg-[#292E38] !no-underline !transition-colors hover:!border-[#697587] hover:!bg-[#323845] ${color}`}>
