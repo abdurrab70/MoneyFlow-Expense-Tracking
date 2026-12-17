@@ -2147,3 +2147,5 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 @media (max-width: 640px) {
   .app-footer { padding-left: 16px !important; padding-right: 16px !important; }
 }
+
+.modal.modal-wide{width:min(100%,900px);max-width:calc(100vw - 24px);max-height:90vh;overflow-y:auto!important}
