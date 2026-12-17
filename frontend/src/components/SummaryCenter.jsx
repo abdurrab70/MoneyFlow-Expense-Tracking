@@ -226,7 +226,7 @@ export default function SummaryCenter({ transactions = [] }) {
         drawText(ctx, title, 56, y + 39, "bold 28px Arial", "#111111");
         drawText(
           ctx,
-          "A clear overview of your income, expenses and net position.",
+          "Income, expenses and net balance for the selected period.",
           56,
           y + 63,
           "12px Arial",
@@ -556,7 +556,7 @@ export default function SummaryCenter({ transactions = [] }) {
         <div>
           <h3 className="!m-0 !mb-[5px] !text-base !font-semibold !leading-[1.45] !text-[#D8DEE9]">Financial summaries</h3>
           <p className="!m-0 !text-xs !leading-[1.6] !text-[#A0A9B8]">
-            Income, expenses and net, monthly or yearly.
+            Review income, spending and balance by month or year.
           </p>
         </div>
         <ChartNoAxesCombined size={21} className="!shrink-0 !text-[#90D5FF]" />
@@ -576,7 +576,7 @@ export default function SummaryCenter({ transactions = [] }) {
         </button>
       </div>
       {mode === "monthly" ? (
-        <div className="!grid !grid-cols-2 !gap-3 max-[680px]:!grid-cols-1">
+        <div className="!grid !grid-cols-2 !gap-1 max-[680px]:!grid-cols-1">
           <div className="!flex !min-w-0 !flex-col !gap-2">
             <span className="!text-[10px] !font-semibold !tracking-[0.08em] !text-[#A0A9B8]">RUNNING MONTH</span>
             <button
@@ -627,7 +627,7 @@ export default function SummaryCenter({ transactions = [] }) {
           </div>
         </div>
       ) : (
-        <div className="!grid !grid-cols-2 !gap-3 max-[680px]:!grid-cols-1">
+        <div className="!grid !grid-cols-2 !gap-1 max-[680px]:!grid-cols-1">
           <div className="!flex !min-w-0 !flex-col !gap-2">
             <span className="!text-[10px] !font-semibold !tracking-[0.08em] !text-[#A0A9B8]">RUNNING YEAR</span>
             <button
@@ -666,7 +666,7 @@ export default function SummaryCenter({ transactions = [] }) {
             Preview <FileText size={15} />
           </button>
         </div>
-        <div className="!mt-4 !grid !grid-cols-3 !gap-2 max-[600px]:!grid-cols-1">
+        <div className="!mt-4 !grid !grid-cols-3 !gap-1 max-[600px]:!grid-cols-1">
           <div className="!flex !min-w-0 !flex-col !gap-2 !border !border-[#414957] !bg-[#292E38] !p-3">
             <span className="!text-xs !text-[#A0A9B8]">Income</span>
             <strong className="!text-sm !font-semibold !text-[#D8DEE9]">BDT {plainAmount(income)}</strong>
@@ -682,11 +682,11 @@ export default function SummaryCenter({ transactions = [] }) {
         </div>
         {mode === "monthly" && (
           <p className="!my-3 !text-xs !leading-[1.6] !text-[#A0A9B8]">
-            Full details in the preview and exports.
+            Open Preview for the full transaction breakdown.
           </p>
         )}
         {mode === "yearly" && (
-          <div className="!mt-4 !grid !grid-cols-3 !gap-2 max-[680px]:!grid-cols-2 max-[420px]:!grid-cols-1">
+          <div className="!mt-4 !grid !grid-cols-3 !gap-1 max-[680px]:!grid-cols-2 max-[420px]:!grid-cols-1">
             <span className="!col-span-full !text-[10px] !font-semibold !tracking-[0.08em] !text-[#A0A9B8]">MONTH-BY-MONTH</span>
             {Array.from({ length: 12 }, (_, index) => index + 1).map(
               (value) => {
@@ -697,7 +697,7 @@ export default function SummaryCenter({ transactions = [] }) {
                 return (
                   <button
                     key={value}
-                    className="!grid !min-w-0 !grid-cols-2 !gap-1.5 !border !border-[#414957] !bg-[#292E38] !p-3 !text-left hover:!border-[#90D5FF]"
+                    className="!grid !min-w-0 !grid-cols-2 !gap-1 !border !border-[#414957] !bg-[#292E38] !p-3 !text-left hover:!border-[#90D5FF]"
                     onClick={() => {
                       setMonth(value);
                       setMode("monthly");
@@ -782,8 +782,7 @@ export default function SummaryCenter({ transactions = [] }) {
                       <p className="summary-overline">FINANCIAL SUMMARY</p>
                       <h1>{title}</h1>
                       <p className="a4-subtitle">
-                        A clear overview of your income, expenses and net
-                        position.
+                        Income, expenses and net balance for the selected period.
                       </p>
                       <div className="a4-total-grid">
                         <div>

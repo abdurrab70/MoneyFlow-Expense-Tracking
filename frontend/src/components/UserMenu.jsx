@@ -47,11 +47,11 @@ export default function UserMenu({ user, onLogout }) {
       </div>
     </>}
     {guide && createPortal(<Modal title="MoneyTrack user guide" onClose={() => setGuide(false)}><div className="guide-content">
-      <p>MoneyTrack helps you understand where your money comes from and where it goes.</p>
+      <p>Keep your income, expenses and planned costs together in one place.</p>
       <h4>Track income and expenses</h4><p>Add salary, freelance income, shopping, bills or other transactions. Your available balance is calculated from all recorded income minus expenses.</p>
-      <h4>Cost checklist</h4><p>Enter a title and expected amount in the fixed first row, then press Enter or select the add check button to save it as a pending checklist item. Saving the first row does not create an expense. When the item is actually paid, use the check button on that saved list item to record one linked expense. Uncheck it to remove that linked expense while keeping the checklist item pending. You can edit or delete an item at any time.</p>
-      <h4>Recent transactions</h4><p>Your newest transactions appear first. Use All, Income or Expense to filter the list, and Previous / Next to browse six records at a time. Add new is available in the welcome area on small screens and in both places on desktop.</p>
-      <h4>Reports and monthly snapshot</h4><p>Use Monthly and Yearly summaries to review income, expenses and net balance. Preview displays the report layout used by PDF and image export, with a single vertical scroll area. The monthly snapshot also shows the share of this month’s income used by expenses.</p>
+      <h4>Cost checklist</h4><p>Add a title and amount in the first row, then save it. The item stays on your list until you mark it as paid. That action records the expense; marking it pending again removes the linked expense. You can edit or delete saved items whenever you need to.</p>
+      <h4>Recent transactions</h4><p>The newest entries appear first. Filter by All, Income or Expense, then use Prev and Next to move through the list. Each page shows up to ten transactions.</p>
+      <h4>Reports and monthly snapshot</h4><p>Choose Monthly or Yearly to review your totals. Preview uses the same layout as the PDF and image exports. The monthly snapshot also shows how much of this month’s income has gone toward expenses.</p>
       <h4>Account and security</h4><p>Use the account menu to review your profile or log out. Forgot Password sends a one-time reset link that expires after 15 minutes.</p>
     </div></Modal>, document.body)}
     {developer && createPortal(<Modal title="Developer Information" onClose={() => setDeveloper(false)}><div className="developer-card"><div className="developer-logo"><img src="/logo.svg" alt="MoneyTrack logo" /></div><strong>MoneyTrack</strong><p>Designed and developed by</p><h3>Md. Abdur Rab</h3><span>React & JavaScript Developer</span></div></Modal>, document.body)}

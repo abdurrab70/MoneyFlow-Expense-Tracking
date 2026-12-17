@@ -265,12 +265,12 @@ export default function Dashboard() {
             <h2 className="!m-0 !mb-[5px] !text-[clamp(19px,2vw,23px)] !font-semibold !leading-[1.35] !tracking-[-0.04em] !text-[#D8DEE9]">
               {user
                 ? `Good to see you, ${user.name?.split(" ")[0] || "there"}`
-                : "A clearer view of your money"}
+                : "Manage your income and expenses"}
             </h2>
             <p className="!m-0 !text-[13px] !leading-[1.65] !text-[#A0A9B8]">
               {user
-                ? "Keep track of your money"
-                : "Track income, expenses and upcoming costs in one simple place."}
+                ? "Your account overview"
+                : "Add transactions, review your spending and plan upcoming costs."}
             </p>
           </div>
           <div className="!flex !shrink-0 !flex-wrap !items-center !justify-end !gap-2.5 max-[640px]:!w-full max-[640px]:!justify-start">
@@ -330,7 +330,7 @@ export default function Dashboard() {
             <div className="!flex !min-w-0 !items-center !justify-between !gap-3 max-[480px]:!flex-wrap">
               <div className="!min-w-0">
                 <h3 className="!m-0 !mb-[5px] !text-base !font-semibold !leading-[1.45] !tracking-[-0.025em] !text-[#D8DEE9]">Recent transactions</h3>
-                <p className="!m-0 !text-xs !leading-[1.6] !text-[#A0A9B8]">Your latest money movements</p>
+                <p className="!m-0 !text-xs !leading-[1.6] !text-[#A0A9B8]">Latest income and expenses</p>
               </div>
               <button
                 className="primary-button compact recent-add-button !inline-flex !shrink-0 !items-center !justify-center !gap-1.5 !whitespace-nowrap"
@@ -383,7 +383,7 @@ export default function Dashboard() {
             ) : (
               <div className="!flex !flex-col !border-0 !outline-none !shadow-none" id="transaction-list">
                 {paginatedTransactions.map((transaction) => (
-                  <div className="!flex !min-h-12 !min-w-0 !items-center !gap-3 !border-b !border-solid !border-[#414957] !py-[13px] last:!border-b-0 max-[680px]:!gap-2" key={transaction._id}>
+                  <div className="!flex !min-h-12 !min-w-0 !items-center !gap-3 !border-0 !py-[10px] last:!border-b-0 max-[680px]:!gap-2" key={transaction._id}>
                     <div className="!grid !h-8 !w-8 !shrink-0 !place-items-center !bg-[#323845] !text-[#B9C9CD]">
                       {transaction.type === "income" ? (
                         <ArrowDownRight size={18} />
@@ -448,7 +448,7 @@ export default function Dashboard() {
               </div>
             )}
             {visibleTransactions.length > transactionsPerPage && (
-              <div className="!mt-3 !flex !items-center !justify-end !gap-2 !border-t !border-solid !border-[#414957] !pt-3" aria-label="Transaction pages">
+              <div className="!mt-2 !flex !items-center !justify-end !gap-2 !border-0 !pt-1" aria-label="Transaction pages">
                 <button type="button" className="secondary-button !min-h-[34px] !border !border-solid !border-[#4A5361] !bg-[#323845] !px-3 !py-[7px] !text-xs !text-[#D8DEE9] disabled:!cursor-not-allowed disabled:!opacity-40" disabled={transactionPage <= 1} onClick={() => setTransactionPage((page) => Math.max(1, page - 1))}>Prev</button>
                 <button type="button" className="secondary-button !min-h-[34px] !border !border-solid !border-[#4A5361] !bg-[#323845] !px-3 !py-[7px] !text-xs !text-[#D8DEE9] disabled:!cursor-not-allowed disabled:!opacity-40" disabled={transactionPage >= transactionPageCount} onClick={() => setTransactionPage((page) => Math.min(transactionPageCount, page + 1))}>Next</button>
               </div>
@@ -459,7 +459,7 @@ export default function Dashboard() {
             <div className="!flex !items-center !justify-between !gap-3">
               <div className="!min-w-0">
                 <h3 className="!m-0 !mb-[5px] !text-base !font-semibold !leading-[1.45] !tracking-[-0.025em] !text-[#D8DEE9]">Cost checklist</h3>
-                <p className="!m-0 !text-xs !leading-[1.6] !text-[#A0A9B8]">Tick an item to record its expense</p>
+                <p className="!m-0 !text-xs !leading-[1.6] !text-[#A0A9B8]">Mark an item when you have paid for it</p>
               </div>
               {user && notes.length > 0 && (
                 <button
@@ -500,11 +500,11 @@ export default function Dashboard() {
         </section>
 
         <div className="dashboard-insights-grid">
-        <section className="!mt-4 !min-w-0 !bg-[#292E38] !p-5 max-[680px]:!p-4">
+        <section className="!mt-0 !min-w-0 !bg-[#292E38] !p-5 max-[680px]:!p-4">
           <div className="!flex !items-center !justify-between !gap-3 max-[480px]:!flex-wrap">
             <div>
               <h3 className="!m-0 !mb-[5px] !text-base !font-semibold !leading-[1.45] !tracking-[-0.025em] !text-[#D8DEE9]">Monthly snapshot</h3>
-              <p className="!m-0 !text-xs !leading-[1.6] !text-[#A0A9B8]">A quick look at this month's activity</p>
+              <p className="!m-0 !text-xs !leading-[1.6] !text-[#A0A9B8]">Your totals for this month</p>
             </div>
             <span className="!inline-flex !items-center !border !border-solid !border-[#414957] !px-3 !py-2 !text-xs !text-[#A0A9B8]">
               {new Date().toLocaleDateString("en", {
@@ -513,7 +513,7 @@ export default function Dashboard() {
               })}
             </span>
           </div>
-          <div className="!my-5 !grid !grid-cols-3 !gap-4 max-[480px]:!grid-cols-1">
+          <div className="!my-5 !grid !grid-cols-3 !gap-1 max-[480px]:!grid-cols-1">
             <div className="!flex !min-w-0 !flex-col !gap-2">
               <span className="!text-xs !text-[#A0A9B8]">Income</span>
               <strong className="!text-base !font-semibold !text-[#D8DEE9]">
@@ -539,24 +539,24 @@ export default function Dashboard() {
           <p className="!my-3 !text-xs !leading-relaxed !text-[#A0A9B8]">
             {spentMessage}.
           </p>
-          <div className="monthly-spending-pace !mt-4 !flex !min-w-0 !flex-col !gap-3 !border-0 !pt-4">
+          <div className="monthly-spending-pace !mt-4 !flex !min-w-0 !flex-col !gap-1 !border-0 !pt-4">
             <div className="!flex !items-center !gap-2">
               <span className="!h-2 !w-2 !rounded-full !bg-[#90D5FF]" />
               <strong className="!text-sm !font-semibold !text-[#D8DEE9]">Monthly spending pace</strong>
             </div>
-            <div className="!grid !grid-cols-2 !gap-4 max-[480px]:!grid-cols-1">
+            <div className="!grid !grid-cols-2 !gap-1 max-[480px]:!grid-cols-1">
               <div className="!flex !flex-col !gap-1">
-                <span className="!text-xs !text-[#A0A9B8]">Average net balance per day</span>
+                <span className="!text-xs !text-[#A0A9B8]">Average net per day</span>
                 <strong className="!text-sm !font-semibold !text-[#D8DEE9]"><MoneyAmount value={averageDailyNet} /></strong>
               </div>
               <div className="!flex !flex-col !gap-1">
-                <span className="!text-xs !text-[#A0A9B8]">Average expenses per day</span>
+                <span className="!text-xs !text-[#A0A9B8]">Average spending per day</span>
                 <strong className="!text-sm !font-semibold !text-[#D8DEE9]"><MoneyAmount value={averageDailySpend} /></strong>
               </div>
             </div>
-            <p className="!m-0 !text-xs !text-[#A0A9B8]">Based on {daysElapsed} {daysElapsed === 1 ? "day" : "days"} so far.</p>
+            <p className="!m-0 !text-xs !text-[#A0A9B8]">Daily averages use the first {daysElapsed} {daysElapsed === 1 ? "day" : "days"} of this month.</p>
           </div>
-          <div className="!mt-[18px] !min-w-0 !border !border-solid !border-[var(--mf-border)] !bg-[var(--mf-canvas)] !p-4">
+          <div className="!mt-1 !min-w-0 !border !border-solid !border-[var(--mf-border)] !bg-[var(--mf-canvas)] !p-4">
             <div className="!flex !flex-wrap !items-start !justify-between !gap-3 max-[768px]:!flex-col max-[768px]:!items-stretch">
               <div className="!min-w-0">
                 <strong className="!mb-1 !block !text-[13px] !font-semibold !text-[var(--mf-ink)]">Daily expenses</strong>

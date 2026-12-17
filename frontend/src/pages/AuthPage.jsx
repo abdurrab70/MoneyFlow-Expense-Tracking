@@ -45,15 +45,15 @@ export default function AuthPage({ mode }) {
     <main className="auth-shell auth-shell-editorial">
       <section className="auth-visual">
         <Link className="auth-brand" to="/"><img src="/logo.svg" alt=""/><span>MoneyTrack</span></Link>
-        <div className="visual-copy"><span className="eyebrow">PERSONAL FINANCE, SIMPLIFIED</span><h2>{signup ? 'Make room for better money habits.' : 'Your money, in a clearer light.'}</h2><p>Bring your everyday finances together. Know what comes in, what goes out, and what matters next.</p></div>
-        <div className="visual-orbit"><div className="orbit-card"><span>YOUR FINANCIAL SNAPSHOT</span><strong>BDT 38,420</strong><small>A little more clarity, every day.</small><div className="orbit-bars"><i/><i/><i/><i/><i/><i/><i/></div></div></div>
+        <div className="visual-copy"><span className="eyebrow">MONEY MANAGEMENT</span><h2>{signup ? 'Start tracking your income and expenses.' : 'Keep your finances organised.'}</h2><p>Record what you earn and spend, then check your balance whenever you need it.</p></div>
+        <div className="visual-orbit"><div className="orbit-card"><span>SAMPLE BALANCE</span><strong>BDT 38,420</strong><small>Example figures</small><div className="orbit-bars"><i/><i/><i/><i/><i/><i/><i/></div></div></div>
         
       </section>
       <section className="auth-content">
         <div className="auth-card panel">
           <div className="eyebrow">{signup ? '' : ''}</div>
           <h1>{signup ? 'Create your account' : 'Sign in'}</h1>
-          <p className="muted">{signup ? 'A more thoughtful relationship with money starts here.' : 'Please enter your details.'}</p>
+          <p className="muted">{signup ? 'Create an account to save your transactions and reports.' : 'Enter your email and password.'}</p>
           <form className="form-stack auth-form" onSubmit={submit}>
             {signup && <label>Full name<input required minLength="2" maxLength="60" autoComplete="name" value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} placeholder="Your name" /></label>}
             <label>Email address<input required type="email" maxLength="254" autoComplete="email" autoCapitalize="none" spellCheck="false" value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} placeholder="name@example.com" /></label>

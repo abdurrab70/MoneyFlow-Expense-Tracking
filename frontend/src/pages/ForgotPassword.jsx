@@ -26,13 +26,13 @@ export default function ForgotPassword() {
       <section className="auth-visual">
         <Link className="auth-brand" to="/login"><img src="/logo.svg" alt=""/><span>MoneyTrack</span></Link>
         <div className="visual-copy">
-          <span className="eyebrow">PERSONAL FINANCE, SIMPLIFIED</span>
-          <h2>Your money, in a clearer light.</h2>
-          <p>Bring your everyday finances together. Know what comes in, what goes out, and what matters next.</p>
+          <span className="eyebrow">MONEY MANAGEMENT</span>
+          <h2>Keep your finances organised.</h2>
+          <p>Record what you earn and spend, then check your balance whenever you need it.</p>
         </div>
         <div className="visual-orbit"><div className="orbit-card">
-          <span>YOUR FINANCIAL SNAPSHOT</span><strong>BDT 38,420</strong>
-          <small>A little more clarity, every day.</small>
+          <span>SAMPLE BALANCE</span><strong>BDT 38,420</strong>
+          <small>Example figures</small>
           <div className="orbit-bars"><i/><i/><i/><i/><i/><i/><i/></div>
         </div></div>
       </section>
