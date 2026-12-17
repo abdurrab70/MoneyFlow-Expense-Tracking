@@ -192,9 +192,7 @@ export default function Dashboard() {
   }
 
   async function removeLoanRecord(loan) {
-    if (!window.confirm(`Delete this ${loan.direction === "lent" ? "lending" : "borrowing"} record and its payment history?`)) return;
-    try { await deleteLoan(loan._id).unwrap(); toast.success("Record deleted"); }
-    catch (error) { toast.error(error.data?.message || "Could not delete record"); }
+    setConfirmAction({ kind: "loan", id: loan._id, direction: loan.direction });
   }
 
   async function signOut() {
@@ -234,6 +232,9 @@ export default function Dashboard() {
       } else if (confirmAction.kind === "clear-notes") {
         await clearNotes().unwrap();
         toast.success("Checklist cleared; expense records were kept");
+      } else if (confirmAction.kind === "loan") {
+        await deleteLoan(confirmAction.id).unwrap();
+        toast.success("Loan record deleted");
       } else {
         await deleteTransaction(confirmAction.id).unwrap();
         toast.success(confirmAction.linkedChecklist ? "Expense and checklist item deleted" : "Transaction deleted");
@@ -409,22 +410,22 @@ export default function Dashboard() {
               <div className="!grid !grid-cols-1 !gap-3">
                 <section className="!min-w-0 !border !border-[#414957] !bg-[#292E38] !p-3 sm:!p-4">
                   <h3 className="!m-0 !text-sm !font-semibold !text-[#D8DEE9]">Add a record</h3>
-                  <div className="!my-3 !flex !flex-wrap !items-center !gap-2"><button type="button" onClick={() => setLoanDirection("lent")} className={`!rounded-md !border !px-3 !py-2 !text-xs !font-medium !transition-colors ${loanDirection === "lent" ? "!border-[#536273] !bg-[#39434C] !text-[#D8DEE9]" : "!border-[#414957] !bg-transparent !text-[#A0A9B8] hover:!border-[#647386] hover:!text-[#D8DEE9]"}`}>I lent money</button><button type="button" onClick={() => setLoanDirection("borrowed")} className={`!rounded-md !border !px-3 !py-2 !text-xs !font-medium !transition-colors ${loanDirection === "borrowed" ? "!border-[#536273] !bg-[#39434C] !text-[#D8DEE9]" : "!border-[#414957] !bg-transparent !text-[#A0A9B8] hover:!border-[#647386] hover:!text-[#D8DEE9]"}`}>I borrowed money</button></div>
-                  <form onSubmit={saveLoanRecord} className="!grid !grid-cols-1 min-[440px]:!grid-cols-2 !gap-2.5">
-                    <label className="!col-span-1 min-[440px]:!col-span-2"><span className="!mb-1 !block !text-[10px] !text-[#A0A9B8]">{loanDirection === "lent" ? "Person you gave money to" : "Person you borrowed from"}</span><input className="!w-full !border !border-[#414957] !bg-[#22262E] !px-3 !py-2 !text-xs !text-[#D8DEE9]" value={loanForm.person} onChange={(e) => setLoanForm({...loanForm,person:e.target.value})} maxLength={100} placeholder="Name" required /></label>
-                    <label className="!col-span-1 min-[440px]:!col-span-2"><span className="!mb-1 !block !text-[10px] !text-[#A0A9B8]">Amount (BDT)</span><input className="!w-full !border !border-[#414957] !bg-[#22262E] !px-3 !py-2 !text-xs !text-[#D8DEE9]" type="number" min="0.01" step="0.01" value={loanForm.amount} onChange={(e) => setLoanForm({...loanForm,amount:e.target.value})} placeholder="0.00" required /></label>
-                    <label><span className="!mb-1 !block !text-[10px] !text-[#A0A9B8]">Date</span><input className="!w-full !min-w-0 !border !border-[#414957] !bg-[#22262E] !px-2 !py-2 !text-xs !text-[#D8DEE9]" type="date" value={loanForm.date} onChange={(e) => setLoanForm({...loanForm,date:e.target.value})} required /></label>
-                    <label><span className="!mb-1 !block !text-[10px] !text-[#A0A9B8]">Due date</span><input className="!w-full !min-w-0 !border !border-[#414957] !bg-[#22262E] !px-2 !py-2 !text-xs !text-[#D8DEE9]" type="date" value={loanForm.dueDate} onChange={(e) => setLoanForm({...loanForm,dueDate:e.target.value})} /></label>
-                    <label className="!col-span-1 min-[440px]:!col-span-2"><span className="!mb-1 !block !text-[10px] !text-[#A0A9B8]">Note (optional)</span><input className="!w-full !border !border-[#414957] !bg-[#22262E] !px-3 !py-2 !text-xs !text-[#D8DEE9]" value={loanForm.note} onChange={(e) => setLoanForm({...loanForm,note:e.target.value})} maxLength={300} placeholder="Add a short note" /></label>
-                    <button disabled={savingLoan} className="primary-button compact !col-span-1 min-[440px]:!col-span-2 !mt-1 !justify-center">{savingLoan ? "Saving…" : "Save record"}</button>
+                  <div className="!my-3 !flex !flex-wrap !items-center !gap-2"><button type="button" onClick={() => setLoanDirection("lent")} className={` !border !px-3 !py-2 !text-xs !font-medium !transition-colors ${loanDirection === "lent" ? "!border-[#536273] !bg-[#39434C] !text-[#D8DEE9]" : "!border-[#414957] !bg-transparent !text-[#A0A9B8] hover:!border-[#647386] hover:!text-[#D8DEE9]"}`}>I lent money</button><button type="button" onClick={() => setLoanDirection("borrowed")} className={` !border !px-3 !py-2 !text-xs !font-medium !transition-colors ${loanDirection === "borrowed" ? "!border-[#536273] !bg-[#39434C] !text-[#D8DEE9]" : "!border-[#414957] !bg-transparent !text-[#A0A9B8] hover:!border-[#647386] hover:!text-[#D8DEE9]"}`}>I borrowed money</button></div>
+                  <form onSubmit={saveLoanRecord} className="!grid !grid-cols-1 min-[560px]:!grid-cols-6 !gap-3">
+                    <label className="!col-span-1 min-[560px]:!col-span-3"><span className="!mb-1 !block !text-[10px] !text-[#A0A9B8]">{loanDirection === "lent" ? "Person you gave money to" : "Person you borrowed from"}</span><input className="!w-full !border !border-[#414957] !bg-[#22262E] !px-3 !py-2 !text-xs !text-[#D8DEE9]" value={loanForm.person} onChange={(e) => setLoanForm({...loanForm,person:e.target.value})} maxLength={100} placeholder="Name" required /></label>
+                    <label className="!col-span-1 min-[560px]:!col-span-3"><span className="!mb-1 !block !text-[10px] !text-[#A0A9B8]">Amount (BDT)</span><input className="!w-full !border !border-[#414957] !bg-[#22262E] !px-3 !py-2 !text-xs !text-[#D8DEE9]" type="number" min="0.01" step="0.01" value={loanForm.amount} onChange={(e) => setLoanForm({...loanForm,amount:e.target.value})} placeholder="0.00" required /></label>
+                    <label className="!col-span-1 min-[560px]:!col-span-2"><span className="!mb-1 !block !text-[10px] !text-[#A0A9B8]">Date</span><input className="!w-full !min-w-0 !border !border-[#414957] !bg-[#22262E] !px-2 !py-2 !text-xs !text-[#D8DEE9]" type="date" value={loanForm.date} onChange={(e) => setLoanForm({...loanForm,date:e.target.value})} required /></label>
+                    <label className="!col-span-1 min-[560px]:!col-span-2"><span className="!mb-1 !block !text-[10px] !text-[#A0A9B8]">Due date</span><input className="!w-full !min-w-0 !border !border-[#414957] !bg-[#22262E] !px-2 !py-2 !text-xs !text-[#D8DEE9]" type="date" value={loanForm.dueDate} onChange={(e) => setLoanForm({...loanForm,dueDate:e.target.value})} /></label>
+                    <label className="!col-span-1 min-[560px]:!col-span-2"><span className="!mb-1 !block !text-[10px] !text-[#A0A9B8]">Note (optional)</span><input className="!w-full !border !border-[#414957] !bg-[#22262E] !px-3 !py-2 !text-xs !text-[#D8DEE9]" value={loanForm.note} onChange={(e) => setLoanForm({...loanForm,note:e.target.value})} maxLength={300} placeholder="Add a short note" /></label>
+                    <button disabled={savingLoan} className="primary-button compact !col-span-1 min-[560px]:!col-span-6 !mt-1 !justify-center">{savingLoan ? "Saving…" : "Save record"}</button>
                   </form>
                 </section>
                 <section className="!min-w-0">
-                  <div className="!mb-3 !flex !flex-wrap !items-center !justify-between !gap-2"><div><h3 className="!m-0 !text-sm !font-semibold !text-[#D8DEE9]">Your records</h3><p className="!m-0 !mt-1 !text-[10px] !text-[#A0A9B8]">{loans.length} total · payment history included</p></div><div className="!flex !gap-1">{[["all","All"],["lent","Lent"],["borrowed","Borrowed"]].map(([value,label])=><button key={value} onClick={()=>setLoanFilter(value)} className={`!rounded-md !border !px-3 !py-2 !text-xs !font-medium !transition-colors ${loanFilter===value?"!border-[#536273] !bg-[#39434C] !text-[#D8DEE9]":"!border-[#414957] !bg-transparent !text-[#A0A9B8] hover:!border-[#647386] hover:!text-[#D8DEE9]"}`}>{label}</button>)}</div></div>
+                  <div className="!mb-3 !flex !flex-wrap !items-center !justify-between !gap-2"><div><h3 className="!m-0 !text-sm !font-semibold !text-[#D8DEE9]">Your records</h3><p className="!m-0 !mt-1 !text-[10px] !text-[#A0A9B8]">{loans.length} total · payment history included</p></div><div className="!flex !gap-1">{[["all","All"],["lent","Lent"],["borrowed","Borrowed"]].map(([value,label])=><button key={value} onClick={()=>setLoanFilter(value)} className={` !border !px-3 !py-2 !text-xs !font-medium !transition-colors ${loanFilter===value?"!border-[#536273] !bg-[#39434C] !text-[#D8DEE9]":"!border-[#414957] !bg-transparent !text-[#A0A9B8] hover:!border-[#647386] hover:!text-[#D8DEE9]"}`}>{label}</button>)}</div></div>
                   {visibleLoans.length ? <div className="!max-h-[min(52vh,520px)] !space-y-2 !overflow-y-auto !pr-1">{visibleLoans.map((loan)=><article key={loan._id} className="!border !border-[#3D4653] !bg-[#252A33] !p-3">
                     <div className="!flex !items-start !justify-between !gap-2"><div className="!min-w-0"><strong className="!block !truncate !text-xs !text-[#D8DEE9]">{loan.person}</strong><span className="!mt-1 !block !text-[10px] !text-[#A0A9B8]">{loan.direction === "lent" ? "You lent" : "You borrowed"} · {new Date(loan.date).toLocaleDateString("en-GB")}{loan.dueDate ? ` · Due ${new Date(loan.dueDate).toLocaleDateString("en-GB")}` : ""}</span></div><div className="!shrink-0 !text-right"><strong className="!block !text-xs !tabular-nums !text-[#D8DEE9]">BDT {formatAmount(loan.outstanding)}</strong><span className="!text-[10px] !text-[#A0A9B8]">{loan.status === "settled" ? "Settled" : "Outstanding"}</span></div></div>
                     {loan.note && <p className="!my-2 !text-[10px] !text-[#A0A9B8]">{loan.note}</p>}
-                    <div className="!mt-2 !flex !flex-wrap !items-center !justify-between !gap-2 !border-t !border-[#3D4653] !pt-2"><span className="!text-[10px] !text-[#A0A9B8]">Original: BDT {formatAmount(loan.amount)} · Paid: BDT {formatAmount(loan.paid)}</span><div className="!flex !items-center !gap-2">{loan.status !== "settled" && <button onClick={()=>{setRepayingLoan(repayingLoan===loan._id?null:loan._id);setLoanPaymentAmount("");}} className="!inline-flex !items-center !gap-1.5 !rounded-md !border !border-[#414957] !bg-transparent !px-2.5 !py-1.5 !text-[10px] !font-medium !text-[#A0A9B8] hover:!border-[#647386] hover:!text-[#D8DEE9]"><RotateCcw size={12}/> Record payment</button>}<button onClick={()=>removeLoanRecord(loan)} aria-label="Delete loan" className="!grid !h-7 !w-7 !place-items-center !rounded-md !border !border-[#414957] !bg-transparent !text-[#A0A9B8] hover:!border-[#647386] hover:!text-[#D8DEE9]"><Trash2 size={13}/></button></div></div>
+                    <div className="!mt-2 !flex !flex-wrap !items-center !justify-between !gap-2 !border-t !border-[#3D4653] !pt-2"><span className="!text-[10px] !text-[#A0A9B8]">Original: BDT {formatAmount(loan.amount)} · Paid: BDT {formatAmount(loan.paid)}</span><div className="!flex !items-center !gap-2">{loan.status !== "settled" && <button onClick={()=>{setRepayingLoan(repayingLoan===loan._id?null:loan._id);setLoanPaymentAmount("");}} className="!inline-flex !items-center !gap-1.5  !border !border-[#414957] !bg-transparent !px-2.5 !py-1.5 !text-[10px] !font-medium !text-[#A0A9B8] hover:!border-[#647386] hover:!text-[#D8DEE9]"><RotateCcw size={12}/> Record payment</button>}<button onClick={()=>removeLoanRecord(loan)} aria-label="Delete loan" className="!grid !h-7 !w-7 !place-items-center  !border !border-[#414957] !bg-transparent !text-[#A0A9B8] hover:!border-[#647386] hover:!text-[#D8DEE9]"><Trash2 size={13}/></button></div></div>
                     {loan.repayments?.length>0 && <div className="!mt-2 !space-y-1 !border-t !border-[#3D4653] !pt-2"><p className="!m-0 !text-[9px] !font-semibold !text-[#A0A9B8]">PAYMENT HISTORY</p>{loan.repayments.map((payment)=><div key={payment._id} className="!flex !justify-between !gap-2 !text-[10px] !text-[#A0A9B8]"><span>{new Date(payment.date).toLocaleDateString("en-GB")}</span><span>BDT {formatAmount(payment.amount)}</span></div>)}</div>}
                     {repayingLoan===loan._id && <form onSubmit={(event)=>saveLoanPayment(event,loan)} className="!mt-2 !grid !grid-cols-2 !gap-2 !border-t !border-[#3D4653] !pt-2"><label><span className="!mb-1 !block !text-[10px] !text-[#A0A9B8]">Amount (BDT)</span><input className="!w-full !border !border-[#414957] !bg-[#22262E] !px-2 !py-2 !text-xs !text-[#D8DEE9]" type="number" min="0.01" max={loan.outstanding} step="0.01" value={loanPaymentAmount} onChange={(e)=>setLoanPaymentAmount(e.target.value)} required /></label><label><span className="!mb-1 !block !text-[10px] !text-[#A0A9B8]">Date</span><input className="!w-full !border !border-[#414957] !bg-[#22262E] !px-2 !py-2 !text-xs !text-[#D8DEE9]" type="date" value={loanPaymentDate} onChange={(e)=>setLoanPaymentDate(e.target.value)} required /></label><button className="primary-button compact !col-span-2 !justify-center">Save payment</button></form>}
                   </article>)}</div> : <div className="!bg-[#252B34] !px-4 !py-8 !text-center"><HandCoins size={22} className="!mx-auto !mb-2 !text-[#B9C9CD]"/><strong className="!block !text-xs !text-[#D8DEE9]">No loan records found</strong><span className="!mt-1 !block !text-[10px] !text-[#A0A9B8]">Add your first lending or borrowing record.</span></div>}
@@ -455,7 +456,7 @@ export default function Dashboard() {
                 <button
                   key={filter}
                   type="button"
-                  className={`!rounded-md !border !px-3 !py-2 !text-xs !font-medium !transition-colors ${transactionFilter === filter ? "!border-[#536273] !bg-[#39434C] !text-[#D8DEE9]" : "!border-[#414957] !bg-transparent !text-[#A0A9B8] hover:!border-[#647386] hover:!text-[#D8DEE9]"}`}
+                  className={`!border !px-3 !py-2 !text-xs !font-medium !transition-colors ${transactionFilter === filter ? "!border-[#536273] !bg-[#39434C] !text-[#D8DEE9]" : "!border-[#414957] !bg-transparent !text-[#A0A9B8] hover:!border-[#647386] hover:!text-[#D8DEE9]"}`}
                   onClick={() => { setTransactionFilter(filter); setTransactionPage(1); }}
                 >
                   {filter === "all" ? "All" : filter[0].toUpperCase() + filter.slice(1)}
@@ -464,7 +465,7 @@ export default function Dashboard() {
               {user && (
                 <button
                   type="button"
-                  className={`!inline-flex !items-center !gap-1.5 !rounded-md !border !px-3 !py-2 !text-xs !font-medium !transition-colors ${showLoanOverview ? "!border-[#536273] !bg-[#39434C] !text-[#D8DEE9]" : "!border-[#414957] !bg-transparent !text-[#A0A9B8] hover:!border-[#647386] hover:!text-[#D8DEE9]"}`}
+                  className="!inline-flex !items-center !gap-1.5 !border !border-[#414957] !bg-transparent !px-3 !py-2 !text-xs !font-medium !text-[#A0A9B8] hover:!border-[#647386] hover:!text-[#D8DEE9]"
                   onClick={() => setShowLoanOverview(true)}
                 >
                   <HandCoins size={14} /> Loans
@@ -734,18 +735,22 @@ export default function Dashboard() {
               ? "Delete checklist item?"
               : confirmAction.kind === "clear-notes"
                 ? "Clear the entire checklist?"
-                : confirmAction.linkedChecklist
-                  ? "Delete expense and checklist item?"
-                  : "Delete transaction?"
+                : confirmAction.kind === "loan"
+                  ? "Delete this loan record?"
+                  : confirmAction.linkedChecklist
+                    ? "Delete expense and checklist item?"
+                    : "Delete transaction?"
           }
           message={
             confirmAction.kind === "note"
               ? "Only this checklist item will be removed. Any expense already recorded will stay in your transactions."
               : confirmAction.kind === "clear-notes"
                 ? "All checklist items will be removed. Existing expense records and reports will remain unchanged."
-                : confirmAction.linkedChecklist
-                  ? "The expense and its linked checklist item will both be permanently removed."
-                  : "This transaction will be permanently removed from your records."
+                : confirmAction.kind === "loan"
+                  ? "This record and its complete payment history will be permanently deleted. This action cannot be undone."
+                  : confirmAction.linkedChecklist
+                    ? "The expense and its linked checklist item will both be permanently removed."
+                    : "This transaction will be permanently removed from your records."
           }
           confirmLabel={
             confirmAction.kind === "clear-notes" ? "Clear checklist" : "Delete"
