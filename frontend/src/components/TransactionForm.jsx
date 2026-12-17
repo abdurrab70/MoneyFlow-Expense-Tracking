@@ -42,7 +42,7 @@ export default function TransactionForm({ onClose, transaction = null }) {
   return (
     <Modal title={editing ? `Edit ${transaction.type}` : 'Add transaction'} onClose={onClose}>
       <form className="form-stack" onSubmit={submit}>
-        <div className="segmented">
+        <div className="segmented transaction-type-segmented">
           <button type="button" disabled={editing} className={form.type === 'expense' ? 'active' : ''} onClick={() => setForm({ ...form, type: 'expense', category: expenseCategories.includes(form.category) ? form.category : 'Food' })}>Expense</button>
           <button type="button" disabled={editing} className={form.type === 'income' ? 'active' : ''} onClick={() => setForm({ ...form, type: 'income', category: incomeCategories.includes(form.category) ? form.category : 'Salary' })}>Income</button>
         </div>

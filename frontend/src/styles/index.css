@@ -2149,3 +2149,21 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 
 .modal.modal-wide{width:min(100%,900px);max-width:calc(100vw - 24px);max-height:90vh;overflow-y:auto!important}
+
+
+/* More confident, modern transaction type selection. */
+.transaction-type-segmented { background: #252C35 !important; border-color: #465363 !important; }
+.transaction-type-segmented button:first-child.active { background: #49343B !important; color: #FFC0C5 !important; border: 1px solid #76505A !important; }
+.transaction-type-segmented button:last-child.active { background: #24463D !important; color: #A6EBCB !important; border: 1px solid #39715C !important; }
+.transaction-type-segmented button:not(.active):hover { background: #35404D !important; color: #E5EAF2 !important; }
+
+/* Checklist empty state: brand-first, clear hierarchy, no heavy grey card. */
+.checklist-empty-modern {
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px;
+  min-height:172px; margin-top:12px; padding:20px 18px; text-align:center;
+  border:1px solid #3D4B5B;
+  background:radial-gradient(ellipse at 50% 0%, rgba(77,145,184,.16), transparent 68%), linear-gradient(145deg,#293541 0%,#252D38 100%);
+}
+.checklist-empty-logo { width:43px; height:43px; object-fit:contain; margin-bottom:3px; filter:drop-shadow(0 5px 14px rgba(80,174,224,.18)); }
+.checklist-empty-modern strong { color:#E5EDF6; font-size:13px; font-weight:650; line-height:1.5; }
+.checklist-empty-modern p { max-width:300px; margin:0; color:#B4C0CE; font-size:11px; line-height:1.65; }
