@@ -284,7 +284,7 @@ export default function Dashboard() {
             </div> */}
             {user && (
               <button
-                className="primary-button compact add-transaction-date"
+                className="primary-button compact add-transaction-date max-[760px]:!hidden"
                 onClick={() => {
                   if (requireLogin()) { setTransactionPage(1); setShowTransactionForm(true); }
                 }}
@@ -325,21 +325,21 @@ export default function Dashboard() {
           />
         </section>
 
-        <section className="dashboard-activity-grid !mt-4 !grid !grid-cols-1 !gap-4 !border-0 !bg-transparent min-[1101px]:!grid-cols-2">
+        <section className="dashboard-activity-grid !mt-1 !grid !grid-cols-1 !gap-1 !border-0 !bg-transparent min-[761px]:!grid-cols-2">
           <div className="dashboard-activity-panel !min-w-0 !border-0 !outline-none !bg-[#292E38] !p-5 !shadow-none max-[680px]:!p-4" id="transactions">
             <div className="!flex !min-w-0 !items-center !justify-between !gap-3 max-[480px]:!flex-wrap">
               <div className="!min-w-0">
                 <h3 className="!m-0 !mb-[5px] !text-base !font-semibold !leading-[1.45] !tracking-[-0.025em] !text-[#D8DEE9]">Recent transactions</h3>
                 <p className="!m-0 !text-xs !leading-[1.6] !text-[#A0A9B8]">Latest income and expenses</p>
               </div>
-              <button
-                className="primary-button compact recent-add-button !inline-flex !shrink-0 !items-center !justify-center !gap-1.5 !whitespace-nowrap"
-                onClick={() => {
-                  if (requireLogin()) { setTransactionPage(1); setShowTransactionForm(true); }
-                }}
-              >
-                <Plus size={15} /> {user ? "Add new" : "Login to add"}
-              </button>
+              {user && (
+                <button
+                  className="primary-button compact recent-add-button !inline-flex !shrink-0 !items-center !justify-center !gap-1.5 !whitespace-nowrap"
+                  onClick={() => { setTransactionPage(1); setShowTransactionForm(true); }}
+                >
+                  <Plus size={15} /> Add new
+                </button>
+              )}
             </div>
             <div className="!my-4 !flex !flex-wrap !items-center !gap-2">
               {["all", "income", "expense"].map((filter) => (
@@ -366,19 +366,11 @@ export default function Dashboard() {
                     ? "No transactions yet"
                     : "Your transactions will appear here"}
                 </strong>
-                <span className="!max-w-[330px]">
-                  {user
-                    ? "Add your first income or expense to get started."
-                    : "Sign in to keep your personal income and expenses private."}
-                </span>
-                <button
-                  className="text-button !mt-2 !border-0 !bg-transparent !text-xs !font-semibold !text-[#B9C9CD] hover:!text-[#D8DEE9]"
-                  onClick={() => {
-                    if (requireLogin()) setShowTransactionForm(true);
-                  }}
-                >
-                  {user ? "Add transaction" : "Login to add"}
-                </button>
+                {user && (
+                  <span className="!max-w-[330px]">
+                    Add your first income or expense to get started.
+                  </span>
+                )}
               </div>
             ) : (
               <div className="!flex !flex-col !border-0 !outline-none !shadow-none" id="transaction-list">
@@ -418,10 +410,10 @@ export default function Dashboard() {
                       </span>
                     </div>
                     <strong
-                      className="!shrink-0 !whitespace-nowrap !text-[13px] !font-semibold !text-[#D8DEE9] max-[680px]:!text-[11px]"
+                      className="!w-[92px] !shrink-0 !whitespace-nowrap !text-center !text-[13px] !font-semibold !tabular-nums !text-[#D8DEE9] max-[680px]:!w-[76px] max-[680px]:!text-xs"
                     >
                       {transaction.type === "income" ? "+" : "−"}
-                      <MoneyAmount value={transaction.amount} />
+                      {Number(transaction.amount || 0).toLocaleString("en-BD", { maximumFractionDigits: 0 })}
                     </strong>
                     <>
                       <button
@@ -487,13 +479,7 @@ export default function Dashboard() {
             ) : (
               <div className="!flex !min-h-[170px] !flex-col !items-center !justify-center !gap-2.5 !text-center !text-[13px] !leading-[1.65] !text-[#A0A9B8]">
                 <ClipboardList size={23} className="!text-[#90D5FF]" />
-                <span>Sign in to create and manage your cost checklist.</span>
-                <button
-                  className="!border-0 !bg-transparent !px-2 !py-2 !text-xs !font-semibold !text-[#90D5FF] hover:!text-[#D8DEE9]"
-                  onClick={() => navigate("/login")}
-                >
-                  Login to continue
-                </button>
+                <span>Your cost checklist will appear here.</span>
               </div>
             )}
           </div>

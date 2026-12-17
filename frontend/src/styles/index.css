@@ -2093,3 +2093,26 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 
 #summaries > div:not(.summary-preview-backdrop) .grid { gap: 4px !important; }
+
+
+/* Final dashboard layout refinements — December 2026. */
+@media (min-width: 981px) {
+  .app-footer { padding-left: 164px !important; padding-right: 164px !important; }
+}
+@media (min-width: 761px) {
+  .dashboard-activity-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+.dashboard-activity-grid { gap: 4px !important; }
+#checklist-items { margin-block: 1px !important; }
+#checklist-items > div { padding-block: 1px !important; }
+#checklist-items > div:first-child { padding-top: 1px !important; padding-bottom: 1px !important; }
+#transaction-list > div { border-bottom-width: 0.5px !important; }
+#transaction-list + div[aria-label="Transaction pages"] {
+  border: 0 !important; border-top: 0 !important; outline: 0 !important;
+  box-shadow: none !important; background: transparent !important;
+}
+@media (max-width: 760px) {
+  .main-content .add-transaction-date { display: none !important; }
+  .dashboard-activity-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .app-footer { padding-left: 16px !important; padding-right: 16px !important; }
+}
