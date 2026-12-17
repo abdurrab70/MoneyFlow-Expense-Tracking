@@ -15,6 +15,8 @@ import {
   SquarePen,
   ListX,
   ArrowUp,
+  HandCoins,
+  ArrowDownLeft,
 } from "lucide-react";
 import toast from "react-hot-toast";
 import {
@@ -37,12 +39,14 @@ import {
   useDeleteNoteMutation,
   useDeleteTransactionMutation,
   useClearNotesMutation,
+  useLoansQuery,
 } from "../services/api.js";
 import { clearUser } from "../features/auth/authSlice.js";
 import StatCard from "../components/StatCard.jsx";
 import MoneyAmount from "../components/MoneyAmount.jsx";
 import TransactionForm from "../components/TransactionForm.jsx";
 import ConfirmDialog from "../components/ConfirmDialog.jsx";
+import Modal from "../components/Modal.jsx";
 import ChecklistQuickAdd from "../components/ChecklistQuickAdd.jsx";
 import AppHeader from "../components/AppHeader.jsx";
 import AppFooter from "../components/AppFooter.jsx";
@@ -63,6 +67,9 @@ export default function Dashboard() {
   const { data: report } = useSummaryQuery(undefined, {
     skip: !isAuthenticated,
   });
+  const { data: loansData, isLoading: loansLoading } = useLoansQuery(undefined, {
+    skip: !isAuthenticated,
+  });
 
   const [toggleNote] = useToggleNoteMutation();
   const [deleteNote] = useDeleteNoteMutation();
@@ -71,6 +78,7 @@ export default function Dashboard() {
   const [logout] = useLogoutMutation();
 
   const [showTransactionForm, setShowTransactionForm] = useState(false);
+  const [showLoanOverview, setShowLoanOverview] = useState(false);
   const [editingTransaction, setEditingTransaction] = useState(null);
   const [confirmLogout, setConfirmLogout] = useState(false);
   const [confirmAction, setConfirmAction] = useState(null);
@@ -112,6 +120,22 @@ export default function Dashboard() {
     return String(b._id || "").localeCompare(String(a._id || ""));
   }), [txData?.transactions]);
   const notes = noteData?.notes || [];
+  const loans = loansData?.loans || [];
+  const loanTotals = useMemo(() => loans.reduce((totals, loan) => {
+    const amount = Number(loan.amount || 0);
+    const paid = Number(loan.paid || 0);
+    const outstanding = Number(loan.outstanding || 0);
+    if (loan.direction === "lent") {
+      totals.lent += amount;
+      totals.toReceive += outstanding;
+      totals.received += paid;
+    } else {
+      totals.borrowed += amount;
+      totals.toReturn += outstanding;
+      totals.returned += paid;
+    }
+    return totals;
+  }, { lent: 0, borrowed: 0, received: 0, returned: 0, toReceive: 0, toReturn: 0 }), [loans]);
   const month = report?.month || { income: 0, expense: 0, balance: 0 };
   const today = new Date();
   const daysElapsed = today.getDate();
@@ -346,14 +370,22 @@ export default function Dashboard() {
               {["all", "income", "expense"].map((filter) => (
                 <button
                   key={filter}
+                  type="button"
                   className={`!rounded-md !border !px-3 !py-2 !text-xs !font-medium !transition-colors ${transactionFilter === filter ? "!border-[#536273] !bg-[#39434C] !text-[#D8DEE9]" : "!border-[#414957] !bg-transparent !text-[#A0A9B8] hover:!border-[#647386] hover:!text-[#D8DEE9]"}`}
                   onClick={() => { setTransactionFilter(filter); setTransactionPage(1); }}
                 >
-                  {filter === "all"
-                    ? "All"
-                    : filter[0].toUpperCase() + filter.slice(1)}
+                  {filter === "all" ? "All" : filter[0].toUpperCase() + filter.slice(1)}
                 </button>
               ))}
+              {user && (
+                <button
+                  type="button"
+                  className="!inline-flex !items-center !gap-1.5 !rounded-md !border !border-[#414957] !px-3 !py-2 !text-xs !font-medium !text-[#A0A9B8] !transition-colors hover:!border-[#647386] hover:!text-[#D8DEE9]"
+                  onClick={() => setShowLoanOverview(true)}
+                >
+                  <HandCoins size={14} /> Loans
+                </button>
+              )}
             </div>
             {txLoading ? (
               <p className="!my-6 !text-center !text-[13px] !leading-[1.65] !text-[#A0A9B8]">Loading transactions…</p>
@@ -601,6 +633,46 @@ export default function Dashboard() {
         </div>
         <AppFooter />
       </main>
+
+      {showLoanOverview && user && (
+        <Modal title="Loan overview" onClose={() => setShowLoanOverview(false)}>
+          <div className="!space-y-4">
+            <p className="!m-0 !text-xs !leading-5 !text-[#A0A9B8]">A combined view of money you have lent, borrowed, and repaid. These records stay separate from regular income and expenses.</p>
+            {loansLoading ? (
+              <p className="!py-8 !text-center !text-xs !text-[#A0A9B8]">Loading loan records…</p>
+            ) : (
+              <>
+                <div className="!grid !grid-cols-2 !gap-2 sm:!grid-cols-3">
+                  {[["Still to receive", loanTotals.toReceive, "#7DD6A5"], ["Still to return", loanTotals.toReturn, "#F0B979"], ["Net position", loanTotals.toReceive - loanTotals.toReturn, "#90D5FF"]].map(([label, amount, color]) => (
+                    <div key={label} className="!min-w-0 !border !border-[#414957] !bg-[#323845] !p-3">
+                      <span className="!block !text-[10px] !text-[#A0A9B8]">{label}</span>
+                      <strong className="!mt-1.5 !block !break-words !text-sm !font-semibold !tabular-nums" style={{ color }}>BDT {formatAmount(amount)}</strong>
+                    </div>
+                  ))}
+                </div>
+                <div className="!grid !grid-cols-2 !gap-2">
+                  <div className="!rounded-md !bg-[#252B34] !p-3"><span className="!block !text-[10px] !text-[#A0A9B8]">Total lent</span><strong className="!mt-1 !block !text-xs !tabular-nums !text-[#D8DEE9]">BDT {formatAmount(loanTotals.lent)}</strong><span className="!mt-1 !block !text-[10px] !text-[#7DD6A5]">Received: BDT {formatAmount(loanTotals.received)}</span></div>
+                  <div className="!rounded-md !bg-[#252B34] !p-3"><span className="!block !text-[10px] !text-[#A0A9B8]">Total borrowed</span><strong className="!mt-1 !block !text-xs !tabular-nums !text-[#D8DEE9]">BDT {formatAmount(loanTotals.borrowed)}</strong><span className="!mt-1 !block !text-[10px] !text-[#F0B979]">Returned: BDT {formatAmount(loanTotals.returned)}</span></div>
+                </div>
+                <div className="!flex !items-center !justify-between !gap-2"><h3 className="!m-0 !text-sm !font-semibold !text-[#D8DEE9]">Loan records</h3><span className="!text-[10px] !text-[#A0A9B8]">{loans.length} total</span></div>
+                {loans.length ? (
+                  <div className="!max-h-[min(42vh,360px)] !space-y-2 !overflow-y-auto !pr-1">
+                    {loans.map((loan) => (
+                      <article key={loan._id} className="!flex !items-center !justify-between !gap-3 !border !border-[#3D4653] !bg-[#252A33] !p-3">
+                        <div className="!flex !min-w-0 !items-center !gap-2.5"><span className="!grid !h-8 !w-8 !shrink-0 !place-items-center !bg-[#323845] !text-[#90D5FF]">{loan.direction === "lent" ? <ArrowUpRight size={16} /> : <ArrowDownLeft size={16} />}</span><div className="!min-w-0"><strong className="!block !truncate !text-xs !font-semibold !text-[#D8DEE9]">{loan.person}</strong><span className="!mt-0.5 !block !text-[10px] !text-[#A0A9B8]">{loan.direction === "lent" ? "You lent" : "You borrowed"} · {new Date(loan.date).toLocaleDateString("en-GB")}</span></div></div>
+                        <div className="!shrink-0 !text-right"><strong className="!block !text-xs !tabular-nums !text-[#D8DEE9]">BDT {formatAmount(loan.outstanding)}</strong><span className={`!text-[10px] ${loan.status === "settled" ? "!text-[#7DD6A5]" : "!text-[#F0B979]"}`}>{loan.status === "settled" ? "Settled" : "Outstanding"}</span></div>
+                      </article>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="!rounded-md !bg-[#252B34] !px-4 !py-7 !text-center"><HandCoins size={22} className="!mx-auto !mb-2 !text-[#90D5FF]"/><strong className="!block !text-xs !font-semibold !text-[#D8DEE9]">No loan records yet</strong><span className="!mt-1 !block !text-[11px] !text-[#A0A9B8]">Your lending and borrowing records will appear here.</span></div>
+                )}
+                <div className="!flex !flex-wrap !items-center !justify-between !gap-2 !border-t !border-[#414957] !pt-3"><span className="!text-[10px] !text-[#778293]">Manage repayments and full history on the Loans page.</span><Link to="/loans" onClick={() => setShowLoanOverview(false)} className="!text-xs !font-semibold !text-[#90D5FF] !no-underline hover:!underline">Open Loans <span aria-hidden="true">→</span></Link></div>
+              </>
+            )}
+          </div>
+        </Modal>
+      )}
 
       {showTransactionForm && user && (
         <TransactionForm onClose={() => { setShowTransactionForm(false); setTransactionPage(1); }} />
