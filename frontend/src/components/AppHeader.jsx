@@ -22,13 +22,6 @@ export default function AppHeader({ user, onLogout, onLogin, headerHidden = fals
         {admin && <h1 className="!m-0 !text-xl !font-semibold !leading-tight !tracking-[-0.035em] !text-[#D8DEE9] md:!text-[25px]">Admin dashboard</h1>}
       </div>
 
-      {!admin && user && (
-        <nav className="!flex !flex-1 !items-center !justify-center !gap-5 max-[640px]:!flex-none max-[640px]:!gap-1.5" aria-label="Main navigation">
-          <Link className="!text-xs !font-semibold !text-[#A0A9B8] !no-underline hover:!text-[#90D5FF] max-[640px]:!text-[10px]" to="/loans">Loans</Link>
-          {user.role === 'admin' && <Link className="!text-xs !font-semibold !text-[#A0A9B8] !no-underline hover:!text-[#90D5FF]" to="/admin">Admin</Link>}
-        </nav>
-      )}
-
       <div className="!ml-auto !flex !shrink-0 !items-center !justify-end !gap-2">
         {!user && !admin && (
           <button className="!rounded-lg !border !border-[#3B4655] !bg-[#292E38] !px-4 !py-2 !text-xs !font-semibold !text-[#D8DEE9] hover:!border-[#90D5FF] hover:!text-[#90D5FF]" onClick={onLogin}>
