@@ -6,7 +6,7 @@ export const api = createApi({
     baseUrl: import.meta.env.VITE_API_URL || 'http://localhost:5000/api',
     credentials: 'include',
   }),
-  tagTypes: ['Auth', 'Transactions', 'Notes', 'Reports', 'Admin'],
+  tagTypes: ['Auth', 'Transactions', 'Notes', 'Reports', 'Admin', 'Loans'],
   endpoints: (builder) => ({
     me: builder.query({ query: () => '/auth/me', providesTags: ['Auth'] }),
     signup: builder.mutation({ query: (body) => ({ url: '/auth/signup', method: 'POST', body }), invalidatesTags: ['Auth'] }),
@@ -15,6 +15,11 @@ export const api = createApi({
     forgotPassword: builder.mutation({ query: (body) => ({ url: '/auth/forgot-password', method: 'POST', body }) }),
     resetPassword: builder.mutation({ query: (body) => ({ url: '/auth/reset-password', method: 'POST', body }), invalidatesTags: ['Auth'] }),
     logout: builder.mutation({ query: () => ({ url: '/auth/logout', method: 'POST' }), invalidatesTags: ['Auth'] }),
+
+    loans: builder.query({ query: () => '/loans', providesTags: ['Loans'] }),
+    addLoan: builder.mutation({ query: (body) => ({ url: '/loans', method: 'POST', body }), invalidatesTags: ['Loans', 'Reports'] }),
+    addLoanRepayment: builder.mutation({ query: ({ id, ...body }) => ({ url: `/loans/${id}/repay`, method: 'POST', body }), invalidatesTags: ['Loans', 'Reports'] }),
+    deleteLoan: builder.mutation({ query: (id) => ({ url: `/loans/${id}`, method: 'DELETE' }), invalidatesTags: ['Loans', 'Reports'] }),
 
     transactions: builder.query({ query: (params = {}) => ({ url: '/transactions', params }), providesTags: ['Transactions'] }),
     addTransaction: builder.mutation({ query: (body) => ({ url: '/transactions', method: 'POST', body }), invalidatesTags: ['Transactions', 'Reports'] }),
@@ -39,6 +44,7 @@ export const api = createApi({
 
 export const {
   useMeQuery, useSignupMutation, useLoginMutation, useGoogleLoginMutation, useLogoutMutation, useForgotPasswordMutation, useResetPasswordMutation,
+  useLoansQuery, useAddLoanMutation, useAddLoanRepaymentMutation, useDeleteLoanMutation,
   useTransactionsQuery, useAddTransactionMutation, useUpdateTransactionMutation, useDeleteTransactionMutation,
   useNotesQuery, useAddNoteMutation, useUpdateNoteMutation, useToggleNoteMutation, useDeleteNoteMutation, useClearNotesMutation,
   useSummaryQuery, useDailyReportQuery, useMonthlyReportQuery, useYearlyReportQuery, useAdminOverviewQuery,

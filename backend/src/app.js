@@ -10,6 +10,7 @@ import transactionRoutes from './routes/transaction.routes.js';
 import noteRoutes from './routes/note.routes.js';
 import reportRoutes from './routes/report.routes.js';
 import adminRoutes from './routes/admin.routes.js';
+import loanRoutes from './routes/loan.routes.js';
 import { notFound, errorHandler } from './middleware/error.middleware.js';
 
 const app = express();
@@ -42,6 +43,7 @@ app.use('/api', rateLimit({
 app.get('/api/health', (_req, res) => res.json({ success: true, message: 'MoneyTrack API is healthy.' }));
 app.use('/api/auth', authRoutes);
 app.use('/api/transactions', transactionRoutes);
+app.use('/api/loans', loanRoutes);
 app.use('/api/notes', noteRoutes);
 app.use('/api/reports', reportRoutes);
 app.use('/api/admin', adminRoutes);

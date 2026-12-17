@@ -1,5 +1,6 @@
 import Transaction from '../models/Transaction.js';
 import { AppError } from '../utils/appError.js';
+import { cashFlowTotals } from './loan.service.js';
 
 const DEFAULT_TIME_ZONE = 'Asia/Dhaka';
 const formatterCache = new Map();
@@ -128,5 +129,6 @@ export async function financialSummary(userId, timeZone = DEFAULT_TIME_ZONE) {
   ]);
   const allTime = { income: 0, expense: 0 };
   for (const row of allTimeRows) allTime[row._id] = row.total;
-  return { balance: allTime.income - allTime.expense, allTime, month, year };
+  const loans = await cashFlowTotals(userId);
+  return { balance: allTime.income - allTime.expense + loans.cashAdjustment, transactionBalance: allTime.income - allTime.expense, allTime, month, year, loans };
 }

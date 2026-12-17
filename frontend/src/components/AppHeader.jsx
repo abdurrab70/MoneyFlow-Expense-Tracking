@@ -22,9 +22,10 @@ export default function AppHeader({ user, onLogout, onLogin, headerHidden = fals
         {admin && <h1 className="!m-0 !text-xl !font-semibold !leading-tight !tracking-[-0.035em] !text-[#D8DEE9] md:!text-[25px]">Admin dashboard</h1>}
       </div>
 
-      {!admin && user?.role === 'admin' && (
-        <nav className="!flex !flex-1 !items-center !justify-center" aria-label="Main navigation">
-          <Link className="!text-xs !font-semibold !text-[#A0A9B8] !no-underline hover:!text-[#90D5FF]" to="/admin">Admin</Link>
+      {!admin && user && (
+        <nav className="!flex !flex-1 !items-center !justify-center !gap-5 max-[640px]:!flex-none max-[640px]:!gap-1.5" aria-label="Main navigation">
+          <Link className="!text-xs !font-semibold !text-[#A0A9B8] !no-underline hover:!text-[#90D5FF] max-[640px]:!text-[10px]" to="/loans">Loans</Link>
+          {user.role === 'admin' && <Link className="!text-xs !font-semibold !text-[#A0A9B8] !no-underline hover:!text-[#90D5FF]" to="/admin">Admin</Link>}
         </nav>
       )}
 
