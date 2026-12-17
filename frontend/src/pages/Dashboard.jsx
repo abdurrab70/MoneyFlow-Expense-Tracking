@@ -265,12 +265,12 @@ export default function Dashboard() {
             <h2 className="!m-0 !mb-[5px] !text-[clamp(19px,2vw,23px)] !font-semibold !leading-[1.35] !tracking-[-0.04em] !text-[#D8DEE9]">
               {user
                 ? `Good to see you, ${user.name?.split(" ")[0] || "there"}`
-                : "Manage your income and expenses"}
+                : "Your money, at a glance"}
             </h2>
             <p className="!m-0 !text-[13px] !leading-[1.65] !text-[#A0A9B8]">
               {user
-                ? "Your account overview"
-                : "Add transactions, review your spending and plan upcoming costs."}
+                ? "Here’s where things stand."
+                : "Track what comes in, what goes out, and what’s coming up."}
             </p>
           </div>
           <div className="!flex !shrink-0 !flex-wrap !items-center !justify-end !gap-2.5 max-[640px]:!w-full max-[640px]:!justify-start">
@@ -300,28 +300,28 @@ export default function Dashboard() {
             label="Available balance"
             value={<MoneyAmount value={balance} iconSize={17} />}
             icon={Wallet}
-            hint="All-time income minus expenses"
+            hint="Income minus expenses to date"
           />
           <StatCard
             label="Income this month"
             value={<MoneyAmount value={month.income} iconSize={17} />}
             icon={TrendingUp}
             tone="green"
-            hint="Money received this month"
+            hint="Income recorded this month"
           />
           <StatCard
             label="Expenses this month"
             value={<MoneyAmount value={month.expense} iconSize={17} />}
             icon={TrendingDown}
             tone="rose"
-            hint="Money spent this month"
+            hint="Expenses recorded this month"
           />
           <StatCard
             label="Net this month"
             value={<MoneyAmount value={month.balance} iconSize={17} />}
             icon={ChartNoAxesCombined}
             tone="blue"
-            hint="Income less expenses"
+            hint="Income after expenses"
           />
         </section>
 
@@ -375,7 +375,7 @@ export default function Dashboard() {
             ) : (
               <div className="!flex !flex-col !border-0 !outline-none !shadow-none" id="transaction-list">
                 {paginatedTransactions.map((transaction) => (
-                  <div className="!flex !min-h-12 !min-w-0 !items-center !gap-3 !border-0 !py-[10px] last:!border-b-0 max-[680px]:!gap-2" key={transaction._id}>
+                  <div className="!flex !min-h-12 !min-w-0 !items-center !gap-3 !border-0 !border-b !border-solid !border-[#3A414D] !py-[10px] last:!border-b-0 max-[680px]:!gap-2" key={transaction._id}>
                     <div className="!grid !h-8 !w-8 !shrink-0 !place-items-center !bg-[#323845] !text-[#B9C9CD]">
                       {transaction.type === "income" ? (
                         <ArrowDownRight size={18} />
@@ -410,10 +410,10 @@ export default function Dashboard() {
                       </span>
                     </div>
                     <strong
-                      className="!w-[92px] !shrink-0 !whitespace-nowrap !text-center !text-[13px] !font-semibold !tabular-nums !text-[#D8DEE9] max-[680px]:!w-[76px] max-[680px]:!text-xs"
+                      className="!w-[104px] !shrink-0 !whitespace-nowrap !text-right !text-[13px] !font-semibold !tabular-nums !text-[#D8DEE9] max-[680px]:!w-[88px] max-[680px]:!text-xs"
                     >
                       {transaction.type === "income" ? "+" : "−"}
-                      {Number(transaction.amount || 0).toLocaleString("en-BD", { maximumFractionDigits: 0 })}
+                      {Number(transaction.amount || 0).toLocaleString("en-BD", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </strong>
                     <>
                       <button
