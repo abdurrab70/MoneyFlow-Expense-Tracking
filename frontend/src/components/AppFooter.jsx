@@ -10,7 +10,7 @@ const socialLinks = [
 
 export default function AppFooter() {
   return (
-    <footer className="app-footer !mt-3 !flex !min-h-[70px] !w-[calc(100%_+_2_*_(clamp(24px,5.2vw,84px)_+_20px))] !-mx-[calc(clamp(24px,5.2vw,84px)_+_20px)] !items-center !justify-between !gap-[18px] !border-0 !border-t !border-solid !border-[#414957] !bg-[#1F232B] !px-[calc(clamp(24px,5.2vw,84px)_+_20px)] !py-[14px] !text-[#A0A9B8] max-[980px]:!w-[calc(100%+2*clamp(20px,4vw,38px))] max-[980px]:!-mx-[clamp(20px,4vw,38px)] max-[980px]:!px-[clamp(20px,4vw,38px)] max-[640px]:!w-[calc(100%+32px)] max-[640px]:!-mx-4 max-[640px]:!flex-col max-[640px]:!items-center max-[640px]:!gap-3 max-[640px]:!px-4 max-[380px]:!w-[calc(100%+24px)] max-[380px]:!-mx-3 max-[380px]:!px-3">
+    <footer className="app-footer !mt-3 !flex !min-h-[70px] !items-center !justify-between !gap-[18px] !border-0 !border-t !border-solid !border-[#414957] !bg-[#1F232B] !py-[14px] !text-[#A0A9B8]">
       <div className="!flex !min-w-0 !flex-col !items-start !gap-[5px] max-[640px]:!items-center max-[640px]:!text-center">
         <div className="!inline-flex !items-center !gap-[10px]">
           <span className="!grid !h-[34px] !w-[34px] !shrink-0 !place-items-center">

@@ -1,11 +1,11 @@
-import { money } from '../utils/money.js';
+import { formatAmount } from '../utils/money.js';
 
 export default function MoneyAmount({ value, className = '' }) {
-  const formatted = money(value).replace(/^BDT\s*/i, '');
+  const formatted = formatAmount(value);
   return (
-    <span className={`money-amount ${className}`}>
+    <span className={`money-amount currency-value ${className}`}>
       <span className="money-currency-code" aria-label="Bangladeshi taka">BDT</span>
-      {' '}{formatted}
+      {formatted}
     </span>
   );
 }

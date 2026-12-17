@@ -1,5 +1,6 @@
 import mongoose from 'mongoose';
 import Transaction from '../models/Transaction.js';
+import Note from '../models/Note.js';
 import { AppError } from '../utils/appError.js';
 import { assertMoney, parseIsoDate } from '../utils/finance.js';
 
@@ -41,8 +42,32 @@ export async function updateUserTransaction(userId, transactionId, input) {
 }
 
 export async function deleteUserTransaction(userId, transactionId) {
-  const transaction = await Transaction.findOneAndDelete({ _id: transactionId, user: userId, sourceNote: null });
-  if (!transaction) throw new AppError('Transaction not found or managed by a checklist note.', 404, 'TRANSACTION_NOT_FOUND');
+  const session = await mongoose.startSession();
+  try {
+    await session.withTransaction(async () => {
+      const transaction = await Transaction.findOne({ _id: transactionId, user: userId }).session(session);
+      if (!transaction) {
+        throw new AppError('Transaction not found.', 404, 'TRANSACTION_NOT_FOUND');
+      }
+
+      // Deleting a checklist-generated expense from Recent transactions removes
+      // its checklist item as well. Deleting the item from the checklist itself
+      // still keeps the expense as an independent transaction.
+      if (transaction.sourceNote) {
+        await Note.deleteOne(
+          { _id: transaction.sourceNote, user: userId },
+          { session },
+        );
+      }
+
+      await Transaction.deleteOne(
+        { _id: transaction._id, user: userId },
+        { session },
+      );
+    });
+  } finally {
+    await session.endSession();
+  }
 }
 
 export async function getUserTransactions(userId, filters) {

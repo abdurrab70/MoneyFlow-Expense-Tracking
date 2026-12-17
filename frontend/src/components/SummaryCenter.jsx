@@ -7,6 +7,7 @@ import {
   Printer,
   X,
 } from "lucide-react";
+import { formatAmount } from "../utils/money.js";
 import {
   useMonthlyReportQuery,
   useYearlyReportQuery,
@@ -14,11 +15,7 @@ import {
 
 const monthName = (month) =>
   new Date(2000, month - 1, 1).toLocaleDateString("en", { month: "long" });
-const plainAmount = (value) =>
-  Number(value || 0).toLocaleString("en-BD", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  });
+const plainAmount = (value) => formatAmount(value);
 const formatDate = (value) =>
   new Date(value).toLocaleDateString("en-BD", {
     day: "2-digit",
@@ -669,15 +666,15 @@ export default function SummaryCenter({ transactions = [] }) {
         <div className="!mt-4 !grid !grid-cols-3 !gap-1 max-[600px]:!grid-cols-1">
           <div className="!flex !min-w-0 !flex-col !gap-2 !border !border-[#414957] !bg-[#292E38] !p-3">
             <span className="!text-xs !text-[#A0A9B8]">Income</span>
-            <strong className="!text-sm !font-semibold !text-[#D8DEE9]">BDT {plainAmount(income)}</strong>
+            <strong className="currency-value !text-sm !font-semibold !text-[#D8DEE9]">BDT {plainAmount(income)}</strong>
           </div>
           <div className="!flex !min-w-0 !flex-col !gap-2 !border !border-[#414957] !bg-[#292E38] !p-3">
             <span className="!text-xs !text-[#A0A9B8]">Expenses</span>
-            <strong className="!text-sm !font-semibold !text-[#D8DEE9]">BDT {plainAmount(expense)}</strong>
+            <strong className="currency-value !text-sm !font-semibold !text-[#D8DEE9]">BDT {plainAmount(expense)}</strong>
           </div>
           <div className="!flex !min-w-0 !flex-col !gap-2 !border !border-[#414957] !bg-[#292E38] !p-3">
             <span className="!text-xs !text-[#A0A9B8]">Net balance</span>
-            <strong className="!text-sm !font-semibold !text-[#D8DEE9]">BDT {plainAmount(balance)}</strong>
+            <strong className="currency-value !text-sm !font-semibold !text-[#D8DEE9]">BDT {plainAmount(balance)}</strong>
           </div>
         </div>
         {mode === "monthly" && (
@@ -704,10 +701,10 @@ export default function SummaryCenter({ transactions = [] }) {
                     }}
                   >
                     <span className="!text-xs !font-semibold !text-[#D8DEE9]">{monthName(value)}</span>
-                    <strong className="!text-xs !font-semibold !text-[#D8DEE9]">
+                    <strong className="currency-value !text-xs !font-semibold !text-[#D8DEE9]">
                       BDT {plainAmount(item.income - item.expense)}
                     </strong>
-                    <small className="!col-span-2 !text-[10px] !leading-[1.5] !text-[#A0A9B8]">
+                    <small className="!col-span-2 !text-[10px] !leading-[1.5] !text-[#A0A9B8]" style={{ fontVariantNumeric: "tabular-nums" }}>
                       Income BDT {plainAmount(item.income)} · Expense BDT{" "}
                       {plainAmount(item.expense)}
                     </small>
@@ -719,7 +716,7 @@ export default function SummaryCenter({ transactions = [] }) {
         )}
         <div className="!mt-4 !flex !items-center !justify-between !gap-3 !border-t !border-[#414957] !pt-3 !text-xs max-[480px]:!flex-col max-[480px]:!items-start">
           <span className="!text-[#A0A9B8]">Summation</span>
-          <strong className="!text-[#D8DEE9]">Income − Expenses = BDT {plainAmount(balance)}</strong>
+          <strong className="!text-[#D8DEE9]" style={{ fontVariantNumeric: "tabular-nums" }}>Income − Expenses = BDT {plainAmount(balance)}</strong>
         </div>
       </div>
       {preview && (

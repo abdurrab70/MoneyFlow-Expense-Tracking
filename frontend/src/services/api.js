@@ -19,7 +19,7 @@ export const api = createApi({
     transactions: builder.query({ query: (params = {}) => ({ url: '/transactions', params }), providesTags: ['Transactions'] }),
     addTransaction: builder.mutation({ query: (body) => ({ url: '/transactions', method: 'POST', body }), invalidatesTags: ['Transactions', 'Reports'] }),
     updateTransaction: builder.mutation({ query: ({ id, ...body }) => ({ url: `/transactions/${id}`, method: 'PATCH', body }), invalidatesTags: ['Transactions', 'Reports'] }),
-    deleteTransaction: builder.mutation({ query: (id) => ({ url: `/transactions/${id}`, method: 'DELETE' }), invalidatesTags: ['Transactions', 'Reports'] }),
+    deleteTransaction: builder.mutation({ query: (id) => ({ url: `/transactions/${id}`, method: 'DELETE' }), invalidatesTags: ['Transactions', 'Notes', 'Reports'] }),
 
     notes: builder.query({ query: () => '/notes', providesTags: ['Notes'] }),
     addNote: builder.mutation({ query: (body) => ({ url: '/notes', method: 'POST', body }), invalidatesTags: ['Notes'] }),

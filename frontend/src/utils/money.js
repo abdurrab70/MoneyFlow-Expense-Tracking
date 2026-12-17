@@ -1,6 +1,10 @@
-const numberFormatter = new Intl.NumberFormat('en-BD', {
-  maximumFractionDigits: 0,
+const amountFormatter = new Intl.NumberFormat('en-BD', {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
 });
 
-// Keep the currency prefix in one place so callers never render BDT twice.
-export const money = (value = 0) => `BDT ${numberFormatter.format(Number(value) || 0)}`;
+export const formatAmount = (value = 0) =>
+  amountFormatter.format(Number(value) || 0);
+
+// Keep currency and amount formatting consistent across the application.
+export const money = (value = 0) => `BDT ${formatAmount(value)}`;

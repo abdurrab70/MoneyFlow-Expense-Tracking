@@ -47,6 +47,7 @@ import ChecklistQuickAdd from "../components/ChecklistQuickAdd.jsx";
 import AppHeader from "../components/AppHeader.jsx";
 import AppFooter from "../components/AppFooter.jsx";
 import SummaryCenter from "../components/SummaryCenter.jsx";
+import { formatAmount } from "../utils/money.js";
 
 export default function Dashboard() {
   const { data: meData } = useMeQuery();
@@ -160,8 +161,8 @@ export default function Dashboard() {
     }
   }
 
-  function requestDelete(kind, id) {
-    setConfirmAction({ kind, id });
+  function requestDelete(kind, id, linkedChecklist = false) {
+    setConfirmAction({ kind, id, linkedChecklist });
   }
 
   async function confirmDelete() {
@@ -174,7 +175,7 @@ export default function Dashboard() {
         toast.success("Checklist cleared; expense records were kept");
       } else {
         await deleteTransaction(confirmAction.id).unwrap();
-        toast.success("Transaction deleted");
+        toast.success(confirmAction.linkedChecklist ? "Expense and checklist item deleted" : "Transaction deleted");
       }
     } catch (error) {
       toast.error(error.data?.message || "Could not delete item");
@@ -249,7 +250,7 @@ export default function Dashboard() {
     if (!month.income) return "Spending recorded with no income this month";
     if (month.expense === month.income) return "100% of this month's income has been spent";
     if (month.expense > month.income) {
-      const over = (month.expense - month.income).toLocaleString("en-BD", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const over = formatAmount(month.expense - month.income);
       return `${formatPercent(rawSpentPercent)}% of this month's income has been spent, BDT ${over} over`;
     }
     return `${formatPercent(rawSpentPercent)}% of this month's income has been spent`;
@@ -413,7 +414,7 @@ export default function Dashboard() {
                       className="!w-[104px] !shrink-0 !whitespace-nowrap !text-right !text-[13px] !font-semibold !tabular-nums !text-[#D8DEE9] max-[680px]:!w-[88px] max-[680px]:!text-xs"
                     >
                       {transaction.type === "income" ? "+" : "−"}
-                      {Number(transaction.amount || 0).toLocaleString("en-BD", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                      {formatAmount(transaction.amount)}
                     </strong>
                     <>
                       <button
@@ -426,11 +427,9 @@ export default function Dashboard() {
                       </button>
                       <button
                         className="icon-button subtle !grid !h-7 !w-7 !shrink-0 !place-items-center !rounded-md !border !border-solid !border-[#414957] !bg-transparent !text-[#A0A9B8] hover:!border-[#647386] hover:!text-[#D8DEE9]"
-                        onClick={() => transaction.sourceNote
-                          ? requestDelete("note", transaction.sourceNote)
-                          : requestDelete("transaction", transaction._id)}
-                        title={transaction.sourceNote ? "Remove checklist item (keep expense)" : "Delete transaction"}
-                        aria-label={transaction.sourceNote ? "Remove checklist item and keep expense" : "Delete transaction"}
+                        onClick={() => requestDelete("transaction", transaction._id, Boolean(transaction.sourceNote))}
+                        title={transaction.sourceNote ? "Delete expense and checklist item" : "Delete transaction"}
+                        aria-label={transaction.sourceNote ? "Delete expense and checklist item" : "Delete transaction"}
                       >
                         <Trash2 size={15} />
                       </button>
@@ -475,6 +474,17 @@ export default function Dashboard() {
                   onToggle={handleNoteCompletion}
                   onDelete={(note) => requestDelete("note", note._id)}
                 />
+                {notes.length === 0 && (
+                  <div className="!mt-3 !flex !items-start !gap-3 !border !border-[#414957] !bg-[#323845] !px-3 !py-3">
+                    <span className="!grid !h-8 !w-8 !shrink-0 !place-items-center !bg-[#39434C] !text-[#90D5FF]">
+                      <ClipboardList size={17} />
+                    </span>
+                    <div className="!min-w-0">
+                      <strong className="!block !text-xs !font-semibold !leading-[1.5] !text-[#D8DEE9]">Keep upcoming costs here</strong>
+                      <p className="!mb-0 !mt-1 !text-[11px] !leading-[1.55] !text-[#A0A9B8]">Add bills, groceries or planned purchases above. Mark an item when it is paid to record the expense.</p>
+                    </div>
+                  </div>
+                )}
               </>
             ) : (
               <div className="!flex !min-h-[170px] !flex-col !items-center !justify-center !gap-2.5 !text-center !text-[13px] !leading-[1.65] !text-[#A0A9B8]">
@@ -577,7 +587,7 @@ export default function Dashboard() {
                     <Tooltip
                       cursor={{ fill: "currentColor", fillOpacity: 0.08 }}
                       labelFormatter={(day) => `Day ${day}`}
-                      formatter={(value) => [`BDT ${Number(value).toLocaleString("en-BD", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, "Expenses"]}
+                      formatter={(value) => [`BDT ${formatAmount(value)}`, "Expenses"]}
                       contentStyle={{ background: "var(--mf-surface)", border: "1px solid var(--mf-border)", borderRadius: 10, fontSize: 12, color: "var(--mf-ink)" }}
                     />
                     <Bar dataKey="expense" fill="currentColor" radius={[4, 4, 0, 0]} maxBarSize={22} animationDuration={600} />
@@ -608,14 +618,18 @@ export default function Dashboard() {
               ? "Delete checklist item?"
               : confirmAction.kind === "clear-notes"
                 ? "Clear the entire checklist?"
-                : "Delete transaction?"
+                : confirmAction.linkedChecklist
+                  ? "Delete expense and checklist item?"
+                  : "Delete transaction?"
           }
           message={
             confirmAction.kind === "note"
               ? "Only this checklist item will be removed. Any expense already recorded will stay in your transactions."
               : confirmAction.kind === "clear-notes"
                 ? "All checklist items will be removed. Existing expense records and reports will remain unchanged."
-                : "This transaction will be permanently removed from your records."
+                : confirmAction.linkedChecklist
+                  ? "The expense and its linked checklist item will both be permanently removed."
+                  : "This transaction will be permanently removed from your records."
           }
           confirmLabel={
             confirmAction.kind === "clear-notes" ? "Clear checklist" : "Delete"
