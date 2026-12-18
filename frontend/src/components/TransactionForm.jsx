@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Plus, Save } from 'lucide-react';
 import toast from 'react-hot-toast';
 import Modal from './Modal.jsx';
 import CategoryInput from './CategoryInput.jsx';
@@ -52,7 +53,7 @@ export default function TransactionForm({ onClose, transaction = null }) {
         <label>Date<input required type="date" name="date" value={form.date} onChange={change} /></label>
         <label>Payment method<select name="paymentMethod" value={form.paymentMethod} onChange={change}><option>Cash</option><option>Bank</option><option>Card</option><option>Mobile Banking</option><option>Other</option></select></label>
         <label>Description<input maxLength="240" name="description" value={form.description} onChange={change} placeholder="What was this for?" /></label>
-        <button className="primary-button" disabled={isLoading}>{isLoading ? 'Saving…' : editing ? 'Save changes' : 'Save transaction'}</button>
+        <button className="primary-button transaction-submit-button" disabled={isLoading}>{isLoading ? <><Save size={15} /> Saving…</> : editing ? <><Save size={15} /> Save changes</> : <><Plus size={17} strokeWidth={2.8} /> Add now</>}</button>
       </form>
     </Modal>
   );
