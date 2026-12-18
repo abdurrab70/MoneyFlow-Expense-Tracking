@@ -2640,3 +2640,66 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .loan-management-panel > section { padding: 12px !important; }
   .app-footer { margin-top: 12px !important; }
 }
+
+/* Final KPI refinement: stronger labels, compact card footprint, consistent rhythm. */
+.stats-grid {
+  gap: 4px !important;
+  align-items: stretch !important;
+}
+.stats-grid > .stat-card {
+  min-height: 116px !important;
+  padding: 14px 16px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  border: 1px solid var(--line, #414957) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.stats-grid .stat-card .stat-top {
+  min-height: 34px !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin: 0 !important;
+}
+.stats-grid .stat-card .stat-top > .muted {
+  padding: 0 !important;
+  color: #C2CBD7 !important;
+  font-size: 14px !important;
+  font-weight: 650 !important;
+  line-height: 1.4 !important;
+  letter-spacing: -0.01em !important;
+}
+.stats-grid .stat-card .stat-icon {
+  width: 32px !important;
+  height: 32px !important;
+  flex-basis: 32px !important;
+}
+.stats-grid .stat-card .stat-value {
+  margin: 9px 0 2px !important;
+  color: var(--text-primary, #D8DEE9) !important;
+  font-size: clamp(20px, 1.8vw, 24px) !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.035em !important;
+  font-variant-numeric: tabular-nums !important;
+}
+.stats-grid .stat-card .stat-hint {
+  margin-top: 0 !important;
+  color: var(--text-secondary, #A0A9B8) !important;
+  font-size: 10px !important;
+  line-height: 1.4 !important;
+}
+@media (max-width: 760px) {
+  .stats-grid > .stat-card { min-height: 110px !important; padding: 12px !important; }
+  .stats-grid .stat-card .stat-top > .muted { font-size: 12px !important; line-height: 1.4 !important; }
+  .stats-grid .stat-card .stat-value { margin-top: 8px !important; font-size: clamp(18px, 4.4vw, 22px) !important; }
+}
+@media (max-width: 420px) {
+  .stats-grid { gap: 6px !important; }
+  .stats-grid > .stat-card { min-height: 106px !important; padding: 10px !important; }
+  .stats-grid .stat-card .stat-top { gap: 6px !important; }
+  .stats-grid .stat-card .stat-top > .muted { font-size: 11.5px !important; }
+  .stats-grid .stat-card .stat-icon { width: 28px !important; height: 28px !important; flex-basis: 28px !important; }
+  .stats-grid .stat-card .stat-value { font-size: clamp(17px, 4.7vw, 20px) !important; }
+}
