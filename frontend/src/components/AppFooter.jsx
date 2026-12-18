@@ -18,7 +18,7 @@ export default function AppFooter() {
           </span>
           <strong className="!text-[14px] !font-semibold !tracking-[-0.03em] !text-[#D8DEE9]">MoneyFlow</strong>
         </div>
-        <span className="!text-[11px] !leading-[1.5] !text-[#A0A9B8]">© 2026–{new Date().getFullYear()} MoneyFlow. All rights reserved.</span>
+        <span className="!inline-flex !items-center !gap-[5px] !text-[11px] !leading-[1.5] !text-[#A0A9B8]"><span aria-hidden="true" className="!inline-flex !h-[17px] !w-[17px] !shrink-0 !items-center !justify-center !rounded-full !border !border-[#90D5FF] !text-[12px] !font-bold !leading-none !text-[#90D5FF]">©</span><span>2026–{new Date().getFullYear()} MoneyFlow. All rights reserved.</span></span>
       </div>
 
       <nav className="!flex !min-w-0 !flex-wrap !items-center !justify-end !gap-[9px] max-[640px]:!w-full max-[640px]:!justify-center max-[640px]:!text-center max-[380px]:!gap-[7px]" aria-label="Social links">

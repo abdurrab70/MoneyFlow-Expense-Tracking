@@ -501,15 +501,15 @@ export default function Dashboard() {
             ) : (
               <div className="!flex !flex-col !border-0 !outline-none !shadow-none" id="transaction-list">
                 {paginatedTransactions.map((transaction) => (
-                  <div className="!flex !min-h-12 !min-w-0 !items-center !gap-3 !border-0 !border-b !border-solid !border-[#3A414D] !py-[10px] last:!border-b-0 max-[680px]:!gap-2" key={transaction._id}>
-                    <div className="!grid !h-8 !w-8 !shrink-0 !place-items-center !bg-[#323845] !text-[#B9C9CD]">
+                  <div className="!flex !min-h-[42px] !min-w-0 !items-center !gap-2.5 !border-0 !border-b !border-solid !border-[#3A414D] !py-[5px] last:!border-b-0 max-[680px]:!gap-2" key={transaction._id}>
+                    <div className="!grid !h-[26px] !w-[26px] !shrink-0 !place-items-center !bg-[#323845] !text-[#B9C9CD]">
                       {transaction.type === "income" ? (
                         <ArrowDownRight size={18} />
                       ) : (
                         <ArrowUpRight size={18} />
                       )}
                     </div>
-                    <div className="!flex !min-w-0 !flex-1 !flex-col !gap-[3px]">
+                    <div className="!flex !min-w-0 !flex-1 !flex-col !gap-[2px]">
                       <strong className="!overflow-hidden !text-ellipsis !text-[13px] !font-semibold !leading-[1.4] !text-[#D8DEE9]">
                         {transaction.sourceNote
                           ? notes.find(
@@ -543,20 +543,20 @@ export default function Dashboard() {
                     </strong>
                     <>
                       <button
-                        className="icon-button subtle !grid !h-7 !w-7 !shrink-0 !place-items-center !rounded-md !border !border-solid !border-[#414957] !bg-transparent !text-[#A0A9B8] hover:!border-[#647386] hover:!text-[#D8DEE9]"
+                        className="icon-button subtle !grid !h-[26px] !w-[26px] !shrink-0 !place-items-center !rounded-md !border !border-solid !border-[#414957] !bg-transparent !text-[#A0A9B8] hover:!border-[#647386] hover:!text-[#D8DEE9]"
                         onClick={() => setEditingTransaction(transaction)}
                         title="Edit transaction"
                         aria-label="Edit transaction"
                       >
-                        <SquarePen size={15} />
+                        <SquarePen size={14} />
                       </button>
                       <button
-                        className="icon-button subtle !grid !h-7 !w-7 !shrink-0 !place-items-center !rounded-md !border !border-solid !border-[#414957] !bg-transparent !text-[#A0A9B8] hover:!border-[#647386] hover:!text-[#D8DEE9]"
+                        className="icon-button subtle !grid !h-[26px] !w-[26px] !shrink-0 !place-items-center !rounded-md !border !border-solid !border-[#414957] !bg-transparent !text-[#A0A9B8] hover:!border-[#647386] hover:!text-[#D8DEE9]"
                         onClick={() => requestDelete("transaction", transaction._id, Boolean(transaction.sourceNote))}
                         title={transaction.sourceNote ? "Delete expense and checklist item" : "Delete transaction"}
                         aria-label={transaction.sourceNote ? "Delete expense and checklist item" : "Delete transaction"}
                       >
-                        <Trash2 size={15} />
+                        <Trash2 size={14} />
                       </button>
                     </>
                   </div>
