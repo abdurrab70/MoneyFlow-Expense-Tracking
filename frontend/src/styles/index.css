@@ -3386,3 +3386,132 @@ svg.lucide-settings, svg.lucide-filter, svg.lucide-search { color:#AFA0FF !impor
   .auth-content .or-line { margin: 7px 0 !important; }
   .auth-content .auth-switch { margin-top: 7px !important; }
 }
+
+/* Dashboard alignment refinement — shared edges, even gutters and consistent controls. */
+#overview {
+  width: 100% !important;
+  max-width: 1480px !important;
+  margin-inline: auto !important;
+  padding-inline: clamp(20px, 3.2vw, 48px) !important;
+  box-sizing: border-box !important;
+}
+#overview > .app-header,
+#overview > .app-footer { width: 100% !important; box-sizing: border-box !important; }
+#overview .stats-grid { gap: 12px !important; }
+#overview .dashboard-activity-grid,
+#overview .dashboard-insights-grid { gap: 12px !important; }
+#overview .dashboard-activity-grid > .dashboard-activity-panel,
+#overview .dashboard-insights-grid > * { min-width: 0 !important; box-sizing: border-box !important; }
+#overview .dashboard-activity-panel { padding: 18px !important; }
+
+/* Four transaction filters share one row and exactly the same dimensions. */
+#overview .transaction-filter-grid { width: 100% !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 7px !important; }
+#overview .transaction-filter-grid .transaction-filter-button {
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 34px !important;
+  height: 34px !important;
+  padding: 0 7px !important;
+  gap: 5px !important;
+  border-radius: 3px !important;
+  font-size: 11px !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+}
+#overview .transaction-filter-grid .transaction-filter-button svg { width: 13px !important; height: 13px !important; flex: 0 0 13px !important; }
+#overview .recent-add-button,
+#overview .add-transaction-date { display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 6px !important; }
+#overview .recent-add-button svg,
+#overview .add-transaction-date svg,
+#overview button.primary-button svg { color: #22262E !important; stroke: #22262E !important; opacity: 1 !important; visibility: visible !important; }
+
+/* Remove the unnecessary top gap inside the checklist panel. */
+#overview #checklist { padding-top: 18px !important; }
+#overview #checklist .checklist-heading { margin: 0 !important; min-height: 34px !important; }
+#overview #checklist .checklist-pending-summary { margin-top: 7px !important; margin-bottom: 7px !important; min-height: 32px !important; padding: 6px 9px !important; }
+#overview #checklist-items { margin-top: 0 !important; }
+#overview #checklist-items > div:first-child { margin-top: 0 !important; padding-top: 0 !important; }
+#overview #checklist-items input { height: 34px !important; min-height: 34px !important; }
+#overview #checklist-items button[aria-label="Add checklist item"] { background: #90D5FF !important; color: #17212B !important; border: 1px solid #90D5FF !important; }
+#overview #checklist-items button[aria-label="Add checklist item"] svg { display: block !important; width: 19px !important; height: 19px !important; color: #17212B !important; stroke: #17212B !important; stroke-width: 3 !important; opacity: 1 !important; }
+#overview #checklist-items button[aria-label="Clear new checklist row"] { height: 30px !important; width: 30px !important; }
+#overview .checklist-empty-modern { min-height: 150px !important; margin-top: 8px !important; }
+
+/* Financial summaries: clearer heading, contained period controls and calm data blocks. */
+#overview #summaries { border: 1px solid #3B4552 !important; border-radius: 3px !important; padding: 18px !important; background: #292E38 !important; }
+#overview .financial-summary-heading { min-height: 38px !important; }
+#overview .financial-summary-heading .mf-icon-tile { border-radius: 3px !important; }
+#overview .summary-mode-tabs { margin-top: 14px !important; margin-bottom: 14px !important; gap: 8px !important; }
+#overview .summary-mode-tabs button { min-height: 36px !important; justify-content: center !important; border-radius: 3px !important; padding: 0 12px !important; }
+#overview #summaries button,
+#overview #summaries select { border-radius: 3px !important; }
+#overview #summaries .snapshot-grid > *,
+#overview #summaries [class*="grid-cols-2"] > button { min-width: 0 !important; }
+#overview #summaries .summary-preview-backdrop { border-radius: 0 !important; }
+#overview .app-footer nav a[aria-label="GitHub"] { color: #90D5FF !important; }
+#overview .app-footer nav a[aria-label="GitHub"] svg { color: #90D5FF !important; stroke: #90D5FF !important; }
+
+@media (max-width: 980px) {
+  #overview { padding-inline: 24px !important; }
+  #overview .dashboard-activity-grid,
+  #overview .dashboard-insights-grid { gap: 10px !important; }
+}
+@media (max-width: 680px) {
+  #overview { padding-inline: 16px !important; }
+  #overview .dashboard-activity-panel { padding: 15px !important; }
+  #overview #summaries { padding: 15px !important; }
+  #overview .transaction-filter-grid { gap: 6px !important; }
+  #overview .transaction-filter-grid .transaction-filter-button { font-size: 10px !important; padding-inline: 4px !important; }
+}
+@media (max-width: 380px) {
+  #overview { padding-inline: 12px !important; }
+  #overview .transaction-filter-grid { gap: 4px !important; }
+  #overview .transaction-filter-grid .transaction-filter-button { gap: 3px !important; font-size: 9px !important; }
+}
+
+/* Dashboard panels: keep both rows split into equal 50/50 columns on desktop/tablet. */
+@media (min-width: 761px) {
+  #overview .dashboard-activity-grid,
+  #overview .dashboard-insights-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+  #overview .dashboard-activity-grid > .dashboard-activity-panel,
+  #overview .dashboard-insights-grid > * {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+}
+@media (max-width: 760px) {
+  #overview .dashboard-activity-grid,
+  #overview .dashboard-insights-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+/* Checklist rows: a restrained 3–4px separation, without extra vertical padding. */
+#overview #checklist-items {
+  display: flex !important;
+  flex-direction: column !important;
+  row-gap: 3px !important;
+}
+#overview #checklist-items > div:not(:first-child) {
+  padding-block: 1px !important;
+  margin: 0 !important;
+}
+
+/* Make the Add new plus unmistakable against the blue primary button. */
+#overview button.primary-button.recent-add-button svg,
+#overview button.primary-button.add-transaction-date svg {
+  display: block !important;
+  width: 16px !important;
+  height: 16px !important;
+  flex: 0 0 16px !important;
+  color: #22262E !important;
+  stroke: #22262E !important;
+  stroke-width: 3.2px !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}

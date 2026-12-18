@@ -1,7 +1,7 @@
 import { Github, MessageCircle, Linkedin, Mail } from 'lucide-react';
 
 const socialLinks = [
-  { label: 'GitHub', href: 'https://github.com/abdurrab70', icon: Github, color: '!text-[#F0F3F8]' },
+  { label: 'GitHub', href: 'https://github.com/abdurrab70', icon: Github, color: '!text-[#90D5FF]' },
   { label: 'WhatsApp', href: 'https://wa.me/abdur_rab2001', icon: MessageCircle, color: '!text-[#25D366]' },
   { label: 'Discord', href: 'https://www.discord.com/users/1513803127663366287', image: '/discord-logo.svg', color: '!text-[#5865F2]' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/md-abdur-rab-90b110185', icon: Linkedin, color: '!text-[#0A66C2]' },

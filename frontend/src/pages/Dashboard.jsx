@@ -357,7 +357,7 @@ export default function Dashboard() {
                   if (requireLogin()) { setTransactionPage(1); setShowTransactionForm(true); }
                 }}
               >
-                <Plus size={16} /> Add new
+                <Plus className="!shrink-0 !text-[#22262E]" size={16} strokeWidth={3} /> Add new
               </button>
             )}
           </div>
@@ -452,16 +452,16 @@ export default function Dashboard() {
                   className="primary-button compact recent-add-button !inline-flex !shrink-0 !items-center !justify-center !gap-1.5 !whitespace-nowrap"
                   onClick={() => { setTransactionPage(1); setShowTransactionForm(true); }}
                 >
-                  <Plus size={15} /> Add new
+                  <Plus className="!shrink-0 !text-[#22262E]" size={15} strokeWidth={3} /> Add new
                 </button>
               )}
             </div>
-            {!showLoanOverview && <div className="!my-4 !flex !flex-wrap !items-center !gap-2">
+            {!showLoanOverview && <div className="transaction-filter-grid !my-3 !grid !grid-cols-4 !items-center !gap-2">
               {["all", "income", "expense"].map((filter) => (
                 <button
                   key={filter}
                   type="button"
-                  className={`!border !px-3 !py-2 !text-xs !font-medium !transition-colors ${transactionFilter === filter ? "!border-[#536273] !bg-[#39434C] !text-[#D8DEE9]" : "!border-[#414957] !bg-transparent !text-[#A0A9B8] hover:!border-[#647386] hover:!text-[#D8DEE9]"}`}
+                  className={`transaction-filter-button !inline-flex !min-w-0 !w-full !items-center !justify-center !border !px-2 !py-2 !text-xs !font-medium !transition-colors ${transactionFilter === filter ? "!border-[#536273] !bg-[#39434C] !text-[#D8DEE9]" : "!border-[#414957] !bg-transparent !text-[#A0A9B8] hover:!border-[#647386] hover:!text-[#D8DEE9]"}`}
                   onClick={() => { setTransactionFilter(filter); setTransactionPage(1); }}
                 >
                   <span className="!inline-flex !items-center !gap-1.5">
@@ -473,7 +473,7 @@ export default function Dashboard() {
               {user && (
                 <button
                   type="button"
-                  className="!inline-flex !items-center !gap-1.5 !border !border-[#414957] !bg-transparent !px-3 !py-2 !text-xs !font-medium !text-[#A0A9B8] hover:!border-[#647386] hover:!text-[#D8DEE9]"
+                  className="transaction-filter-button !inline-flex !min-w-0 !w-full !items-center !justify-center !gap-1.5 !border !border-[#414957] !bg-transparent !px-2 !py-2 !text-xs !font-medium !text-[#A0A9B8] hover:!border-[#647386] hover:!text-[#D8DEE9]"
                   onClick={() => setShowLoanOverview(true)}
                 >
                   <HandCoins size={14} /> Loans
@@ -576,7 +576,7 @@ export default function Dashboard() {
           </div>
 
           <div className="dashboard-activity-panel !min-w-0 !border-0 !outline-none !bg-[#292E38] !p-5 !shadow-none max-[680px]:!p-4" id="checklist">
-            <div className="!flex !items-center !justify-between !gap-3">
+            <div className="checklist-heading !flex !items-center !justify-between !gap-3">
               <div className="!min-w-0">
                 <h3 className="!m-0 !mb-[5px] !flex !items-center !gap-2 !text-base !font-semibold !leading-[1.45] !tracking-[-0.025em] !text-[#D8DEE9]"><span className="mf-icon-tile mf-icon-teal"><ClipboardList size={15} /></span>Cost checklist</h3>
                 <p className="!m-0 !text-xs !leading-[1.6] !text-[#A0A9B8]">Mark an item when you have paid for it</p>
@@ -592,7 +592,7 @@ export default function Dashboard() {
             </div>
             {user ? (
               <>
-                <div className="!my-4 !flex !items-center !justify-between !gap-3 !bg-[#323845] !px-3 !py-2.5 !text-xs !text-[#A0A9B8]">
+                <div className="checklist-pending-summary !my-2 !flex !items-center !justify-between !gap-3 !bg-[#323845] !px-3 !py-2 !text-xs !text-[#A0A9B8]">
                   <span>{completedCount} completed</span>
                   <strong className="!font-semibold !text-[#D8DEE9]">
                     <MoneyAmount value={pendingCost} /> pending

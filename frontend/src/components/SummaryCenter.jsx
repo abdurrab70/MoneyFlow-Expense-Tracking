@@ -549,16 +549,18 @@ export default function SummaryCenter({ transactions = [] }) {
 
   return (
     <section className="!m-0 !mt-0 !min-w-0 !border-0 !bg-[#292E38] !p-5 !shadow-none max-[680px]:!p-4" id="summaries">
-      <div className="!flex !min-w-0 !items-center !justify-between !gap-3">
-        <div>
-          <h3 className="!m-0 !mb-[5px] !text-base !font-semibold !leading-[1.45] !text-[#D8DEE9]">Financial summaries</h3>
+      <div className="financial-summary-heading !flex !min-w-0 !items-center !justify-between !gap-3">
+        <div className="!flex !min-w-0 !items-center !gap-2.5">
+          <span className="mf-icon-tile mf-icon-blue !grid !h-9 !w-9 !shrink-0 !place-items-center !bg-[#323845]"><ChartNoAxesCombined size={17} /></span>
+          <div>
+          <h3 className="!m-0 !mb-[3px] !text-base !font-semibold !leading-[1.45] !text-[#D8DEE9]">Financial summaries</h3>
           <p className="!m-0 !text-xs !leading-[1.6] !text-[#A0A9B8]">
             Review income, spending and balance by month or year.
           </p>
+          </div>
         </div>
-        <ChartNoAxesCombined size={21} className="!shrink-0 !text-[#90D5FF]" />
       </div>
-      <div className="!my-5 !flex !flex-wrap !gap-2 !border-b !border-[#414957] !pb-3">
+      <div className="summary-mode-tabs !my-4 !grid !grid-cols-2 !gap-2 !border-b !border-[#414957] !pb-3">
         <button
           className={`!inline-flex !items-center !gap-2 !border !px-3.5 !py-2 !text-xs !font-semibold !transition-colors ${mode === "monthly" ? "active !border-[#90D5FF] !bg-[#90D5FF] !text-[#22262E]" : "!border-[#414957] !bg-[#323845] !text-[#A0A9B8] hover:!text-[#D8DEE9]"}`}
           onClick={() => setMode("monthly")}
