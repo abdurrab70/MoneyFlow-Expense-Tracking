@@ -2989,3 +2989,65 @@ svg.lucide-settings, svg.lucide-filter, svg.lucide-search { color:#AFA0FF !impor
 #root svg.lucide-trending-down, #root svg.lucide-arrow-down-right, #root svg.lucide-receipt-text { color:#FFBE78 !important; }
 #root svg.lucide-activity, #root svg.lucide-calendar, #root svg.lucide-calendar-days, #root svg.lucide-clock { color:#B9A0FF !important; }
 #root svg.lucide-user, #root svg.lucide-users, #root svg.lucide-user-round, #root svg.lucide-circle { color:#78CFFF !important; }
+
+/* Final tidy-up: checklist hierarchy, transaction filters and single-screen auth. */
+#overview #checklist { padding:14px !important; }
+#overview #checklist > div:first-child { padding-bottom:2px !important; }
+#overview #checklist-items { gap:5px !important; margin-top:5px !important; }
+#overview #checklist-items > div:first-child { padding:3px 2px 4px !important; color:#AEB9C8 !important; }
+#overview #checklist-items > div:not(:first-child) {
+  gap:6px !important; padding:5px 0 !important; border-bottom:1px solid #39424E !important;
+}
+#overview #checklist-items > div:not(:first-child):last-child { border-bottom:0 !important; }
+#overview #checklist-items input { height:36px !important; border-radius:3px !important; }
+#overview #checklist-items button { width:30px !important; height:30px !important; border-radius:3px !important; }
+#overview #checklist-items button[aria-label="Add checklist item"] { background:#90D5FF !important; color:#22262E !important; border-color:#90D5FF !important; }
+#overview #checklist-items button[aria-label="Add checklist item"] svg { color:#22262E !important; stroke-width:2.7 !important; }
+#overview .check-summary { margin:12px 0 9px !important; padding:8px 10px !important; }
+#overview .filter-row button, #overview button span { border-radius:3px !important; }
+#overview .recent-add-button { gap:6px !important; }
+#overview .recent-add-button svg { display:block !important; opacity:1 !important; visibility:visible !important; flex:none !important; }
+
+/* Auth: compact, balanced and contained within one viewport. */
+.auth-shell-editorial {
+  height:100svh !important; min-height:100svh !important; max-height:100svh !important;
+  overflow:hidden !important; grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;
+}
+.auth-visual,.auth-content { height:100svh !important; min-height:0 !important; max-height:100svh !important; overflow:hidden !important; }
+.auth-visual { padding:clamp(22px,3.2vw,48px) !important; }
+.auth-visual>.auth-brand { top:clamp(20px,3vw,38px) !important; left:clamp(22px,3vw,42px) !important; }
+.auth-visual .visual-copy { margin:0 auto 20px !important; width:min(100%,470px) !important; }
+.auth-visual .visual-copy h2 { font-size:clamp(32px,3.2vw,48px) !important; line-height:1.08 !important; margin:10px 0 12px !important; }
+.auth-visual .visual-copy p { font-size:13px !important; line-height:1.6 !important; }
+.auth-visual .visual-orbit { margin-top:4px !important; }
+.auth-visual .orbit-card { padding:16px !important; }
+.auth-content { padding:clamp(18px,3vw,42px) !important; display:flex !important; justify-content:center !important; align-items:center !important; }
+.auth-content .auth-card { width:min(100%,410px) !important; padding:clamp(20px,2.2vw,30px) !important; }
+.auth-card h1 { font-size:clamp(25px,2.3vw,31px) !important; margin:7px 0 5px !important; }
+.auth-card > p { margin-bottom:14px !important; font-size:12px !important; }
+.auth-form { gap:11px !important; margin-top:15px !important; }
+.auth-form label { gap:5px !important; font-size:12px !important; }
+.auth-form input,.dark .auth-form input { min-height:42px !important; padding:9px 11px !important; }
+.auth-form .primary-button,.auth-content .primary-button { min-height:42px !important; padding:9px 14px !important; }
+.auth-form .or-line,.auth-content .or-line { margin:13px 0 !important; }
+.auth-content .auth-switch { margin-top:14px !important; }
+.auth-content .auth-foot { margin-top:14px !important; }
+@media(max-width:760px) {
+  .auth-shell-editorial { display:flex !important; height:100svh !important; min-height:100svh !important; max-height:100svh !important; overflow:hidden !important; }
+  .auth-visual { display:none !important; }
+  .auth-content { width:100% !important; height:100svh !important; min-height:0 !important; max-height:100svh !important; padding:14px 16px !important; overflow:hidden !important; }
+  .auth-content .auth-card { width:min(100%,420px) !important; padding:20px 18px !important; }
+  .auth-card h1 { font-size:26px !important; }
+  .auth-form { gap:10px !important; margin-top:13px !important; }
+  .auth-form input,.dark .auth-form input { min-height:40px !important; }
+  .auth-foot { margin-top:10px !important; }
+}
+@media(max-height:760px) {
+  .auth-content .auth-card { padding:17px 20px !important; }
+  .auth-card h1 { font-size:25px !important; }
+  .auth-form { gap:8px !important; margin-top:10px !important; }
+  .auth-form input,.dark .auth-form input { min-height:38px !important; }
+  .auth-form .primary-button,.auth-content .primary-button { min-height:38px !important; }
+  .auth-content .or-line { margin:9px 0 !important; }
+  .auth-content .auth-switch,.auth-content .auth-foot { margin-top:9px !important; }
+}

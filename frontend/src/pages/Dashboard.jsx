@@ -21,6 +21,7 @@ import {
   Activity,
   Gauge,
   ReceiptText,
+  Layers,
 } from "lucide-react";
 import toast from "react-hot-toast";
 import {
@@ -463,7 +464,10 @@ export default function Dashboard() {
                   className={`!border !px-3 !py-2 !text-xs !font-medium !transition-colors ${transactionFilter === filter ? "!border-[#536273] !bg-[#39434C] !text-[#D8DEE9]" : "!border-[#414957] !bg-transparent !text-[#A0A9B8] hover:!border-[#647386] hover:!text-[#D8DEE9]"}`}
                   onClick={() => { setTransactionFilter(filter); setTransactionPage(1); }}
                 >
-                  {filter === "all" ? "All" : filter[0].toUpperCase() + filter.slice(1)}
+                  <span className="!inline-flex !items-center !gap-1.5">
+                    {filter === "all" ? <Layers size={14} /> : filter === "income" ? <TrendingUp size={14} /> : <TrendingDown size={14} />}
+                    {filter === "all" ? "All" : filter[0].toUpperCase() + filter.slice(1)}
+                  </span>
                 </button>
               ))}
               {user && (
