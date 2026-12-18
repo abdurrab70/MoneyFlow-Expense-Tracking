@@ -16,9 +16,9 @@ export default function AppFooter() {
           <span className="!grid !h-[30px] !w-[30px] !shrink-0 !place-items-center">
             <img className="!h-[26px] !w-[26px] !object-contain" src="/logo.svg" alt="" />
           </span>
-          <strong className="!text-[14px] !font-semibold !tracking-[-0.03em] !text-[#D8DEE9]">MoneyTrack</strong>
+          <strong className="!text-[14px] !font-semibold !tracking-[-0.03em] !text-[#D8DEE9]">MoneyFlow</strong>
         </div>
-        <span className="!text-[11px] !leading-[1.5] !text-[#A0A9B8]">© 2026–{new Date().getFullYear()} MoneyTrack. All rights reserved.</span>
+        <span className="!text-[11px] !leading-[1.5] !text-[#A0A9B8]">© 2026–{new Date().getFullYear()} MoneyFlow. All rights reserved.</span>
       </div>
 
       <nav className="!flex !min-w-0 !flex-wrap !items-center !justify-end !gap-[9px] max-[640px]:!w-full max-[640px]:!justify-center max-[640px]:!text-center max-[380px]:!gap-[7px]" aria-label="Social links">

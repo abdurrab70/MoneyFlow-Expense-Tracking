@@ -24,7 +24,7 @@ export default function ForgotPassword() {
   return (
     <main className="auth-shell auth-shell-editorial">
       <section className="auth-visual">
-        <Link className="auth-brand" to="/login"><img src="/logo.svg" alt=""/><span>MoneyTrack</span></Link>
+        <Link className="auth-brand" to="/login"><img src="/logo.svg" alt=""/><span>MoneyFlow</span></Link>
         <div className="visual-copy">
           <span className="eyebrow">MONEY MANAGEMENT</span>
           <h2>Keep your finances organised.</h2>

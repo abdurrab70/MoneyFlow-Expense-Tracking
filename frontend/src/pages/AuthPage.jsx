@@ -44,7 +44,7 @@ export default function AuthPage({ mode }) {
   return (
     <main className="auth-shell auth-shell-editorial">
       <section className="auth-visual">
-        <Link className="auth-brand" to="/"><img src="/logo.svg" alt=""/><span>MoneyTrack</span></Link>
+        <Link className="auth-brand" to="/"><img src="/logo.svg" alt=""/><span>MoneyFlow</span></Link>
         <div className="visual-copy"><span className="eyebrow">MONEY MANAGEMENT</span><h2>{signup ? 'Start tracking your income and expenses.' : 'Keep your finances organised.'}</h2><p>Record what you earn and spend, then check your balance whenever you need it.</p></div>
         <div className="visual-orbit"><div className="orbit-card"><span>SAMPLE BALANCE</span><strong>BDT 38,420</strong><small>Example figures</small><div className="orbit-bars"><i/><i/><i/><i/><i/><i/><i/></div></div></div>
         
@@ -63,7 +63,7 @@ export default function AuthPage({ mode }) {
           </form>
           <div className="or-line"><span>OR CONTINUE WITH</span></div>
           {import.meta.env.VITE_GOOGLE_CLIENT_ID ? <div className="google-area"><GoogleButton onCredential={google}/></div> : <p className="muted tiny center">Google sign-in is available after configuring your Google Client ID.</p>}
-          <p className="auth-switch">{signup ? 'Already have an account?' : 'New to MoneyTrack?'} <Link to={signup ? '/login' : '/signup'}>{signup ? 'Sign in' : 'Create account'}</Link></p>
+          <p className="auth-switch">{signup ? 'Already have an account?' : 'New to MoneyFlow?'} <Link to={signup ? '/login' : '/signup'}>{signup ? 'Sign in' : 'Create account'}</Link></p>
         </div>
       </section>
     </main>

@@ -669,21 +669,21 @@ export default function Dashboard() {
               </div>
             </div>
             <div className="mf-pace-metrics">
-              <div className="mf-pace-metric">
+              <div className="mf-pace-metric mf-pace-income">
                 <span className="mf-pace-symbol mf-icon-teal"><TrendingUp size={17} /></span>
                 <div className="!min-w-0">
                   <span className="!block !text-xs !text-[#B8C3D1]">Average income per day</span>
                   <strong className="!mt-1 !block !text-base !font-semibold !text-[#E3EAF3]"><MoneyAmount value={averageDailyIncome} /></strong>
                 </div>
               </div>
-              <div className="mf-pace-metric">
+              <div className="mf-pace-metric mf-pace-spend">
                 <span className="mf-pace-symbol mf-icon-orange"><ReceiptText size={17} /></span>
                 <div className="!min-w-0">
                   <span className="!block !text-xs !text-[#B8C3D1]">Average spending per day</span>
                   <strong className="!mt-1 !block !text-base !font-semibold !text-[#E3EAF3]"><MoneyAmount value={averageDailySpend} /></strong>
                 </div>
               </div>
-              <div className="mf-pace-metric">
+              <div className="mf-pace-metric mf-pace-net">
                 <span className="mf-pace-symbol mf-icon-violet"><Activity size={17} /></span>
                 <div className="!min-w-0">
                   <span className="!block !text-xs !text-[#B8C3D1]">Average net per day</span>
@@ -799,7 +799,7 @@ export default function Dashboard() {
       )}
       {confirmLogout && user && (
         <ConfirmDialog
-          title="Sign out of MoneyTrack?"
+          title="Sign out of MoneyFlow?"
           message="You will need to sign in again to access your financial dashboard."
           confirmLabel="Sign out"
           danger

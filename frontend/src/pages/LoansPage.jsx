@@ -66,7 +66,7 @@ export default function LoansPage() {
     catch (error) { toast.error(error.data?.message || 'Could not delete record'); }
   }
 
-  if (authLoading) return <div className="loading-screen"><img className="loading-logo" src="/logo.svg" alt=""/><strong>MoneyTrack</strong><span className="muted">Getting things ready…</span></div>;
+  if (authLoading) return <div className="loading-screen"><img className="loading-logo" src="/logo.svg" alt=""/><strong>MoneyFlow</strong><span className="muted">Getting things ready…</span></div>;
   if (!user) return <div className="app-shell"><main className="main-content"><AppHeader onLogin={() => navigate('/login')} /><section className="!my-16 !text-center"><h2 className="!text-xl !font-semibold !text-[#D8DEE9]">Sign in to manage loans</h2><p className="!mt-2 !text-sm !text-[#A0A9B8]">Your lending and borrowing records are private to your account.</p><Link to="/login" className="primary-button compact !mt-4 !inline-flex">Login</Link></section><AppFooter /></main></div>;
 
   return (

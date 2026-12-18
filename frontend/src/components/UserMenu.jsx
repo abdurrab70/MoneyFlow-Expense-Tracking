@@ -46,7 +46,7 @@ export default function UserMenu({ user, onLogout }) {
         <button className="menu-logout" onClick={() => { onLogout(); setOpen(false); }}><LogOut size={16}/> Logout</button>
       </div>
     </>}
-    {guide && createPortal(<Modal title="MoneyTrack user guide" onClose={() => setGuide(false)}><div className="guide-content">
+    {guide && createPortal(<Modal title="MoneyFlow user guide" onClose={() => setGuide(false)}><div className="guide-content">
       <p>Keep your income, expenses and planned costs together in one place.</p>
       <h4>Track income and expenses</h4><p>Add salary, freelance income, shopping, bills or other transactions. Your available balance is calculated from all recorded income minus expenses.</p>
       <h4>Cost checklist</h4><p>Add a title and amount in the first row, then save it. The item stays on your list until you mark it as paid. That action records the expense; marking it pending again removes the linked expense. You can edit or delete saved items whenever you need to.</p>
@@ -54,6 +54,6 @@ export default function UserMenu({ user, onLogout }) {
       <h4>Reports and monthly snapshot</h4><p>Choose Monthly or Yearly to review your totals. Preview uses the same layout as the PDF and image exports. The monthly snapshot also shows how much of this month’s income has gone toward expenses.</p>
       <h4>Account and security</h4><p>Use the account menu to review your profile or log out. Forgot Password sends a one-time reset link that expires after 15 minutes.</p>
     </div></Modal>, document.body)}
-    {developer && createPortal(<Modal title="Developer Information" onClose={() => setDeveloper(false)}><div className="developer-card"><div className="developer-logo"><img src="/logo.svg" alt="MoneyTrack logo" /></div><strong>MoneyTrack</strong><p>Designed and developed by</p><h3>Md. Abdur Rab</h3><span>React & JavaScript Developer</span></div></Modal>, document.body)}
+    {developer && createPortal(<Modal title="Developer Information" onClose={() => setDeveloper(false)}><div className="developer-card"><div className="developer-logo"><img src="/logo.svg" alt="MoneyFlow logo" /></div><strong>MoneyFlow</strong><p>Designed and developed by</p><h3>Md. Abdur Rab</h3><span>React & JavaScript Developer</span></div></Modal>, document.body)}
   </div>;
 }
