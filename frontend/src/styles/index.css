@@ -2333,3 +2333,310 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .auth-content { padding: 24px 18px 28px !important; }
   .auth-content .auth-card { padding: 23px 20px !important; }
 }
+
+/* Dashboard refresh — Ekash-inspired information hierarchy, original MoneyFlow palette. */
+.app-shell {
+  max-width: 1540px !important;
+  background: #22262E !important;
+}
+.main-content {
+  max-width: 1440px !important;
+  padding: 24px clamp(20px, 3.3vw, 48px) 28px !important;
+}
+.app-header {
+  min-height: 66px !important;
+  padding-top: 12px !important;
+  padding-bottom: 12px !important;
+  border-bottom: 1px solid #3A424E !important;
+}
+.main-content > section:first-of-type {
+  margin-top: 24px !important;
+  margin-bottom: 22px !important;
+  padding-top: 10px !important;
+  padding-bottom: 10px !important;
+}
+.main-content > section:first-of-type h2 {
+  font-size: clamp(21px, 2vw, 26px) !important;
+  letter-spacing: -.045em !important;
+  line-height: 1.25 !important;
+}
+.main-content > section:first-of-type p {
+  margin-top: 7px !important;
+  font-size: 13px !important;
+  color: #A0A9B8 !important;
+}
+
+/* KPI cards: distinct blocks with consistent rhythm and readable values. */
+.stats-grid {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  margin: 0 !important;
+}
+.stats-grid > .stat-card {
+  min-height: 142px !important;
+  padding: 19px 20px !important;
+  border: 1px solid #3D4653 !important;
+  border-right: 1px solid #3D4653 !important;
+  background: #292E38 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.stats-grid .stat-card .stat-top > span:first-child {
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+  letter-spacing: .005em !important;
+}
+.stats-grid .stat-card .stat-icon {
+  width: 34px !important;
+  height: 34px !important;
+  background: #323845 !important;
+  color: #90D5FF !important;
+}
+.stats-grid .stat-card .stat-value {
+  margin-top: 17px !important;
+  margin-bottom: 5px !important;
+  font-size: clamp(20px, 2.1vw, 26px) !important;
+  line-height: 1.25 !important;
+  letter-spacing: -.045em !important;
+}
+.stats-grid .stat-card .stat-hint {
+  font-size: 11px !important;
+  line-height: 1.5 !important;
+  color: #8F9AAA !important;
+}
+
+/* Main working area: two balanced panels, with clear separation. */
+.dashboard-activity-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+  margin-top: 16px !important;
+  align-items: start !important;
+}
+.dashboard-activity-panel,
+#transactions,
+#checklist {
+  min-width: 0 !important;
+  padding: 21px !important;
+  background: #292E38 !important;
+  border: 1px solid #3D4653 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.dashboard-activity-panel h3,
+.dashboard-insights-grid h3 {
+  font-size: 15px !important;
+  line-height: 1.4 !important;
+  letter-spacing: -.025em !important;
+}
+.dashboard-activity-panel p,
+.dashboard-insights-grid p {
+  line-height: 1.6 !important;
+}
+.dashboard-activity-panel > div:first-child {
+  margin-bottom: 15px !important;
+}
+.dashboard-activity-panel .filter-row,
+.dashboard-activity-panel [class*="my-4"] {
+  margin-top: 15px !important;
+  margin-bottom: 12px !important;
+}
+.dashboard-activity-panel button:not(.primary-button) {
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease !important;
+}
+.dashboard-activity-panel button:not(.primary-button):focus-visible {
+  outline: 2px solid #90D5FF !important;
+  outline-offset: 2px !important;
+}
+
+/* Activity list: lighter dividers, more breathing room, aligned amounts/actions. */
+#transaction-list > div {
+  min-height: 56px !important;
+  padding-top: 11px !important;
+  padding-bottom: 11px !important;
+  border-bottom: 1px solid #3A424E !important;
+}
+#transaction-list > div > div:first-child {
+  width: 34px !important;
+  height: 34px !important;
+  background: #323845 !important;
+  color: #90D5FF !important;
+}
+#transaction-list > div > div:nth-child(2) strong {
+  font-size: 12px !important;
+  line-height: 1.45 !important;
+}
+#transaction-list > div > div:nth-child(2) span {
+  font-size: 10px !important;
+  line-height: 1.5 !important;
+  color: #929EAE !important;
+}
+#transaction-list > div > strong {
+  font-size: 12px !important;
+  letter-spacing: -.01em !important;
+}
+#transaction-list button.icon-button {
+  width: 29px !important;
+  height: 29px !important;
+  border: 1px solid #414957 !important;
+  background: transparent !important;
+}
+#transaction-list + div[aria-label="Transaction pages"] {
+  margin-top: 12px !important;
+  padding-top: 8px !important;
+}
+
+/* Checklist: align its progress strip and rows with the activity list. */
+#checklist > div:nth-child(2) {
+  min-height: 39px !important;
+  margin-top: 15px !important;
+  margin-bottom: 13px !important;
+  padding: 10px 12px !important;
+  background: #252B34 !important;
+  border: 1px solid #3A424E !important;
+}
+#checklist-items > div {
+  min-height: 53px !important;
+  padding: 9px 0 !important;
+  border-bottom: 1px solid #3A424E !important;
+}
+.checklist-empty-modern {
+  min-height: 180px !important;
+  margin-top: 14px !important;
+  padding: 22px !important;
+  border: 1px solid #3A4655 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Insight panels: a consistent second row, not a compressed continuation. */
+.dashboard-insights-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+  margin-top: 14px !important;
+  align-items: stretch !important;
+}
+.dashboard-insights-grid > * {
+  min-width: 0 !important;
+  padding: 21px !important;
+  background: #292E38 !important;
+  border: 1px solid #3D4653 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.dashboard-insights-grid > section > div:first-child h3 {
+  margin-bottom: 5px !important;
+}
+.dashboard-insights-grid .monthly-spending-pace {
+  margin-top: 18px !important;
+  padding-top: 16px !important;
+  border-top: 1px solid #3A424E !important;
+}
+.dashboard-insights-grid .snapshot-grid,
+.dashboard-insights-grid > section > div:nth-child(2) {
+  column-gap: 16px !important;
+  row-gap: 14px !important;
+}
+.dashboard-insights-grid .progress-track,
+.dashboard-insights-grid [class*="h-2"][class*="overflow-hidden"] {
+  height: 7px !important;
+  background: #3A424E !important;
+}
+.dashboard-insights-grid select {
+  min-height: 38px !important;
+  background: #22262E !important;
+  border: 1px solid #414957 !important;
+  color: #D8DEE9 !important;
+  border-radius: 0 !important;
+}
+.dashboard-insights-grid > section > div[class*="border"] {
+  border-color: #3D4653 !important;
+  background: #252B34 !important;
+  border-radius: 0 !important;
+}
+
+/* Loans inline view: clean form group and quiet record rows. */
+.loan-management-panel { display: flex !important; flex-direction: column !important; gap: 13px !important; }
+.loan-management-panel > section,
+.loan-management-panel .loan-summary-card,
+.loan-management-panel article,
+.loan-management-panel > div > div {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.loan-management-panel > section {
+  padding: 16px !important;
+  background: #252B34 !important;
+  border-color: #3D4653 !important;
+}
+.loan-management-panel input,
+.loan-management-panel select {
+  min-height: 40px !important;
+  padding: 9px 11px !important;
+  background: #22262E !important;
+  border: 1px solid #414957 !important;
+  border-radius: 0 !important;
+  color: #D8DEE9 !important;
+  font-size: 12px !important;
+}
+.loan-management-panel label > span {
+  margin-bottom: 6px !important;
+  font-size: 10px !important;
+  line-height: 1.5 !important;
+}
+.loan-management-panel article {
+  padding: 14px !important;
+  background: #252B34 !important;
+  border-color: #3D4653 !important;
+}
+.loan-management-panel .loan-summary-card {
+  padding: 12px !important;
+  background: #252B34 !important;
+  border-color: #3D4653 !important;
+}
+.loan-management-panel .loan-summary-card strong { font-size: 13px !important; }
+
+/* Consistent square geometry across the dashboard; keep the existing slate colours. */
+#overview .dashboard-activity-panel,
+#overview .dashboard-insights-grid > *,
+#overview .stats-grid > *,
+#overview button,
+#overview input,
+#overview select,
+#overview .checklist-empty-modern,
+#overview .loan-management-panel article,
+#overview .loan-management-panel section,
+#overview .loan-management-panel .loan-summary-card,
+#overview .loan-management-panel input {
+  border-radius: 0 !important;
+}
+.app-footer {
+  margin-top: 18px !important;
+  padding-top: 18px !important;
+  border-top: 1px solid #3A424E !important;
+}
+
+@media (max-width: 980px) {
+  .main-content { padding-left: 24px !important; padding-right: 24px !important; }
+  .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .dashboard-activity-grid,
+  .dashboard-insights-grid { grid-template-columns: minmax(0, 1fr) !important; }
+}
+@media (max-width: 640px) {
+  .main-content { padding: 16px 14px 22px !important; }
+  .main-content > section:first-of-type { margin-top: 17px !important; margin-bottom: 16px !important; }
+  .stats-grid { gap: 8px !important; }
+  .stats-grid > .stat-card { min-height: 120px !important; padding: 13px !important; }
+  .stats-grid .stat-card .stat-value { margin-top: 12px !important; font-size: clamp(16px, 5vw, 21px) !important; }
+  .dashboard-activity-grid,
+  .dashboard-insights-grid { gap: 9px !important; margin-top: 9px !important; }
+  .dashboard-activity-panel,
+  #transactions,
+  #checklist,
+  .dashboard-insights-grid > * { padding: 15px !important; }
+  #transaction-list > div { gap: 8px !important; }
+  #transaction-list > div > strong { width: 82px !important; font-size: 11px !important; }
+  #transaction-list button.icon-button { width: 26px !important; height: 26px !important; }
+  .loan-management-panel > section { padding: 12px !important; }
+  .app-footer { margin-top: 12px !important; }
+}
