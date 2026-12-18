@@ -657,7 +657,7 @@ h1,h2,h3,h4,strong,label,.transaction-info strong,.note-info strong { color:#E1E
 .social-links a:nth-child(5) { color:#EA4335!important; }
 .social-links a svg { color:inherit!important;stroke:currentColor!important;filter:none!important; }
 .social-links a img.discord-brand-icon { width:19px!important;height:19px!important;filter:none!important; }
-.social-links a:hover { background:#323845!important;border-color:#697587!important;transform:none; }
+.social-links a:hover { background:#d4d9e5!important;border-color:#697587!important;transform:none; }
 /* Developer modal uses the same transparent white MoneyFlow mark as the app. */
 .developer-logo { width:56px!important;height:56px!important;display:grid;place-items:center;background:transparent!important;border:0!important;border-radius:0!important; }
 .developer-logo img { width:48px;height:48px;object-fit:contain;filter:brightness(0) invert(1); }
