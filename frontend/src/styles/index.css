@@ -2703,3 +2703,71 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .stats-grid .stat-card .stat-icon { width: 28px !important; height: 28px !important; flex-basis: 28px !important; }
   .stats-grid .stat-card .stat-value { font-size: clamp(17px, 4.7vw, 20px) !important; }
 }
+
+
+/* Final dashboard alignment pass — consistent compact spacing and readable small text. */
+#overview .dashboard-activity-grid {
+  gap: 4px !important;
+  margin-top: 4px !important;
+  align-items: stretch !important;
+}
+#overview .dashboard-activity-grid > .dashboard-activity-panel {
+  height: 100% !important;
+  min-height: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 16px !important;
+}
+#overview #checklist {
+  display: flex !important;
+  flex-direction: column !important;
+}
+#overview .checklist-empty-modern {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  min-height: 220px !important;
+  margin-top: 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+#overview .dashboard-insights-grid {
+  gap: 4px !important;
+  margin-top: 4px !important;
+}
+#overview .stats-grid {
+  gap: 4px !important;
+}
+#overview [class*="text-[10px]"] { font-size: 11px !important; }
+#overview [class*="text-[11px]"] { font-size: 12px !important; }
+#overview [class*="text-xs"] { font-size: 13px !important; }
+
+/* Header and footer share the same desktop content edge; remove excess footer inset. */
+#overview .app-header {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+#overview .app-footer {
+  margin-top: 4px !important;
+  padding: 8px 0 !important;
+  min-height: 58px !important;
+}
+@media (min-width: 981px) {
+  #overview .app-footer {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+}
+@media (max-width: 980px) {
+  #overview .dashboard-activity-grid,
+  #overview .dashboard-insights-grid { gap: 4px !important; }
+}
+@media (max-width: 640px) {
+  #overview .dashboard-activity-grid > .dashboard-activity-panel {
+    padding: 14px !important;
+  }
+  #overview .app-footer {
+    margin-top: 4px !important;
+    padding: 8px 0 !important;
+  }
+}
