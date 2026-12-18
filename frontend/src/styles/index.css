@@ -2860,3 +2860,36 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     margin-left: 0 !important;
   }
 }
+
+/* Compact checklist and a clearer, color-accented spending-pace summary. */
+#overview #checklist { gap: 0 !important; }
+#overview #checklist > div:nth-child(2) { margin-block: 10px !important; padding: 8px 10px !important; }
+#overview #checklist .checklist-empty-modern {
+  min-height: 150px !important;
+  margin-top: 10px !important;
+  padding: 14px 16px !important;
+  gap: 7px !important;
+}
+#overview #checklist .checklist-empty-logo { width: 34px !important; height: 34px !important; margin-bottom: 2px !important; }
+#overview #checklist .checklist-empty-modern strong { font-size: 13px !important; line-height: 1.4 !important; }
+#overview #checklist .checklist-empty-modern p { max-width: 270px !important; font-size: 12px !important; line-height: 1.5 !important; }
+.mf-icon-tile {
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  width: 30px !important; height: 30px !important; flex: 0 0 30px !important;
+  background: #323845 !important; border: 1px solid #414957 !important;
+}
+.mf-icon-blue { color: #90D5FF !important; background: rgb(64 143 190 / 14%) !important; border-color: rgb(94 174 218 / 25%) !important; }
+.mf-icon-teal { color: #65D6C2 !important; background: rgb(47 166 146 / 13%) !important; border-color: rgb(78 194 174 / 24%) !important; }
+.mf-icon-violet { color: #B9A0FF !important; background: rgb(139 105 220 / 14%) !important; border-color: rgb(165 137 235 / 24%) !important; }
+.mf-icon-orange { color: #FFBE78 !important; background: rgb(210 139 69 / 14%) !important; border-color: rgb(235 166 96 / 24%) !important; }
+.mf-icon-cyan { color: #78CFFF !important; background: rgb(64 143 190 / 14%) !important; border-color: rgb(94 174 218 / 25%) !important; }
+#overview .mf-spending-pace { margin-top: 12px !important; padding-top: 12px !important; border-top: 1px solid #3A424E !important; }
+.mf-pace-metrics { display: grid !important; grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 8px !important; }
+.mf-pace-metric { display: flex !important; align-items: center !important; gap: 10px !important; min-width: 0 !important; padding: 10px !important; background: #252B34 !important; border: 1px solid #3A424E !important; }
+.mf-pace-metric .mf-icon-tile { width: 32px !important; height: 32px !important; flex-basis: 32px !important; }
+.mf-pace-note { padding-left: 1px !important; line-height: 1.5 !important; }
+@media (max-width: 480px) {
+  .mf-pace-metrics { grid-template-columns: minmax(0,1fr) !important; gap: 6px !important; }
+  .mf-pace-metric { padding: 9px !important; }
+  #overview #checklist .checklist-empty-modern { min-height: 130px !important; padding: 12px !important; }
+}

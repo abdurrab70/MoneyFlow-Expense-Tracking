@@ -18,6 +18,9 @@ import {
   HandCoins,
   ArrowDownLeft,
   RotateCcw,
+  Activity,
+  Gauge,
+  ReceiptText,
 } from "lucide-react";
 import toast from "react-hot-toast";
 import {
@@ -570,7 +573,7 @@ export default function Dashboard() {
           <div className="dashboard-activity-panel !min-w-0 !border-0 !outline-none !bg-[#292E38] !p-5 !shadow-none max-[680px]:!p-4" id="checklist">
             <div className="!flex !items-center !justify-between !gap-3">
               <div className="!min-w-0">
-                <h3 className="!m-0 !mb-[5px] !text-base !font-semibold !leading-[1.45] !tracking-[-0.025em] !text-[#D8DEE9]">Cost checklist</h3>
+                <h3 className="!m-0 !mb-[5px] !flex !items-center !gap-2 !text-base !font-semibold !leading-[1.45] !tracking-[-0.025em] !text-[#D8DEE9]"><span className="mf-icon-tile mf-icon-teal"><ClipboardList size={15} /></span>Cost checklist</h3>
                 <p className="!m-0 !text-xs !leading-[1.6] !text-[#A0A9B8]">Mark an item when you have paid for it</p>
               </div>
               {user && notes.length > 0 && (
@@ -652,27 +655,36 @@ export default function Dashboard() {
           <p className="!my-3 !text-xs !leading-relaxed !text-[#A0A9B8]">
             {spentMessage}.
           </p>
-          <div className="monthly-spending-pace !mt-4 !flex !min-w-0 !flex-col !gap-1 !border-0 !pt-4">
+          <div className="monthly-spending-pace mf-spending-pace !mt-4 !flex !min-w-0 !flex-col !gap-3 !border-0 !pt-4">
             <div className="!flex !items-center !gap-2">
-              <span className="!h-2 !w-2 !rounded-full !bg-[#90D5FF]" />
-              <strong className="!text-sm !font-semibold !text-[#D8DEE9]">Monthly spending pace</strong>
-            </div>
-            <div className="!grid !grid-cols-2 !gap-1 max-[480px]:!grid-cols-1">
-              <div className="!flex !flex-col !gap-1">
-                <span className="!text-xs !text-[#A0A9B8]">Average net per day</span>
-                <strong className="!text-sm !font-semibold !text-[#D8DEE9]"><MoneyAmount value={averageDailyNet} /></strong>
-              </div>
-              <div className="!flex !flex-col !gap-1">
-                <span className="!text-xs !text-[#A0A9B8]">Average spending per day</span>
-                <strong className="!text-sm !font-semibold !text-[#D8DEE9]"><MoneyAmount value={averageDailySpend} /></strong>
+              <span className="mf-icon-tile mf-icon-blue"><Gauge size={15} /></span>
+              <div className="!min-w-0">
+                <strong className="!block !text-sm !font-semibold !text-[#D8DEE9]">Monthly spending pace</strong>
+                <span className="!text-xs !text-[#AEB9C8]">Your daily average so far</span>
               </div>
             </div>
-            <p className="!m-0 !text-xs !text-[#A0A9B8]">Daily averages use the first {daysElapsed} {daysElapsed === 1 ? "day" : "days"} of this month.</p>
+            <div className="mf-pace-metrics">
+              <div className="mf-pace-metric">
+                <span className="mf-icon-tile mf-icon-violet"><Activity size={15} /></span>
+                <div className="!min-w-0">
+                  <span className="!block !text-xs !text-[#B8C3D1]">Average net per day</span>
+                  <strong className="!mt-1 !block !text-base !font-semibold !text-[#E3EAF3]"><MoneyAmount value={averageDailyNet} /></strong>
+                </div>
+              </div>
+              <div className="mf-pace-metric">
+                <span className="mf-icon-tile mf-icon-orange"><ReceiptText size={15} /></span>
+                <div className="!min-w-0">
+                  <span className="!block !text-xs !text-[#B8C3D1]">Average spending per day</span>
+                  <strong className="!mt-1 !block !text-base !font-semibold !text-[#E3EAF3]"><MoneyAmount value={averageDailySpend} /></strong>
+                </div>
+              </div>
+            </div>
+            <p className="mf-pace-note !m-0 !text-xs !text-[#AEB9C8]">Based on the first {daysElapsed} {daysElapsed === 1 ? "day" : "days"} of this month.</p>
           </div>
           <div className="!mt-1 !min-w-0 !border !border-solid !border-[var(--mf-border)] !bg-[var(--mf-canvas)] !p-4">
             <div className="!flex !flex-wrap !items-start !justify-between !gap-3 max-[768px]:!flex-col max-[768px]:!items-stretch">
               <div className="!min-w-0">
-                <strong className="!mb-1 !block !text-[13px] !font-semibold !text-[var(--mf-ink)]">Daily expenses</strong>
+                <strong className="!mb-1 !flex !items-center !gap-2 !text-[13px] !font-semibold !text-[var(--mf-ink)]"><span className="mf-icon-tile mf-icon-cyan"><ChartNoAxesCombined size={15} /></span>Daily expenses</strong>
                 <span className="!text-[13px] !leading-relaxed !text-[var(--mf-muted)]">
                   Total <MoneyAmount value={chartTotalExpense} /> in {chartPeriod.label}
                 </span>
