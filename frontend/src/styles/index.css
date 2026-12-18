@@ -3803,3 +3803,26 @@ svg.lucide-settings, svg.lucide-filter, svg.lucide-search { color:#AFA0FF !impor
 #overview .app-footer .footer-copyright { display:inline-flex !important; align-items:center !important; gap:8px !important; min-height:26px !important; color:#D8DEE9 !important; font-size:12px !important; font-weight:600 !important; line-height:1.5 !important; opacity:1 !important; visibility:visible !important; white-space:normal !important; }
 #overview .app-footer .copyright-mark { display:inline-block !important; flex:0 0 auto !important; width:auto !important; height:auto !important; padding:0 !important; margin:0 !important; border:0 !important; border-radius:0 !important; background:transparent !important; color:inherit !important; font-family:Arial,sans-serif !important; font-size:20px !important; font-weight:500 !important; line-height:1 !important; opacity:1 !important; visibility:visible !important; }
 @media(max-width:640px){#overview .app-footer .footer-copy{align-items:center !important;text-align:center !important}#overview .app-footer .footer-copyright{justify-content:center !important}}
+
+/* Footer social marks: matching square artwork, size and monochrome treatment. */
+.app-footer .social-square-link {
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  border-radius: 3px !important;
+}
+.app-footer .social-square-icon {
+  display: block !important;
+  width: 20px !important;
+  height: 20px !important;
+  object-fit: contain !important;
+  filter: brightness(0) invert(0.88) !important;
+  opacity: 1 !important;
+}
+.app-footer .footer-icon-credit {
+  margin-left: 5px;
+  color: var(--text-secondary, #A0A9B8);
+  text-decoration: none;
+  font-size: 10px;
+}
+.app-footer .footer-icon-credit:hover { color: var(--text-primary, #D8DEE9); }

@@ -1,11 +1,9 @@
-import { Github, MessageCircle, Linkedin, Mail } from 'lucide-react';
-
 const socialLinks = [
-  { label: 'GitHub', href: 'https://github.com/abdurrab70', icon: Github, color: '!text-[#90D5FF]' },
-  { label: 'WhatsApp', href: 'https://wa.me/abdur_rab2001', icon: MessageCircle, color: '!text-[#25D366]' },
-  { label: 'Discord', href: 'https://www.discord.com/users/1513803127663366287', image: '/discord-logo.svg', color: '!text-[#5865F2]' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/md-abdur-rab-90b110185', icon: Linkedin, color: '!text-[#0A66C2]' },
-  { label: 'Gmail', href: 'https://mail.google.com/mail/?view=cm&fs=1&to=cse.abdur.rab%40gmail.com', icon: Mail, color: '!text-[#EA4335]' },
+  { label: 'GitHub', href: 'https://github.com/abdurrab70', image: 'https://cdn-icons-png.flaticon.com/512/3291/3291695.png' },
+  { label: 'WhatsApp', href: 'https://wa.me/abdur_rab2001', image: 'https://cdn-icons-png.flaticon.com/512/3536/3536479.png' },
+  { label: 'Discord', href: 'https://www.discord.com/users/1513803127663366287', image: 'https://cdn-icons-png.flaticon.com/512/5968/5968759.png' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/md-abdur-rab-90b110185', image: 'https://cdn-icons-png.flaticon.com/512/3536/3536569.png' },
+  { label: 'Gmail', href: 'https://mail.google.com/mail/?view=cm&fs=1&to=cse.abdur.rab%40gmail.com', image: 'https://cdn-icons-png.flaticon.com/512/16168/16168558.png' },
 ];
 
 export default function AppFooter() {
@@ -18,14 +16,14 @@ export default function AppFooter() {
           </span>
           <strong className="!text-[14px] !font-semibold !tracking-[-0.03em] !text-[#D8DEE9]">MoneyFlow</strong>
         </div>
-        <span className="footer-copyright !inline-flex !items-center !gap-[7px] !text-[12px] !font-medium !leading-[1.5] !text-[#D8DEE9]"><span aria-hidden="true" className="copyright-mark">©</span><span>2026–{new Date().getFullYear()} MoneyFlow. All rights reserved.</span></span>
+        <span className="footer-copyright !inline-flex !items-center !gap-[7px] !text-[12px] !font-medium !leading-[1.5] !text-[#D8DEE9]"><span aria-hidden="true" className="copyright-mark">©</span><span>2026–{new Date().getFullYear()} MoneyFlow. All rights reserved. <a href="https://www.flaticon.com/" target="_blank" rel="noreferrer" className="footer-icon-credit">Icons by Flaticon</a></span></span>
       </div>
 
       <nav className="!flex !min-w-0 !flex-wrap !items-center !justify-end !gap-[9px] max-[640px]:!w-full max-[640px]:!justify-center max-[640px]:!text-center max-[380px]:!gap-[7px]" aria-label="Social links">
-        {socialLinks.map(({ label, href, icon: Icon, image, color }) => (
+        {socialLinks.map(({ label, href, image }) => (
           <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label} title={label}
-            className={`!grid !h-[32px] !w-[32px] !shrink-0 !place-items-center !border !border-[#414957] !bg-[#292E38] !no-underline !transition-colors hover:!border-[#697587] hover:!bg-[#323845] ${color}`}>
-            {image ? <img className="!h-[19px] !w-[19px] !object-contain" src={image} alt="" /> : <Icon size={18} strokeWidth={2} />}
+            className="social-square-link !grid !h-[32px] !w-[32px] !shrink-0 !place-items-center !border !border-[#414957] !bg-[#292E38] !no-underline !transition-colors hover:!border-[#697587] hover:!bg-[#323845]">
+            <img className="social-square-icon !h-[20px] !w-[20px] !object-contain" src={image} alt="" />
           </a>
         ))}
       </nav>
