@@ -2893,3 +2893,53 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .mf-pace-metric { padding: 9px !important; }
   #overview #checklist .checklist-empty-modern { min-height: 130px !important; padding: 12px !important; }
 }
+
+/* Refined compact dashboard details: keep pace figures together and checklist rows tight. */
+#overview #checklist { padding: 14px !important; }
+#overview #checklist > div:nth-child(2) { margin-block: 8px !important; padding: 7px 9px !important; }
+#overview #checklist-items { gap: 3px !important; }
+#overview #checklist-items > div { column-gap: 5px !important; }
+#overview #checklist-items > div:first-child { margin-bottom: 1px !important; }
+#overview #checklist-items input { height: 38px !important; }
+#overview #checklist-items button { width: 29px !important; height: 29px !important; }
+#overview #checklist .checklist-empty-modern { min-height: 126px !important; margin-top: 7px !important; padding: 10px !important; gap: 5px !important; }
+#overview .mf-spending-pace {
+  display: grid !important;
+  grid-template-columns: minmax(145px,.72fr) minmax(0,1.5fr) !important;
+  align-items: center !important;
+  gap: 12px !important;
+  margin-top: 11px !important;
+  padding: 11px 0 8px !important;
+  border-top: 1px solid #3A424E !important;
+}
+.mf-pace-heading { display:flex !important; align-items:center !important; gap:9px !important; min-width:0 !important; }
+.mf-pace-heading .mf-icon-tile { width:34px !important; height:34px !important; flex-basis:34px !important; }
+.mf-pace-metrics { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:0 !important; min-width:0 !important; }
+.mf-pace-metric { display:flex !important; align-items:center !important; gap:8px !important; min-width:0 !important; padding:3px 10px !important; background:transparent !important; border:0 !important; }
+.mf-pace-metric + .mf-pace-metric { border-left:1px solid #3A424E !important; }
+.mf-pace-symbol { display:inline-flex !important; align-items:center !important; justify-content:center !important; width:30px !important; height:30px !important; flex:0 0 30px !important; border-radius:8px !important; }
+.mf-pace-note { grid-column:2; margin:0 !important; padding-left:10px !important; color:#AEB9C8 !important; font-size:11px !important; line-height:1.35 !important; }
+@media (max-width:640px) {
+  #overview #checklist { padding:12px !important; }
+  #overview .mf-spending-pace { grid-template-columns:minmax(0,1fr) !important; gap:9px !important; }
+  .mf-pace-metrics { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  .mf-pace-metric { padding:3px 6px !important; }
+  .mf-pace-note { grid-column:1; padding-left:0 !important; }
+}
+@media (max-width:390px) {
+  .mf-pace-metrics { grid-template-columns:minmax(0,1fr) !important; gap:5px !important; }
+  .mf-pace-metric + .mf-pace-metric { border-left:0 !important; border-top:1px solid #3A424E !important; padding-top:8px !important; }
+}
+
+/* Give dashboard and checklist action icons a deliberate multi-tone palette. */
+svg.lucide-check, svg.lucide-check-circle-2, svg.lucide-check-circle { color:#65D6C2 !important; }
+svg.lucide-trash-2, svg.lucide-list-x, svg.lucide-x { color:#F09A9A !important; }
+svg.lucide-circle, svg.lucide-clipboard-list { color:#78CFFF !important; }
+svg.lucide-gauge, svg.lucide-chart-no-axes-combined { color:#90D5FF !important; }
+svg.lucide-activity { color:#B9A0FF !important; }
+svg.lucide-receipt-text { color:#FFBE78 !important; }
+svg.lucide-wallet, svg.lucide-banknote, svg.lucide-trending-up { color:#65D6C2 !important; }
+svg.lucide-trending-down, svg.lucide-arrow-down-right { color:#FFBE78 !important; }
+svg.lucide-calendar, svg.lucide-calendar-days, svg.lucide-clock { color:#B9A0FF !important; }
+svg.lucide-user, svg.lucide-users, svg.lucide-user-round { color:#78CFFF !important; }
+svg.lucide-settings, svg.lucide-filter, svg.lucide-search { color:#AFA0FF !important; }

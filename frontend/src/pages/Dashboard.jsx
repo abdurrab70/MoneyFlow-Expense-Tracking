@@ -655,31 +655,31 @@ export default function Dashboard() {
           <p className="!my-3 !text-xs !leading-relaxed !text-[#A0A9B8]">
             {spentMessage}.
           </p>
-          <div className="monthly-spending-pace mf-spending-pace !mt-4 !flex !min-w-0 !flex-col !gap-3 !border-0 !pt-4">
-            <div className="!flex !items-center !gap-2">
-              <span className="mf-icon-tile mf-icon-blue"><Gauge size={15} /></span>
+          <div className="monthly-spending-pace mf-spending-pace" aria-label="Monthly spending pace">
+            <div className="mf-pace-heading">
+              <span className="mf-icon-tile mf-icon-blue"><Gauge size={16} /></span>
               <div className="!min-w-0">
                 <strong className="!block !text-sm !font-semibold !text-[#D8DEE9]">Monthly spending pace</strong>
-                <span className="!text-xs !text-[#AEB9C8]">Your daily average so far</span>
+                <span className="!text-xs !text-[#AEB9C8]">Daily averages this month</span>
               </div>
             </div>
             <div className="mf-pace-metrics">
               <div className="mf-pace-metric">
-                <span className="mf-icon-tile mf-icon-violet"><Activity size={15} /></span>
+                <span className="mf-pace-symbol mf-icon-violet"><Activity size={17} /></span>
                 <div className="!min-w-0">
                   <span className="!block !text-xs !text-[#B8C3D1]">Average net per day</span>
                   <strong className="!mt-1 !block !text-base !font-semibold !text-[#E3EAF3]"><MoneyAmount value={averageDailyNet} /></strong>
                 </div>
               </div>
               <div className="mf-pace-metric">
-                <span className="mf-icon-tile mf-icon-orange"><ReceiptText size={15} /></span>
+                <span className="mf-pace-symbol mf-icon-orange"><ReceiptText size={17} /></span>
                 <div className="!min-w-0">
                   <span className="!block !text-xs !text-[#B8C3D1]">Average spending per day</span>
                   <strong className="!mt-1 !block !text-base !font-semibold !text-[#E3EAF3]"><MoneyAmount value={averageDailySpend} /></strong>
                 </div>
               </div>
             </div>
-            <p className="mf-pace-note !m-0 !text-xs !text-[#AEB9C8]">Based on the first {daysElapsed} {daysElapsed === 1 ? "day" : "days"} of this month.</p>
+            <p className="mf-pace-note">Calculated over {daysElapsed} {daysElapsed === 1 ? "day" : "days"} elapsed this month</p>
           </div>
           <div className="!mt-1 !min-w-0 !border !border-solid !border-[var(--mf-border)] !bg-[var(--mf-canvas)] !p-4">
             <div className="!flex !flex-wrap !items-start !justify-between !gap-3 max-[768px]:!flex-col max-[768px]:!items-stretch">
