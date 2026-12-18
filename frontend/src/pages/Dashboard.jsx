@@ -154,6 +154,7 @@ export default function Dashboard() {
   const month = report?.month || { income: 0, expense: 0, balance: 0 };
   const today = new Date();
   const daysElapsed = today.getDate();
+  const averageDailyIncome = daysElapsed > 0 ? month.income / daysElapsed : 0;
   const averageDailySpend = daysElapsed > 0 ? month.expense / daysElapsed : 0;
   const averageDailyNet = daysElapsed > 0 ? (month.income - month.expense) / daysElapsed : 0;
   const balance = report?.balance || 0;
@@ -665,10 +666,10 @@ export default function Dashboard() {
             </div>
             <div className="mf-pace-metrics">
               <div className="mf-pace-metric">
-                <span className="mf-pace-symbol mf-icon-violet"><Activity size={17} /></span>
+                <span className="mf-pace-symbol mf-icon-teal"><TrendingUp size={17} /></span>
                 <div className="!min-w-0">
-                  <span className="!block !text-xs !text-[#B8C3D1]">Average net per day</span>
-                  <strong className="!mt-1 !block !text-base !font-semibold !text-[#E3EAF3]"><MoneyAmount value={averageDailyNet} /></strong>
+                  <span className="!block !text-xs !text-[#B8C3D1]">Average income per day</span>
+                  <strong className="!mt-1 !block !text-base !font-semibold !text-[#E3EAF3]"><MoneyAmount value={averageDailyIncome} /></strong>
                 </div>
               </div>
               <div className="mf-pace-metric">
@@ -676,6 +677,13 @@ export default function Dashboard() {
                 <div className="!min-w-0">
                   <span className="!block !text-xs !text-[#B8C3D1]">Average spending per day</span>
                   <strong className="!mt-1 !block !text-base !font-semibold !text-[#E3EAF3]"><MoneyAmount value={averageDailySpend} /></strong>
+                </div>
+              </div>
+              <div className="mf-pace-metric">
+                <span className="mf-pace-symbol mf-icon-violet"><Activity size={17} /></span>
+                <div className="!min-w-0">
+                  <span className="!block !text-xs !text-[#B8C3D1]">Average net per day</span>
+                  <strong className="!mt-1 !block !text-base !font-semibold !text-[#E3EAF3]"><MoneyAmount value={averageDailyNet} /></strong>
                 </div>
               </div>
             </div>

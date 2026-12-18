@@ -2943,3 +2943,49 @@ svg.lucide-trending-down, svg.lucide-arrow-down-right { color:#FFBE78 !important
 svg.lucide-calendar, svg.lucide-calendar-days, svg.lucide-clock { color:#B9A0FF !important; }
 svg.lucide-user, svg.lucide-users, svg.lucide-user-round { color:#78CFFF !important; }
 svg.lucide-settings, svg.lucide-filter, svg.lucide-search { color:#AFA0FF !important; }
+
+/* Final dashboard refinement: compact checklist, three pace cards, crisp corners. */
+#overview #checklist { padding: 12px !important; }
+#overview #checklist > div:nth-child(2) { margin-block: 7px !important; padding: 6px 9px !important; }
+#overview #checklist-items { gap: 1px !important; }
+#overview #checklist-items > div { gap: 5px !important; }
+#overview #checklist-items > div:first-child { margin-bottom: 0 !important; padding-bottom: 0 !important; }
+#overview #checklist-items input { height: 36px !important; padding-block: 5px !important; }
+#overview #checklist-items button { width: 28px !important; height: 28px !important; }
+#overview .mf-spending-pace {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) !important;
+  gap: 9px !important;
+  padding: 11px 0 7px !important;
+}
+.mf-pace-heading { gap: 8px !important; }
+.mf-pace-metrics { display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:7px !important; }
+.mf-pace-metric {
+  min-width:0 !important; padding:9px 8px !important; gap:7px !important;
+  background:#252B34 !important; border:1px solid #3A424E !important;
+}
+.mf-pace-metric + .mf-pace-metric { border-left:1px solid #3A424E !important; }
+.mf-pace-symbol { width:28px !important; height:28px !important; flex:0 0 28px !important; border-radius:3px !important; }
+.mf-pace-note {
+  grid-column:1 !important; margin:0 !important; padding:2px 0 0 !important;
+  text-align:center !important; color:#C1CAD6 !important; font-size:11px !important;
+  font-weight:600 !important; line-height:1.45 !important;
+}
+/* Keep all interface corners subtle and consistent. */
+#root *, #root *::before, #root *::after { border-radius:3px !important; }
+@media (max-width:640px) {
+  .mf-pace-metrics { grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:5px !important; }
+  .mf-pace-metric { flex-direction:column !important; align-items:flex-start !important; padding:8px 6px !important; }
+  .mf-pace-metric > div { width:100% !important; }
+}
+@media (max-width:390px) {
+  .mf-pace-metrics { grid-template-columns:minmax(0,1fr) !important; gap:5px !important; }
+  .mf-pace-metric { flex-direction:row !important; align-items:center !important; padding:8px !important; }
+}
+#root svg.lucide { color:#90D5FF !important; }
+#root svg.lucide-check, #root svg.lucide-check-circle-2, #root svg.lucide-check-circle,
+#root svg.lucide-wallet, #root svg.lucide-banknote, #root svg.lucide-trending-up { color:#65D6C2 !important; }
+#root svg.lucide-trash-2, #root svg.lucide-list-x, #root svg.lucide-x { color:#F09A9A !important; }
+#root svg.lucide-trending-down, #root svg.lucide-arrow-down-right, #root svg.lucide-receipt-text { color:#FFBE78 !important; }
+#root svg.lucide-activity, #root svg.lucide-calendar, #root svg.lucide-calendar-days, #root svg.lucide-clock { color:#B9A0FF !important; }
+#root svg.lucide-user, #root svg.lucide-users, #root svg.lucide-user-round, #root svg.lucide-circle { color:#78CFFF !important; }
