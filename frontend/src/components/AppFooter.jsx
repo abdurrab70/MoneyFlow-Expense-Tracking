@@ -11,14 +11,14 @@ const socialLinks = [
 export default function AppFooter() {
   return (
     <footer className="app-footer !mt-1 !flex !min-h-[58px] !w-full !items-center !justify-between !gap-[18px] !border-0 !border-t !border-solid !border-[#414957] !bg-[#1F232B] !px-0 !py-2 !text-[#A0A9B8]">
-      <div className="!flex !min-w-0 !flex-col !items-start !gap-[5px] max-[640px]:!items-center max-[640px]:!text-center">
+      <div className="footer-copy !flex !min-w-0 !flex-col !items-start !gap-[5px] max-[640px]:!items-center max-[640px]:!text-center">
         <div className="!inline-flex !items-center !gap-[10px]">
           <span className="!grid !h-[30px] !w-[30px] !shrink-0 !place-items-center">
             <img className="!h-[26px] !w-[26px] !object-contain" src="/logo.svg" alt="" />
           </span>
           <strong className="!text-[14px] !font-semibold !tracking-[-0.03em] !text-[#D8DEE9]">MoneyFlow</strong>
         </div>
-        <span className="!inline-flex !items-center !gap-[5px] !text-[11px] !leading-[1.5] !text-[#A0A9B8]"><span aria-hidden="true" className="!inline-flex !h-[17px] !w-[17px] !shrink-0 !items-center !justify-center !rounded-full !border !border-[#90D5FF] !text-[12px] !font-bold !leading-none !text-[#90D5FF]">©</span><span>2026–{new Date().getFullYear()} MoneyFlow. All rights reserved.</span></span>
+        <span className="footer-copyright !inline-flex !items-center !gap-[7px] !text-[12px] !font-medium !leading-[1.5] !text-[#D8DEE9]"><span aria-hidden="true" className="copyright-mark">©</span><span>2026–{new Date().getFullYear()} MoneyFlow. All rights reserved.</span></span>
       </div>
 
       <nav className="!flex !min-w-0 !flex-wrap !items-center !justify-end !gap-[9px] max-[640px]:!w-full max-[640px]:!justify-center max-[640px]:!text-center max-[380px]:!gap-[7px]" aria-label="Social links">
