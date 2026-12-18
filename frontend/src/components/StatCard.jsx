@@ -1,6 +1,6 @@
 export default function StatCard({ label, value, icon: Icon, tone = 'green', hint }) {
   return (
-    <div className="panel stat-card !relative !flex !min-h-[116px] !min-w-0 !flex-col !justify-start !overflow-hidden !border !border-solid !border-[#414957] !border-r-0 !bg-[#292E38] !p-[14px_16px] !shadow-none max-[760px]:!min-h-[108px] max-[760px]:!p-[12px]">
+    <div className="panel stat-card !relative !flex !min-h-[116px] !min-w-0 !flex-col !justify-start !overflow-hidden !border !border-solid !border-[#414957] !bg-[#292E38] !p-[14px_16px] !shadow-none max-[760px]:!min-h-[108px] max-[760px]:!p-[12px]">
       <div className="stat-top !mb-0 !flex !min-w-0 !items-start !justify-between !gap-3 !text-[14px] !font-semibold !leading-[1.4] !text-[#A0A9B8] max-[700px]:!gap-2">
         <span className="muted !block !min-w-0 !flex-1 !pt-[2px] !text-[14px] !font-semibold !leading-[1.4] !text-[#A0A9B8] max-[700px]:!pt-1 max-[700px]:!text-[12px] max-[700px]:!font-semibold max-[700px]:!leading-[1.4]">
           {label}

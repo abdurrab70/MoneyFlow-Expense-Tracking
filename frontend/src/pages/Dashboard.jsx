@@ -393,8 +393,8 @@ export default function Dashboard() {
           />
         </section>
 
-        <section className="dashboard-activity-grid !mt-1 !grid !grid-cols-1 !gap-1 !border-0 !bg-transparent min-[761px]:!grid-cols-2">
-          <div className="dashboard-activity-panel !min-w-0 !border-0 !outline-none !bg-[#292E38] !p-5 !shadow-none max-[680px]:!p-4" id="transactions">
+        <section className="dashboard-activity-grid">
+          <div className="dashboard-activity-panel" id="transactions">
             {showLoanOverview ? (
               <>
                 <div className="!mb-4 !flex !items-center !justify-between !gap-3 max-[480px]:!flex-wrap">
@@ -575,7 +575,7 @@ export default function Dashboard() {
             )}
           </div>
 
-          <div className="dashboard-activity-panel !min-w-0 !border-0 !outline-none !bg-[#292E38] !p-5 !shadow-none max-[680px]:!p-4" id="checklist">
+          <div className="dashboard-activity-panel" id="checklist">
             <div className="checklist-heading !flex !items-center !justify-between !gap-3">
               <div className="!min-w-0">
                 <h3 className="!m-0 !mb-[5px] !flex !items-center !gap-2 !text-base !font-semibold !leading-[1.45] !tracking-[-0.025em] !text-[#D8DEE9]"><span className="mf-icon-tile mf-icon-teal"><ClipboardList size={15} /></span>Cost checklist</h3>
