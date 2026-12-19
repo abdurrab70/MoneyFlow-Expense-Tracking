@@ -328,7 +328,7 @@ export default function Dashboard() {
       <main className="main-content" id="overview">
         <AppHeader user={user} onLogout={signOut} headerHidden={headerHidden} onLogin={() => navigate("/login")} />
 
-        <section className="!my-[10px] !flex !min-w-0 !flex-wrap !items-center !justify-between !gap-[18px] !py-[18px] max-[640px]:!my-2 max-[640px]:!flex-col max-[640px]:!items-start max-[640px]:!gap-3 max-[640px]:!py-[15px]">
+        <section className="!my-[2px] !flex !min-w-0 !flex-wrap !items-center !justify-between !gap-[18px] !py-[18px] max-[640px]:!my-2 max-[640px]:!flex-col max-[640px]:!items-start max-[640px]:!gap-3 max-[640px]:!py-[15px]">
           <div>
             <h2 className="!m-0 !mb-[5px] !text-[clamp(19px,2vw,23px)] !font-semibold !leading-[1.35] !tracking-[-0.04em] !text-[#D8DEE9]">
               {user
