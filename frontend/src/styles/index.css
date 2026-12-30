@@ -3932,14 +3932,12 @@ svg.lucide-settings, svg.lucide-filter, svg.lucide-search { color:#AFA0FF !impor
 }
 
 
-/* Keep Discord in its official brand color; other footer marks stay white. */
-.app-footer .social-square-link:nth-child(3) .social-square-icon {
-  filter: none !important;
-}
-
 /* Keep a small visible separation between the mobile checklist add and clear buttons. */
 @media (max-width: 640px) {
+  /* Keep both action columns at the actual button width; the 24px mobile
+     columns previously forced 28px buttons to touch/overlap on narrow screens. */
   #overview #checklist-items > div:nth-child(2) {
+    grid-template-columns: minmax(0, 1fr) 64px 28px 28px !important;
     column-gap: 1.5px !important;
   }
   #overview #checklist-items > div:nth-child(2) button[aria-label="Add checklist item"],
