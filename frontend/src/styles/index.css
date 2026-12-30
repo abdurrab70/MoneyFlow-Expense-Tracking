@@ -3930,3 +3930,23 @@ svg.lucide-settings, svg.lucide-filter, svg.lucide-search { color:#AFA0FF !impor
 .app-footer .social-square-link:focus-visible .social-square-icon {
   filter: brightness(0) saturate(100%) invert(83%) sepia(17%) saturate(748%) hue-rotate(176deg) brightness(101%) contrast(101%) !important;
 }
+
+
+/* Keep Discord in its official brand color; other footer marks stay white. */
+.app-footer .social-square-link:nth-child(3) .social-square-icon {
+  filter: none !important;
+}
+
+/* Keep a small visible separation between the mobile checklist add and clear buttons. */
+@media (max-width: 640px) {
+  #overview #checklist-items > div:nth-child(2) {
+    column-gap: 1.5px !important;
+  }
+  #overview #checklist-items > div:nth-child(2) button[aria-label="Add checklist item"],
+  #overview #checklist-items > div:nth-child(2) button[aria-label="Clear new checklist row"] {
+    width: 28px !important;
+    min-width: 28px !important;
+    height: 28px !important;
+    justify-self: center !important;
+  }
+}

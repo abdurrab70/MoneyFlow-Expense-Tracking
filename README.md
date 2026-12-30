@@ -1,8 +1,9 @@
-# MoneyTrack
+# MoneyFlow
 
 A MERN personal-finance tracker starter with BDT currency, dark-only theme, email/password authentication, Google Identity Services sign-in, income/expense tracking, cost checklist, and daily/monthly/yearly summaries with a dark-only midnight and slate interface.
 
 ## Requirements
+
 - Node.js 20+
 - pnpm 9+
 - MongoDB local or Atlas
@@ -11,12 +12,15 @@ A MERN personal-finance tracker starter with BDT currency, dark-only theme, emai
 ## Run locally
 
 ### 1. Configure the single root environment file
+
 ```bash
 cp .env.example .env
 ```
+
 Set the backend variables in the upper section of the root `.env`, and the Vite variables in the frontend section at the bottom. Do not create separate frontend/backend `.env` files. The distributable ZIP intentionally excludes `.env` secrets; keep your private local `.env` backup or create it from `.env.example`.
 
 ### 2. Backend
+
 ```bash
 cd backend
 pnpm install
@@ -24,6 +28,7 @@ pnpm dev
 ```
 
 ### 3. Frontend (new terminal)
+
 ```bash
 cd frontend
 pnpm install
@@ -33,6 +38,7 @@ pnpm dev
 Open http://localhost:5173.
 
 ## Important behavior
+
 - All amounts are integer BDT values in the UI (MongoDB stores numeric amounts).
 - Balance is calculated from the user's transactions: income minus expenses.
 - Saving a cost checklist item creates a pending item only. Checking the saved item records one linked expense; unchecking removes only that linked expense. The operation is protected against duplicate completion.
@@ -40,10 +46,10 @@ Open http://localhost:5173.
 - This is an MVP foundation, not a financial institution or accounting/tax product. Review security, backups, OAuth consent configuration, and deployment settings before production use.
 
 ## Deploy
+
 - Deploy `backend` as a Node service and configure its environment variables.
 - Deploy `frontend` as a static Vite site (`pnpm build`, output `dist`).
 - Add the deployed frontend origin to `CLIENT_URL` and set `VITE_API_URL` to the deployed backend API URL.
-
 
 ## Phase 1: Backend setup
 
@@ -195,20 +201,17 @@ When a known password-based account requests a reset, the backend verifies the S
 3. While signed in, run this once from a trusted terminal (replace the URL and secret):
 
 ```js
-await fetch('https://your-api-domain.example/api/admin/bootstrap', {
-  method: 'POST',
-  credentials: 'include',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({ secret: 'YOUR_ADMIN_BOOTSTRAP_SECRET' }),
+await fetch("https://your-api-domain.example/api/admin/bootstrap", {
+  method: "POST",
+  credentials: "include",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ secret: "YOUR_ADMIN_BOOTSTRAP_SECRET" }),
 }).then((response) => response.json());
 ```
 
-Run this in the browser console while signed in to the configured admin account (the backend CORS allowlist must include your frontend origin). After a successful bootstrap, remove `ADMIN_BOOTSTRAP_SECRET` from the backend environment and redeploy. Do not paste the secret into frontend source or commit it.
-4. Open the top-right user menu and choose **Admin dashboard**.
-5. Do not expose `ADMIN_EMAIL` or `ADMIN_BOOTSTRAP_SECRET` as frontend (`VITE_`) variables. Admin role is stored on the user record and checked server-side.
+Run this in the browser console while signed in to the configured admin account (the backend CORS allowlist must include your frontend origin). After a successful bootstrap, remove `ADMIN_BOOTSTRAP_SECRET` from the backend environment and redeploy. Do not paste the secret into frontend source or commit it. 4. Open the top-right user menu and choose **Admin dashboard**. 5. Do not expose `ADMIN_EMAIL` or `ADMIN_BOOTSTRAP_SECRET` as frontend (`VITE_`) variables. Admin role is stored on the user record and checked server-side.
 
 Existing MongoDB replica-set requirement for checklist/transaction multi-document transactions still applies. The new admin `role` field defaults to `user` for existing and new users; only the authenticated bootstrap flow can grant the admin role.
-
 
 ## Phase 3.2 UI and checklist ledger behavior
 
@@ -228,7 +231,6 @@ Existing MongoDB replica-set requirement for checklist/transaction multi-documen
 - Checklist quick-add now creates the next row on the first amount digit while keeping the current row editable until blur/Enter saves it.
 - Removed browser number-input spinner controls.
 
-
 ## Environment setup (single root file)
 
 Keep configuration in one root `.env` file. Copy `.env.example` to `.env` in the project root, then fill in the values. The file is divided into **BACKEND** settings first and **FRONTEND (Vite)** settings at the bottom. The backend loads this root file directly; Vite is configured with `envDir: '..'` to read the same file. Never commit `.env`.
@@ -245,7 +247,6 @@ Keep configuration in one root `.env` file. Copy `.env.example` to `.env` in the
 - Reworked the cost checklist so saved and new entries stay in the same editable input rows. Selecting the check on a new row saves the item and records its expense in one action; existing rows can be edited directly.
 - Checklist-generated expenses now use the item title as their transaction category and description rather than displaying a generic `Checklist:` title.
 
-
 ## Phase 3.7 updates
 
 - Google-only accounts receive provider-specific recovery guidance from the forgot-password flow; password-enabled accounts continue to receive secure reset emails.
@@ -259,12 +260,14 @@ Keep configuration in one root `.env` file. Copy `.env.example` to `.env` in the
 ## Phase 3.9 — final UX and deployment handoff
 
 ### Dashboard and money display
+
 - Currency is rendered once as `BDT` followed by a locale-formatted amount. Shared money formatting uses a number formatter rather than a locale currency string, preventing duplicated `BDT` prefixes.
 - Recent Transactions uses a primary Add new action. Transaction descriptions remain separate from their category/title, and checklist-linked expenses display the original checklist title.
 - Monthly Snapshot includes a clearer spending-ratio message and progress bar. A floating circular scroll indicator shows the page percentage and returns the user to the top when selected.
 - The footer keeps its social icons within the responsive footer layout. Discord uses its original brand artwork so its controller mark remains visible.
 
 ### Cost checklist workflow
+
 1. Enter a title and amount in the fixed first row.
 2. Press Enter in the amount field or select the first-row check action to save a pending checklist item. This action only adds the checklist item; it does not create an expense.
 3. Select the check action on the saved checklist row when the cost is actually paid. This creates the linked expense.
@@ -273,16 +276,17 @@ Keep configuration in one root `.env` file. Copy `.env.example` to `.env` in the
 Checklist creation and expense recording are intentionally separate actions to avoid recording an expense before payment.
 
 ### Reports and controls
+
 - Monthly and yearly summaries remain available in responsive layouts, including A4 preview and PDF/image export.
 - Calculation is displayed as `income − expenses = net amount BDT`.
 - Category control includes a leading clear/show control. Income and Expense selectors use restrained, distinct slate-tinted states.
 - The User Guide in the account menu describes the updated checklist workflow and report exports.
 
 ### Production deployment checklist
+
 Before deploying, verify the production `.env` values, exact frontend origin in `CLIENT_URL`, frontend `VITE_API_URL`, Google OAuth authorized origins/redirect configuration, SMTP credentials if password recovery is enabled, and MongoDB Atlas replica-set availability for multi-document transactions. Run the backend and frontend build checks locally, test signup/login/Google login/password recovery, verify user data isolation, test checklist add/pay/unpay/edit/delete, and export monthly and yearly reports. Configure HTTPS, backups, monitoring, and rate-limit storage for a multi-instance production deployment.
 
 > This update improves the application source and user experience, but production readiness still requires environment-specific integration tests and deployment verification. Do not deploy without running those checks against the actual production configuration.
-
 
 ## Phase 3.9.1 UI refinements
 
@@ -293,14 +297,12 @@ Before deploying, verify the production `.env` values, exact frontend origin in 
 - Refined the monthly/yearly summary amount layout for narrow screens.
 - Removed rounded corners from native range slider tracks and thumbs.
 
-
 ## Phase 3.9.2 monthly transaction breakdown
 
 - Monthly financial summaries now include a transaction ledger for every income and expense in the selected month.
 - The ledger shows date, type, transaction details, and amount in BDT. Checklist-generated expenses display the original checklist title.
 - Monthly A4 preview and PNG export include the same transaction breakdown and final income-minus-expenses calculation.
 - The monthly report endpoint returns only the authenticated user's transactions for the selected month.
-
 
 ## Phase 3.9.3 updates
 
@@ -310,19 +312,17 @@ Before deploying, verify the production `.env` values, exact frontend origin in 
 - Monthly and annual financial summary totals use a three-card row, including on narrow screens.
 - A4 report summary totals use three cards in one row. The generated-by line sits beneath the calculation divider, with the developer credit aligned to the right.
 
-
 ## Phase 3.9.4 updates
 
 - Monthly Income & Expense Details are ordered by creation time, newest first, so newly added records appear at the top without changing order on unrelated renders.
 - Recent Transactions now show six records per page with Previous and Next controls; controls are shown only when another page is available.
 - Monthly and yearly report queries now provide the Reports cache tag, so adding, editing, deleting or recording transactions automatically refreshes financial summaries without a manual reload.
 
-
 ## Phase 3.9.5 — dashboard, report export and documentation
 
 - Recent transactions are sorted newest-first using creation time, with a stable ID tie-breaker; the API request is capped at the backend-supported `limit=200`.
 - The Recent Transactions Add new action is shown on desktop; on small screens the welcome-row Add new action is used to avoid showing the same action twice.
-- Header navigation keeps the default cursor; the MoneyTrack logo and account control remain the intended pointer targets.
+- Header navigation keeps the default cursor; the MoneyFlow logo and account control remain the intended pointer targets.
 - Preview, PDF and PNG exports are based on the same A4 report markup. PNG export rasterizes the visible report document rather than drawing a separate, simplified report.
 - Preview uses one vertical scroll container, and report spacing has been tightened.
 - Developer Information now places the available GitHub, Discord, LinkedIn and Gmail links at the bottom of the dialog. A personal WhatsApp URL is intentionally not fabricated; add it when a verified profile link is available.
@@ -332,46 +332,46 @@ Before deploying, verify the production `.env` values, exact frontend origin in 
 
 Run `pnpm build` from `frontend/` and `pnpm test` / the configured backend checks from `backend/` where available. Also test Recent Transactions ordering after creating a new record, the responsive Add new visibility, preview scrolling, and PDF/PNG output in the target browser.
 
-
 ## Phase 3.9.6 updates
-- Authentication screens use the MoneyTrack slate palette with muted accent actions and consistent form focus states.
+
+- Authentication screens use the MoneyFlow slate palette with muted accent actions and consistent form focus states.
 - Monthly reports are split into A4 pages when the transaction table exceeds the available page space. The summation and report footer appear at the end of the report.
 - Preview, PDF print layout, and PNG image export use the same report rows and page grouping. PNG export saves one image per report page.
 - On small screens, the Recent transactions Add new action is shown and the welcome-area Add new action is hidden.
 
-
 ## Phase 3.9.7
+
 - Reworked report image export to render a single PNG containing all report pages without relying on SVG image decoding or multiple browser downloads.
-- Rebuilt report pagination around fixed A4 page bounds, repeating the MoneyTrack header and table headings on continuation pages and keeping the final summation/footer at the bottom of the last page.
+- Rebuilt report pagination around fixed A4 page bounds, repeating the MoneyFlow header and table headings on continuation pages and keeping the final summation/footer at the bottom of the last page.
 - Recent Transactions now displays eight compact rows per page.
 - Developer Information now includes the same five social destinations as the app footer, including WhatsApp.
-- Navigation links use the normal cursor; only the MoneyTrack logo and account control use the pointer cursor.
-
+- Navigation links use the normal cursor; only the MoneyFlow logo and account control use the pointer cursor.
 
 ## Phase 3.9.8
+
 - Monthly report image export follows the A4 preview page structure; PDF continues to print the same preview pages.
 - Yearly monthly-breakdown table spans the full report content width.
 - Developer Information is kept clean without social icons; social links remain in the main footer.
-- Auth pages use the MoneyTrack slate palette with a consistent top-left logo position.
+- Auth pages use the MoneyFlow slate palette with a consistent top-left logo position.
 
 ### Phase 3.9.9 — PDF page sizing
 
 The report PDF action now opens a dedicated print document built from the exact visible A4 preview pages. Each preview page is printed at 210 × 297 mm (A4 portrait), with its preview styling retained and one report page per PDF page. In the browser print dialog, choose **Save as PDF** and keep paper size set to **A4** with scale **100%** (disable browser headers/footers if enabled).
 
 ## Phase 3.9.10 report export
+
 - Monthly report preview is paginated at 30 transaction rows per page.
 - Image and PDF exports share the same high-resolution report renderer, including the three summary totals in one horizontal row.
 - PDF preview opens inside the app; use **Download PDF** from that modal to save the file without opening a new browser tab.
 - Monthly and yearly report tables use the full printable content width.
 
-
 ## Phase 3.9.12
+
 - Financial report preview, PNG exports, and PDF output use a strict black-and-white visual system.
 - Multi-page image exports are downloaded as separate `Page-1`, `Page-2`, etc. PNG files.
 - Report transaction rows show numeric amounts without repeating the BDT prefix; amount columns remain right-aligned.
 - Dashboard transaction history shows 15 items per page with Prev/Next controls.
 - Authentication hover and Google sign-in container styling are standardized; dashboard navigation uses client-side routing.
-
 
 ## Phase 3.9.13
 
@@ -380,24 +380,26 @@ The report PDF action now opens a dedicated print document built from the exact 
 - Recent transactions show 10 entries per page with Prev/Next navigation.
 - Authentication Google wrapper border removed; authentication hover and primary actions use the muted light-blue accent `#90D5FF`.
 
-
 ## Phase 3.9.14
+
 - Removed focus border and focus glow from input/select controls while preserving keyboard focus behavior for buttons and links.
 - Increased dashboard financial metric label emphasis and neutralized the current-month shortcut background.
 - Added 10-row pagination to the monthly Income & Expense Details table.
-- Updated the MoneyTrack logo mark to Light Blue `#90D5FF` and removed the hand cursor from header navigation.
-
+- Updated the MoneyFlow logo mark to Light Blue `#90D5FF` and removed the hand cursor from header navigation.
 
 ## Phase 3.9.16
+
 - Fixed short continuation pages in the HTML report preview so rows remain directly below the table header, matching image/PDF export alignment.
 - Enabled FedCM for the Google sign-in button to avoid third-party iframe storage-access failures in browsers that restrict embedded storage.
 
 ## Phase 3.9.17 — Responsive report preview
+
 - A4 report preview now scales proportionally to the available viewport width on mobile and tablet while retaining its fixed A4 dimensions and layout for PDF/image exports.
 - Removed mobile table overflow behavior from the A4 preview so the report table remains full-width without an internal horizontal/vertical scrollbar.
-- Added the MoneyTrack wallet mark to the report header using the brand light blue `#90D5FF`; export dimensions and report data remain unchanged.
+- Added the MoneyFlow wallet mark to the report header using the brand light blue `#90D5FF`; export dimensions and report data remain unchanged.
 
 ## Phase 3.9.19
+
 - The report heading “Income & expense details” appears only on the first page; continuation pages begin with the table header and remaining rows.
 - Multi-page numbering is positioned higher within the printable bottom margin for safer photocopying.
 - The report footer now includes the generated date and time (hours and minutes).
