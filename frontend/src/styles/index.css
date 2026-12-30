@@ -3826,3 +3826,107 @@ svg.lucide-settings, svg.lucide-filter, svg.lucide-search { color:#AFA0FF !impor
   font-size: 10px;
 }
 .app-footer .footer-icon-credit:hover { color: var(--text-primary, #D8DEE9); }
+
+/* Mobile dashboard refinements — keep KPI cards compact and readable. */
+@media (max-width: 640px) {
+  #overview > .stats-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  #overview > .stats-grid > .stat-card {
+    min-width: 0 !important;
+    min-height: 112px !important;
+    padding: 11px !important;
+  }
+  #overview > .stats-grid .stat-top { gap: 6px !important; }
+  #overview > .stats-grid .stat-top > .muted {
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+    overflow-wrap: anywhere !important;
+  }
+  #overview > .stats-grid .stat-icon {
+    width: 27px !important;
+    height: 27px !important;
+    flex-basis: 27px !important;
+  }
+  #overview > .stats-grid .stat-value {
+    margin-top: 9px !important;
+    font-size: clamp(15px, 4.2vw, 19px) !important;
+    line-height: 1.25 !important;
+  }
+
+  /* The three daily averages stay side-by-side on every mobile width. */
+  #overview .mf-pace-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 5px !important;
+  }
+  #overview .mf-pace-metric {
+    min-width: 0 !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 6px !important;
+    padding: 7px 6px !important;
+  }
+  #overview .mf-pace-metric > div { width: 100% !important; min-width: 0 !important; }
+  #overview .mf-pace-metric > div > span {
+    display: block !important;
+    font-size: 9px !important;
+    line-height: 1.3 !important;
+    overflow-wrap: anywhere !important;
+  }
+  #overview .mf-pace-metric > div > strong {
+    display: block !important;
+    margin-top: 4px !important;
+    font-size: clamp(9px, 2.7vw, 12px) !important;
+    line-height: 1.25 !important;
+    overflow-wrap: anywhere !important;
+  }
+  #overview .mf-pace-symbol { width: 23px !important; height: 23px !important; flex-basis: 23px !important; }
+}
+
+/* Recent transaction filters use a readable 2×2 layout on narrow screens. */
+@media (max-width: 480px) {
+  #overview .transaction-filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 7px !important;
+    margin-block: 10px !important;
+  }
+  #overview .transaction-filter-grid .transaction-filter-button {
+    min-height: 36px !important;
+    height: 36px !important;
+    padding-inline: 8px !important;
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+  }
+  #overview .transaction-filter-grid .transaction-filter-button > span {
+    gap: 6px !important;
+    justify-content: center !important;
+  }
+}
+
+/* Checklist clear/cancel controls need a visible, deliberate surface on mobile. */
+#overview #checklist-items button[aria-label="Clear new checklist row"],
+#overview .checklist-item button[aria-label="Cancel editing"] {
+  background: #39434C !important;
+  border: 1px solid #536273 !important;
+  color: #D8DEE9 !important;
+  border-radius: 3px !important;
+}
+#overview #checklist-items button[aria-label="Clear new checklist row"]:hover,
+#overview .checklist-item button[aria-label="Cancel editing"]:hover {
+  background: #465363 !important;
+  border-color: #90D5FF !important;
+  color: #90D5FF !important;
+}
+
+/* Footer social icons are white at rest and MoneyFlow blue on hover. */
+.app-footer .social-square-icon {
+  filter: brightness(0) invert(1) !important;
+  transition: filter .18s ease, opacity .18s ease !important;
+}
+.app-footer .social-square-link:hover .social-square-icon,
+.app-footer .social-square-link:focus-visible .social-square-icon {
+  filter: brightness(0) saturate(100%) invert(83%) sepia(17%) saturate(748%) hue-rotate(176deg) brightness(101%) contrast(101%) !important;
+}
