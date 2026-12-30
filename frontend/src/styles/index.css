@@ -3948,3 +3948,64 @@ svg.lucide-settings, svg.lucide-filter, svg.lucide-search { color:#AFA0FF !impor
     justify-self: center !important;
   }
 }
+
+
+/* Definitive mobile checklist layout: reserve real tracks for both action buttons.
+   Previous 24px tracks were narrower than the 32px buttons, forcing overlap/wrap. */
+#overview #checklist-items .checklist-header-row,
+#overview #checklist-items .checklist-draft-row,
+#overview #checklist-items .checklist-saved-row {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(76px, .52fr) 32px 32px !important;
+  align-items: center !important;
+  column-gap: 6px !important;
+  row-gap: 0 !important;
+  min-width: 0 !important;
+}
+#overview #checklist-items .checklist-draft-row > button,
+#overview #checklist-items .checklist-saved-row > button {
+  width: 32px !important;
+  min-width: 32px !important;
+  height: 32px !important;
+  justify-self: center !important;
+  flex: 0 0 32px !important;
+}
+@media (max-width: 640px) {
+  #overview #checklist-items .checklist-header-row,
+  #overview #checklist-items .checklist-draft-row,
+  #overview #checklist-items .checklist-saved-row {
+    grid-template-columns: minmax(0, 1fr) minmax(62px, .48fr) 30px 30px !important;
+    column-gap: 3px !important;
+  }
+  #overview #checklist-items .checklist-draft-row > button,
+  #overview #checklist-items .checklist-saved-row > button {
+    width: 28px !important;
+    min-width: 28px !important;
+    height: 28px !important;
+    flex-basis: 28px !important;
+  }
+}
+@media (max-width: 380px) {
+  #overview #checklist-items .checklist-header-row,
+  #overview #checklist-items .checklist-draft-row,
+  #overview #checklist-items .checklist-saved-row {
+    grid-template-columns: minmax(0, 1fr) minmax(56px, .45fr) 29px 29px !important;
+    column-gap: 2px !important;
+  }
+  #overview #checklist-items .checklist-draft-row > button,
+  #overview #checklist-items .checklist-saved-row > button {
+    width: 27px !important;
+    min-width: 27px !important;
+    height: 27px !important;
+    flex-basis: 27px !important;
+  }
+}
+
+/* Discord source artwork is now white itself; keep the same hover treatment as peers. */
+.app-footer .social-square-icon {
+  filter: brightness(0) invert(1) !important;
+}
+.app-footer .social-square-link:hover .social-square-icon,
+.app-footer .social-square-link:focus-visible .social-square-icon {
+  filter: brightness(0) saturate(100%) invert(83%) sepia(17%) saturate(748%) hue-rotate(176deg) brightness(101%) contrast(101%) !important;
+}

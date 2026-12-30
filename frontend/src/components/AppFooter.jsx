@@ -1,7 +1,7 @@
 const socialLinks = [
   { label: 'GitHub', href: 'https://github.com/abdurrab70', image: 'https://cdn-icons-png.flaticon.com/512/3291/3291695.png' },
   { label: 'WhatsApp', href: 'https://wa.me/abdur_rab2001', image: 'https://cdn-icons-png.flaticon.com/512/3536/3536479.png' },
-  { label: 'Discord', href: 'https://www.discord.com/users/1513803127663366287', image: 'https://cdn.simpleicons.org/discord/5865F2' },
+  { label: 'Discord', href: 'https://www.discord.com/users/1513803127663366287', image: 'https://cdn.simpleicons.org/discord/FFFFFF' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/md-abdur-rab-90b110185', image: 'https://cdn-icons-png.flaticon.com/512/3536/3536569.png' },
   { label: 'Gmail', href: 'https://mail.google.com/mail/?view=cm&fs=1&to=cse.abdur.rab%40gmail.com', image: 'https://cdn-icons-png.flaticon.com/512/16168/16168558.png' },
 ];
